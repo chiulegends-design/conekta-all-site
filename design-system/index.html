@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Guia do design system · Conekta_All</title>
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <link rel="stylesheet" href="../assets/css/screens.css" />
+    <link rel="stylesheet" href="../assets/css/guide.css" />
+  </head>
+  <body>
+    <header class="guide-header container">
+      <p class="eyebrow">Conekta_All · design system</p>
+      <h1 class="text-display" style="margin-top: var(--space-4)">O guia</h1>
+      <p class="text-body-lg text-muted measure" style="margin-top: var(--space-5)">
+        Cada decisão é tomada uma vez, aqui, e reaproveitada em todas as telas. As amostras leem os valores direto de
+        <span class="guide-code">assets/css/tokens.css</span>: se o código mudar, o guia muda junto.
+      </p>
+      <nav class="guide-nav" aria-label="Seções do guia">
+        <a href="#cores">Cores</a>
+        <a href="#tipografia">Tipografia</a>
+        <a href="#espaco">Espaço e raio</a>
+        <a href="#sombra">Sombra, layout e movimento</a>
+        <a href="#escrita">Como escrevemos</a>
+        <a href="#interacao">Regras de interação</a>
+        <a href="#componentes">Componentes</a>
+        <a href="#indice">Índice</a>
+        <a href="../index.html">Ver o site</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- =============================== CORES =============================== -->
+      <section class="guide-section" id="cores">
+        <div class="guide-legend">
+          <h2>Cores por papel</h2>
+          <p>
+            Um componente pede <span class="guide-code">--color-text-muted</span>, nunca um hexadecimal. O valor muda
+            em um lugar só.
+          </p>
+          <p>
+            São três contextos. <strong>Noite</strong> é o padrão da página. <strong>Papel</strong> entra no momento
+            de decisão (planos e perguntas), onde a leitura precisa ser máxima. <strong>App</strong> é a interface
+            clara do produto, usada só dentro das telas ilustrativas.
+          </p>
+          <p>
+            Um único momento forte de cor por contexto: ouro na noite, marinho no papel, verde-água no app. Verde,
+            âmbar e coral ficam para status.
+          </p>
+        </div>
+        <div class="guide-body">
+          <div class="guide-contexts">
+            <div class="guide-board">
+              <h3>Noite · padrão</h3>
+              <div class="swatches" data-swatches></div>
+            </div>
+            <div class="guide-board" data-surface="paper">
+              <h3>Papel · data-surface="paper"</h3>
+              <div class="swatches" data-swatches></div>
+            </div>
+            <div class="guide-board" data-surface="app">
+              <h3>App · data-surface="app"</h3>
+              <div class="swatches" data-swatches></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ TIPOGRAFIA ============================ -->
+      <section class="guide-section" id="tipografia">
+        <div class="guide-legend">
+          <h2>Tipografia</h2>
+          <p>
+            <strong>Fraunces</strong> nos títulos: serifada, calorosa, com peso suficiente para o celular.
+            <strong>Manrope</strong> em todo o resto. As duas são variáveis e servidas do próprio site.
+          </p>
+          <p>
+            Os tamanhos têm nome de uso, não de número. Títulos usam quebra equilibrada e cabem em até 3 linhas no
+            celular. Preços usam algarismos tabulares.
+          </p>
+        </div>
+        <div class="guide-body">
+          <div class="guide-board">
+            <div class="type-sample">
+              <p class="text-display">Sua vida e sua família em um só aplicativo.</p>
+              <p class="guide-meta" data-type-meta="display · .text-display"></p>
+            </div>
+            <div class="type-sample">
+              <p class="text-headline">Menos esquecimentos. Mais <span class="text-emphasis">controle</span>.</p>
+              <p class="guide-meta" data-type-meta="headline · .text-headline (com .text-emphasis)"></p>
+            </div>
+            <div class="type-sample">
+              <p class="text-title-lg">Sua agenda, conectada.</p>
+              <p class="guide-meta" data-type-meta="title-lg · .text-title-lg"></p>
+            </div>
+            <div class="type-sample">
+              <p class="text-title">Privados por padrão</p>
+              <p class="guide-meta" data-type-meta="title · .text-title"></p>
+            </div>
+            <div class="type-sample">
+              <p class="text-body-lg measure">
+                Agenda, contas, saúde, rotina e casa organizadas no mesmo lugar. Compartilhe com cônjuge e filhos só o
+                que você escolher.
+              </p>
+              <p class="guide-meta" data-type-meta="body-lg · .text-body-lg"></p>
+            </div>
+            <div class="type-sample">
+              <p class="measure">
+                Contas, cartões, gastos, receitas, metas e calendário financeiro. Veja o que entrou, o que saiu e o que
+                vem pela frente.
+              </p>
+              <p class="guide-meta" data-type-meta="body · padrão do body"></p>
+            </div>
+            <div class="type-sample">
+              <p class="text-small text-muted">R$ 97 de adesão · 30 primeiros dias inclusos</p>
+              <p class="guide-meta" data-type-meta="small · .text-small"></p>
+            </div>
+            <div class="type-sample">
+              <p class="text-caption text-muted">Telas ilustrativas · dados fictícios.</p>
+              <p class="guide-meta" data-type-meta="caption · .text-caption"></p>
+            </div>
+            <div class="type-sample">
+              <p class="eyebrow">Vidas organizadas. Famílias conectadas.</p>
+              <p class="guide-meta" data-type-meta="eyebrow · .eyebrow"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================== ESPAÇO E RAIO ========================== -->
+      <section class="guide-section" id="espaco">
+        <div class="guide-legend">
+          <h2>Espaço e raio</h2>
+          <p>
+            Base de 4px. A lista tem só os valores que o site usa. Mais apertado dentro de um grupo, mais largo entre
+            grupos: é o espaço que mostra o que anda junto.
+          </p>
+          <p>Raio em cinco degraus, mais o do aparelho e o total (pílulas).</p>
+        </div>
+        <div class="guide-body">
+          <div class="guide-board">
+            <h3>Espaçamento</h3>
+            <div
+              class="scale"
+              data-scale="--space-1,--space-2,--space-3,--space-4,--space-5,--space-6,--space-8,--space-10,--space-12,--space-16,--space-20,--space-24,--gutter,--section-y"
+            ></div>
+          </div>
+          <div class="guide-board">
+            <h3>Raio</h3>
+            <div class="radius-grid">
+              <div>
+                <div class="radius-box" style="border-radius: var(--radius-xs)"></div>
+                <p class="guide-meta">radius-xs · 6px · etiquetas</p>
+              </div>
+              <div>
+                <div class="radius-box" style="border-radius: var(--radius-sm)"></div>
+                <p class="guide-meta">radius-sm · 10px · campos, itens</p>
+              </div>
+              <div>
+                <div class="radius-box" style="border-radius: var(--radius-md)"></div>
+                <p class="guide-meta">radius-md · 14px · botões</p>
+              </div>
+              <div>
+                <div class="radius-box" style="border-radius: var(--radius-lg)"></div>
+                <p class="guide-meta">radius-lg · 20px · cartões</p>
+              </div>
+              <div>
+                <div class="radius-box" style="border-radius: var(--radius-xl)"></div>
+                <p class="guide-meta">radius-xl · 28px · faixas</p>
+              </div>
+              <div>
+                <div class="radius-box" style="border-radius: var(--radius-device)"></div>
+                <p class="guide-meta">radius-device · 44px · aparelho</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SOMBRA, LAYOUT, MOVIMENTO ==================== -->
+      <section class="guide-section" id="sombra">
+        <div class="guide-legend">
+          <h2>Sombra, layout e movimento</h2>
+          <p>
+            Duas sombras, só em coisas que flutuam: a barra de ação do celular e o aparelho das telas. Cartão no fluxo
+            da página não tem sombra, tem borda.
+          </p>
+          <p>
+            Movimento só onde ajuda. Abrir é mais lento que fechar. Tudo respeita
+            <span class="guide-code">prefers-reduced-motion</span>.
+          </p>
+        </div>
+        <div class="guide-body">
+          <div class="guide-pair">
+            <div class="guide-board">
+              <h3>Sombras · noite</h3>
+              <div class="shadow-grid">
+                <div>
+                  <div class="shadow-box" style="box-shadow: var(--shadow)"></div>
+                  <p class="guide-meta" style="margin-top: var(--space-3)">shadow · peças flutuantes</p>
+                </div>
+                <div>
+                  <div class="shadow-box" style="box-shadow: var(--shadow-strong)"></div>
+                  <p class="guide-meta" style="margin-top: var(--space-3)">shadow-strong · aparelho</p>
+                </div>
+              </div>
+            </div>
+            <div class="guide-board" data-surface="paper">
+              <h3>Sombras · papel</h3>
+              <div class="shadow-grid">
+                <div>
+                  <div class="shadow-box" style="box-shadow: var(--shadow)"></div>
+                  <p class="guide-meta" style="margin-top: var(--space-3)">shadow</p>
+                </div>
+                <div>
+                  <div class="shadow-box" style="box-shadow: var(--shadow-strong)"></div>
+                  <p class="guide-meta" style="margin-top: var(--space-3)">shadow-strong</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="guide-pair">
+            <div class="guide-board">
+              <h3>Layout</h3>
+              <div class="guide-scroll">
+                <table class="guide-table">
+                  <tr><th>Token</th><th>Valor</th><th>Uso</th></tr>
+                  <tr><td>width-content</td><td class="num">72rem</td><td>Coluna de conteúdo</td></tr>
+                  <tr><td>width-narrow</td><td class="num">52rem</td><td>Blocos centrados</td></tr>
+                  <tr><td>width-prose</td><td class="num">38rem</td><td>Texto corrido</td></tr>
+                  <tr><td>width-device</td><td class="num">19.5rem</td><td>Aparelho das telas</td></tr>
+                  <tr><td>header-h</td><td class="num">4rem</td><td>Cabeçalho fixo</td></tr>
+                  <tr><td>control-h</td><td class="num">52px</td><td>Botão padrão</td></tr>
+                  <tr><td>control-h-sm</td><td class="num">44px</td><td>Mínimo de toque</td></tr>
+                </table>
+              </div>
+            </div>
+            <div class="guide-board">
+              <h3>Movimento</h3>
+              <div class="guide-scroll">
+                <table class="guide-table">
+                  <tr><th>Token</th><th>Valor</th><th>Uso</th></tr>
+                  <tr><td>dur-quick</td><td class="num">150ms</td><td>Hover entrando</td></tr>
+                  <tr><td>dur-fast</td><td class="num">250ms</td><td>Hover saindo, fechar</td></tr>
+                  <tr><td>dur-medium</td><td class="num">350ms</td><td>Abrir</td></tr>
+                  <tr><td>dur-slow</td><td class="num">600ms</td><td>Revelar seção ao rolar</td></tr>
+                  <tr><td>ease-out</td><td>curva única</td><td>Quase tudo</td></tr>
+                </table>
+              </div>
+              <p class="guide-meta" style="margin-top: var(--space-4)">
+                Clique é instantâneo, sem transição. Só <span class="guide-code">opacity</span> e
+                <span class="guide-code">transform</span> são animados.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================= COMO ESCREVEMOS ========================= -->
+      <section class="guide-section" id="escrita">
+        <div class="guide-legend">
+          <h2>Como escrevemos</h2>
+          <p>
+            Quem chega vem de um anúncio, no celular, e lê o título primeiro. Em três segundos precisa saber: qual
+            problema isso resolve, se é para ela e o que ganha.
+          </p>
+        </div>
+        <div class="guide-body">
+          <div class="guide-pair">
+            <div class="guide-board">
+              <h3>Sempre</h3>
+              <ul class="guide-list">
+                <li>Português do Brasil, tratamento por <strong>você</strong>, frases curtas.</li>
+                <li>Dor primeiro, mecanismo depois: “Não em dez aplicativos” antes de “15 IAs”.</li>
+                <li>Substantivo concreto e verbo observável: agenda, boleto, áudio, foto do prato.</li>
+                <li>Botão com verbo e objeto: “Ver planos e preços”, “Quero o Premium”.</li>
+                <li>A IA ajuda e propõe; a pessoa <strong>confere e confirma</strong>.</li>
+                <li>Preço no formato <span class="num">R$ 19,90/mês</span>, com a condição logo abaixo.</li>
+                <li>Limites ditos com clareza: o que depende do plano, o que a IA não substitui.</li>
+              </ul>
+            </div>
+            <div class="guide-board">
+              <h3>Nunca</h3>
+              <ul class="guide-list">
+                <li>Adjetivo que serve para qualquer produto: completo, inteligente, revolucionário, definitivo.</li>
+                <li>Número inventado: quantidade de usuários, avaliações, economia prometida.</li>
+                <li>Promessa de resultado de saúde ou financeiro.</li>
+                <li>“Saiba mais”, “Enviar”, “Clique aqui”.</li>
+                <li>Palavra sem acento ou texto dentro de imagem.</li>
+                <li>Urgência falsa: contagem regressiva, “últimas vagas”.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= REGRAS DE INTERAÇÃO ======================= -->
+      <section class="guide-section" id="interacao">
+        <div class="guide-legend">
+          <h2>Regras de interação</h2>
+          <p>
+            Escritas uma vez. Cada componente segue a família a que pertence em vez de inventar o próprio
+            comportamento.
+          </p>
+          <p>Hover é sempre mais discreto que selecionado. Nenhum estado muda o tamanho da peça.</p>
+        </div>
+        <div class="guide-body">
+          <div class="guide-board">
+            <div class="guide-scroll">
+              <table class="guide-table">
+                <tr>
+                  <th>Estado</th>
+                  <th>Ação primária (preenchida)</th>
+                  <th>Peça com borda</th>
+                  <th>Peça sem borda</th>
+                </tr>
+                <tr>
+                  <td>Normal</td>
+                  <td>Fundo <span class="guide-code">primary</span>, texto <span class="guide-code">on-primary</span></td>
+                  <td>Borda <span class="guide-code">border</span>, fundo intacto</td>
+                  <td>Texto <span class="guide-code">text-muted</span> ou <span class="guide-code">accent-text</span></td>
+                </tr>
+                <tr>
+                  <td>Hover</td>
+                  <td>Fundo <span class="guide-code">primary-hover</span></td>
+                  <td>Só a borda muda: <span class="guide-code">border-hover</span></td>
+                  <td>Texto <span class="guide-code">text</span>; link ganha sublinhado</td>
+                </tr>
+                <tr>
+                  <td>Pressionado</td>
+                  <td><span class="guide-code">primary-pressed</span>, instantâneo</td>
+                  <td>Fundo <span class="guide-code">tint-pressed</span>, instantâneo</td>
+                  <td>Fundo <span class="guide-code">tint-pressed</span>, instantâneo</td>
+                </tr>
+                <tr>
+                  <td>Foco</td>
+                  <td colspan="3">
+                    Anel de 2px em <span class="guide-code">focus</span>, afastado 3px, com o raio da peça. Só aparece
+                    pelo teclado (<span class="guide-code">:focus-visible</span>).
+                  </td>
+                </tr>
+                <tr>
+                  <td>Desabilitado</td>
+                  <td>Fundo <span class="guide-code">fill-2</span>, texto <span class="guide-code">text-disabled</span></td>
+                  <td>Borda <span class="guide-code">divider</span>, texto <span class="guide-code">text-disabled</span></td>
+                  <td>Texto <span class="guide-code">text-disabled</span></td>
+                </tr>
+                <tr>
+                  <td>Carregando</td>
+                  <td colspan="3">
+                    A peça mantém largura e altura exatas: o rótulo fica no layout, invisível, com o indicador
+                    centralizado por cima.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Selecionado / aberto</td>
+                  <td>Não se aplica</td>
+                  <td>Fundo <span class="guide-code">tint-selected</span> + borda <span class="guide-code">border-strong</span></td>
+                  <td>Fundo <span class="guide-code">tint-selected</span>; o peso da fonte não muda</td>
+                </tr>
+                <tr>
+                  <td>Tempo</td>
+                  <td colspan="3">
+                    Hover entra em 150ms e sai em 250ms. Abrir leva 350ms, fechar 250ms. Clique não tem transição.
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ COMPONENTES ============================ -->
+      <section class="guide-section" id="componentes">
+        <div class="guide-legend">
+          <h2>Botão</h2>
+          <p>
+            <strong>Primário:</strong> no máximo um por tela visível. É a próxima coisa que a pessoa deve fazer.
+            <strong>Secundário:</strong> ações de mesmo nível que não são a principal. <strong>Texto:</strong> ações
+            discretas, como “Entrar”.
+          </p>
+          <p>O rótulo tem verbo e objeto. O botão nunca muda de largura entre estados.</p>
+        </div>
+        <div class="guide-body">
+          <div class="guide-board">
+            <h3>Exemplos</h3>
+            <div class="guide-examples">
+              <a class="btn btn--primary" href="#componentes">
+                Ver planos e preços
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+              <a class="btn btn--secondary" href="#componentes">Quero o Essential</a>
+              <a class="btn btn--text" href="#componentes">Entrar</a>
+              <a class="btn btn--secondary btn--sm" href="#componentes">Ver planos</a>
+            </div>
+          </div>
+          <div class="guide-board">
+            <h3>Matriz de estados · noite</h3>
+            <div class="guide-scroll">
+              <div class="matrix" style="--cols: 6">
+                <div class="matrix__row matrix__head">
+                  <span>Variante</span><span>Normal</span><span>Hover</span><span>Pressionado</span><span>Foco</span
+                  ><span>Desabilitado</span><span>Carregando</span>
+                </div>
+                <div class="matrix__row">
+                  <span class="matrix__head">Primário</span>
+                  <span class="matrix__cell"><span class="btn btn--primary btn--sm">Quero o Premium</span></span>
+                  <span class="matrix__cell"><span class="btn btn--primary btn--sm is-hover">Quero o Premium</span></span>
+                  <span class="matrix__cell"><span class="btn btn--primary btn--sm is-pressed">Quero o Premium</span></span>
+                  <span class="matrix__cell"><span class="btn btn--primary btn--sm is-focus">Quero o Premium</span></span>
+                  <span class="matrix__cell"><span class="btn btn--primary btn--sm is-disabled">Quero o Premium</span></span>
+                  <span class="matrix__cell"><span class="btn btn--primary btn--sm is-loading">Quero o Premium</span></span>
+                </div>
+                <div class="matrix__row">
+                  <span class="matrix__head">Secundário</span>
+                  <span class="matrix__cell"><span class="btn btn--secondary btn--sm">Quero o Família</span></span>
+                  <span class="matrix__cell"><span class="btn btn--secondary btn--sm is-hover">Quero o Família</span></span>
+                  <span class="matrix__cell"><span class="btn btn--secondary btn--sm is-pressed">Quero o Família</span></span>
+                  <span class="matrix__cell"><span class="btn btn--secondary btn--sm is-focus">Quero o Família</span></span>
+                  <span class="matrix__cell"><span class="btn btn--secondary btn--sm is-disabled">Quero o Família</span></span>
+                  <span class="matrix__cell"><span class="btn btn--secondary btn--sm is-loading">Quero o Família</span></span>
+                </div>
+                <div class="matrix__row">
+                  <span class="matrix__head">Texto</span>
+                  <span class="matrix__cell"><span class="btn btn--text btn--sm">Entrar</span></span>
+                  <span class="matrix__cell"><span class="btn btn--text btn--sm is-hover">Entrar</span></span>
+                  <span class="matrix__cell"><span class="btn btn--text btn--sm is-pressed">Entrar</span></span>
+                  <span class="matrix__cell"><span class="btn btn--text btn--sm is-focus">Entrar</span></span>
+                  <span class="matrix__cell"><span class="btn btn--text btn--sm is-disabled">Entrar</span></span>
+                  <span class="matrix__cell"><span class="btn btn--text btn--sm is-loading">Entrar</span></span>
+                </div>
+              </div>
+            </div>
+            <p class="guide-meta" style="margin-top: var(--space-5)">
+              Selecionado não se aplica: nenhum botão da página alterna estado.
+            </p>
+          </div>
+          <div class="guide-board" data-surface="paper">
+            <h3>Matriz de estados · papel</h3>
+            <div class="guide-scroll">
+              <div class="matrix" style="--cols: 6">
+                <div class="matrix__row matrix__head">
+                  <span>Variante</span><span>Normal</span><span>Hover</span><span>Pressionado</span><span>Foco</span
+                  ><span>Desabilitado</span><span>Carregando</span>
+                </div>
+                <div class="matrix__row">
+                  <span class="matrix__head">Primário</span>
+                  <span class="matrix__cell"><span class="btn btn--primary btn--sm">Quero o Premium</span></span>
+                  <span class="matrix__cell"><span class="btn btn--primary btn--sm is-hover">Quero o Premium</span></span>
+                  <span class="matrix__cell"><span class="btn btn--primary btn--sm is-pressed">Quero o Premium</span></span>
+                  <span class="matrix__cell"><span class="btn btn--primary btn--sm is-focus">Quero o Premium</span></span>
+                  <span class="matrix__cell"><span class="btn btn--primary btn--sm is-disabled">Quero o Premium</span></span>
+                  <span class="matrix__cell"><span class="btn btn--primary btn--sm is-loading">Quero o Premium</span></span>
+                </div>
+                <div class="matrix__row">
+                  <span class="matrix__head">Secundário</span>
+                  <span class="matrix__cell"><span class="btn btn--secondary btn--sm">Quero o Família</span></span>
+                  <span class="matrix__cell"><span class="btn btn--secondary btn--sm is-hover">Quero o Família</span></span>
+                  <span class="matrix__cell"><span class="btn btn--secondary btn--sm is-pressed">Quero o Família</span></span>
+                  <span class="matrix__cell"><span class="btn btn--secondary btn--sm is-focus">Quero o Família</span></span>
+                  <span class="matrix__cell"><span class="btn btn--secondary btn--sm is-disabled">Quero o Família</span></span>
+                  <span class="matrix__cell"><span class="btn btn--secondary btn--sm is-loading">Quero o Família</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-section" id="link">
+        <div class="guide-legend">
+          <h2>Link, chip e prova</h2>
+          <p>
+            <strong>Link com seta:</strong> leva para fora da seção (Manual, Termos). O texto diz o destino: “Ver a
+            Agenda no Manual”, nunca “Saiba mais”.
+          </p>
+          <p>
+            <strong>Chip:</strong> só informa, não é clicável. Os estados dele são de dado, não de interação.
+            <strong>Prova:</strong> fatos que tiram o atrito, sempre verdadeiros.
+          </p>
+        </div>
+        <div class="guide-body">
+          <div class="guide-board">
+            <h3>Link · estados</h3>
+            <div class="guide-scroll">
+              <div class="matrix" style="--cols: 3">
+                <div class="matrix__row matrix__head">
+                  <span>Variante</span><span>Normal</span><span>Hover</span><span>Foco</span>
+                </div>
+                <div class="matrix__row">
+                  <span class="matrix__head">Acento</span>
+                  <span class="matrix__cell"
+                    ><span class="link">Ver no Manual <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow" /></svg></span
+                  ></span>
+                  <span class="matrix__cell"
+                    ><span class="link is-hover">Ver no Manual <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow" /></svg></span
+                  ></span>
+                  <span class="matrix__cell"
+                    ><span class="link is-focus">Ver no Manual <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow" /></svg></span
+                  ></span>
+                </div>
+                <div class="matrix__row">
+                  <span class="matrix__head">Discreto</span>
+                  <span class="matrix__cell"><span class="link link--muted">Termos de Uso</span></span>
+                  <span class="matrix__cell"><span class="link link--muted is-hover">Termos de Uso</span></span>
+                  <span class="matrix__cell"><span class="link link--muted is-focus">Termos de Uso</span></span>
+                </div>
+              </div>
+            </div>
+            <p class="guide-meta" style="margin-top: var(--space-5)">
+              Pressionado, desabilitado, carregando e selecionado não se aplicam: link navega na hora.
+            </p>
+          </div>
+          <div class="guide-pair">
+            <div class="guide-board">
+              <h3>Chip · estados de dado</h3>
+              <div class="guide-examples">
+                <span class="chip">Sem mensalidade</span>
+                <span class="chip chip--accent">Organização + IA</span>
+                <span class="chip chip--success">Tudo em dia</span>
+                <span class="chip chip--warn">Vence em 2 dias</span>
+                <span class="chip chip--danger">Não confirmado</span>
+              </div>
+            </div>
+            <div class="guide-board">
+              <h3>Prova</h3>
+              <ul class="proof">
+                <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check" /></svg>Pix ou cartão</li>
+                <li>
+                  <svg class="icon icon--sm" aria-hidden="true"><use href="#i-check" /></svg>7 dias para pedir
+                  reembolso
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-section" id="cartoes">
+        <div class="guide-legend">
+          <h2>Cartão, aviso e listas</h2>
+          <p>
+            <strong>Cartão:</strong> peça com borda, parada. Não reage ao mouse porque não é clicável; o link fica
+            dentro dele.
+          </p>
+          <p>
+            <strong>Aviso:</strong> limite dito com clareza, logo depois da promessa. <strong>Lista numerada:</strong>
+            só para as 15 IAs; número em espaço de largura fixa, para as colunas alinharem.
+          </p>
+        </div>
+        <div class="guide-body">
+          <div class="guide-pair">
+            <div class="guide-board">
+              <h3>Cartão</h3>
+              <div class="card">
+                <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg></span>
+                <h4 class="text-title">Privado por padrão</h4>
+                <p>Familiares e profissionais veem só as áreas que você autoriza.</p>
+              </div>
+            </div>
+            <div class="guide-board">
+              <h3>Lista de checagem e aviso</h3>
+              <ul class="checklist" style="margin-bottom: var(--space-5)">
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+                  <span>Áudio vira compromisso ou lançamento para você conferir.</span>
+                </li>
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+                  <span>Notas e faturas em PDF organizam as informações financeiras.</span>
+                </li>
+              </ul>
+              <p class="notice">
+                <svg class="icon" aria-hidden="true"><use href="#i-info" /></svg>
+                <span>A IA pode cometer erros e não substitui profissionais de saúde.</span>
+              </p>
+            </div>
+          </div>
+          <div class="guide-board">
+            <h3>Lista numerada</h3>
+            <ol class="numbered">
+              <li><div><h4>Refeições</h4><p>Alimentos e nutrientes a partir da foto do prato.</p></div></li>
+              <li><div><h4>Notas fiscais</h4><p>Compras organizadas a partir da nota, com a sua revisão.</p></div></li>
+              <li><div><h4>Faturas e boletos</h4><p>Valores e vencimentos, também em PDF.</p></div></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-section" id="plano">
+        <div class="guide-legend">
+          <h2>Plano e pergunta</h2>
+          <p>
+            <strong>Plano:</strong> vive no contexto papel. Um só recebe o destaque (borda forte + botão primário); o
+            destaque é uma borda que já existe, então o cartão não muda de tamanho.
+          </p>
+          <p>
+            <strong>Pergunta:</strong> elemento nativo <span class="guide-code">&lt;details&gt;</span>, que funciona
+            sem JavaScript e com teclado. Peça com borda: no hover só a borda muda; aberta ganha fundo e borda forte.
+          </p>
+        </div>
+        <div class="guide-body">
+          <div class="guide-board" data-surface="paper">
+            <h3>Plano · padrão e destaque</h3>
+            <div class="guide-pair">
+              <article class="plan">
+                <div class="plan__head">
+                  <span class="chip">Sem mensalidade</span>
+                  <h4 class="plan__name">Conekta Essential</h4>
+                </div>
+                <div>
+                  <p class="plan__price">R$ 97</p>
+                  <p class="plan__terms">Pagamento único · vitalício</p>
+                </div>
+                <span class="btn btn--secondary btn--block">Quero o Essential</span>
+              </article>
+              <article class="plan plan--featured">
+                <div class="plan__head">
+                  <span class="chip chip--accent">Organização + Inteligência Artificial</span>
+                  <h4 class="plan__name">Conekta Premium</h4>
+                </div>
+                <div>
+                  <p class="plan__price">R$ 19,90<span class="plan__period">/mês</span></p>
+                  <p class="plan__terms">R$ 97 de adesão · 30 primeiros dias inclusos</p>
+                </div>
+                <span class="btn btn--primary btn--block">Quero o Premium</span>
+              </article>
+            </div>
+          </div>
+          <div class="guide-board" data-surface="paper">
+            <h3>Pergunta · fechada, hover, foco e aberta</h3>
+            <div class="faq">
+              <details class="faq__item">
+                <summary class="faq__question">
+                  Fechada: preciso pagar mensalidade?
+                  <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg>
+                </summary>
+                <p class="faq__answer">No Essential, não: você paga R$ 97 uma única vez.</p>
+              </details>
+              <details class="faq__item is-hover">
+                <summary class="faq__question">
+                  Hover: e se eu não gostar?
+                  <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg>
+                </summary>
+                <p class="faq__answer">Você tem 7 dias para pedir o reembolso, conforme os Termos de Uso.</p>
+              </details>
+              <details class="faq__item">
+                <summary class="faq__question is-focus">
+                  Foco pelo teclado: a IA decide alguma coisa por mim?
+                  <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg>
+                </summary>
+                <p class="faq__answer">Não. Você confere a resposta e confirma o que quer guardar.</p>
+              </details>
+              <details class="faq__item" open>
+                <summary class="faq__question">
+                  Aberta: minha família vê tudo o que eu registro?
+                  <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg>
+                </summary>
+                <p class="faq__answer">
+                  Não. Os registros são privados por padrão. Familiares e profissionais veem somente as áreas que você
+                  autoriza.
+                </p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-section" id="estrutura">
+        <div class="guide-legend">
+          <h2>Cabeçalho, barra de ação e aparelho</h2>
+          <p>
+            <strong>Cabeçalho:</strong> transparente no topo, fundo sólido depois de rolar. Sem desfoque de fundo, que
+            pesa na rolagem do celular.
+          </p>
+          <p>
+            <strong>Barra de ação:</strong> só no celular e só enquanto nenhum outro botão primário está na tela.
+            <strong>Aparelho:</strong> moldura das telas; aceita HTML do kit de telas ou uma captura real em imagem.
+          </p>
+        </div>
+        <div class="guide-body">
+          <div class="guide-board">
+            <h3>Cabeçalho · no topo e rolado</h3>
+            <div class="stack stack--5">
+              <div class="site-header" style="position: static">
+                <div class="site-header__inner">
+                  <span class="brand">
+                    <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+                      <rect class="brand__mark-ground" x="0.5" y="0.5" width="31" height="31" rx="9" />
+                      <circle class="brand__mark-link brand__mark-link--soft" cx="12.5" cy="16" r="5.5" />
+                      <circle class="brand__mark-link" cx="19.5" cy="16" r="5.5" />
+                    </svg>
+                    <span class="brand__name">Conekta<span>_All</span></span>
+                  </span>
+                  <div class="site-header__actions">
+                    <span class="btn btn--text btn--sm">Entrar</span>
+                    <span class="btn btn--secondary btn--sm">Ver planos</span>
+                  </div>
+                </div>
+              </div>
+              <div class="site-header is-scrolled" style="position: static">
+                <div class="site-header__inner">
+                  <span class="brand">
+                    <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+                      <rect class="brand__mark-ground" x="0.5" y="0.5" width="31" height="31" rx="9" />
+                      <circle class="brand__mark-link brand__mark-link--soft" cx="12.5" cy="16" r="5.5" />
+                      <circle class="brand__mark-link" cx="19.5" cy="16" r="5.5" />
+                    </svg>
+                    <span class="brand__name">Conekta<span>_All</span></span>
+                  </span>
+                  <div class="site-header__actions">
+                    <span class="btn btn--text btn--sm">Entrar</span>
+                    <span class="btn btn--secondary btn--sm">Ver planos</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="guide-pair">
+            <div class="guide-board">
+              <h3>Barra de ação · visível</h3>
+              <div class="action-bar is-visible" style="position: static; display: flex">
+                <p class="action-bar__text"><strong>A partir de R$ 97</strong>Pagamento único ou planos com IA</p>
+                <span class="btn btn--primary btn--sm">Ver planos</span>
+              </div>
+              <p class="guide-meta" style="margin-top: var(--space-4)">
+                Escondida: sai da tela por baixo e fica fora da ordem de foco.
+              </p>
+            </div>
+            <div class="guide-board">
+              <h3>Aparelho · recorte de tela</h3>
+              <div class="fragment" data-surface="app">
+                <div class="app-body">
+                  <div class="app-seg"><span class="is-selected">Dia</span><span>Semana</span><span>Mês</span></div>
+                  <ul class="app-list">
+                    <li class="app-card app-row">
+                      <span class="app-row__slot">08:30</span>
+                      <div>
+                        <p class="app-row__title">Consulta com a cardiologista Dra. Maria Fernanda de Albuquerque</p>
+                        <p class="app-meta">Compromisso</p>
+                      </div>
+                    </li>
+                    <li class="app-card app-row">
+                      <span class="app-row__slot">19:30</span>
+                      <div>
+                        <p class="app-row__title">Treino de futebol</p>
+                        <p class="app-meta">Agenda compartilhada</p>
+                      </div>
+                      <span class="app-chip app-chip--primary">Pedro</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <p class="guide-meta" style="margin-top: var(--space-4)">
+                Kit de telas em <span class="guide-code">assets/css/screens.css</span>. Modelos em
+                <span class="guide-code">docs/telas/</span>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== ÍNDICE ============================== -->
+      <section class="guide-section" id="indice">
+        <div class="guide-legend">
+          <h2>Índice de componentes</h2>
+          <p>Uma linha por peça. Atualize na mesma mudança em que a peça mudar.</p>
+        </div>
+        <div class="guide-body">
+          <div class="guide-board">
+            <div class="guide-scroll">
+              <table class="guide-table">
+                <tr><th>Peça</th><th>Onde os estados estão desenhados</th><th>Código</th><th>Situação</th></tr>
+                <tr><td>Botão</td><td>Guia › Botão › Matriz (noite e papel)</td><td>components.css · .btn</td><td>pronto</td></tr>
+                <tr><td>Link</td><td>Guia › Link › estados</td><td>components.css · .link</td><td>pronto</td></tr>
+                <tr><td>Chip</td><td>Guia › Chip › estados de dado</td><td>components.css · .chip</td><td>pronto</td></tr>
+                <tr><td>Prova</td><td>Guia › Prova</td><td>components.css · .proof</td><td>pronto</td></tr>
+                <tr><td>Cartão</td><td>Guia › Cartão (peça parada)</td><td>components.css · .card</td><td>pronto</td></tr>
+                <tr><td>Lista de checagem</td><td>Guia › Cartão, aviso e listas</td><td>components.css · .checklist</td><td>pronto</td></tr>
+                <tr><td>Lista numerada</td><td>Guia › Lista numerada</td><td>components.css · .numbered</td><td>pronto</td></tr>
+                <tr><td>Aviso</td><td>Guia › Cartão, aviso e listas</td><td>components.css · .notice</td><td>pronto</td></tr>
+                <tr><td>Plano</td><td>Guia › Plano › padrão e destaque</td><td>components.css · .plan</td><td>pronto</td></tr>
+                <tr><td>Pergunta</td><td>Guia › Pergunta › 4 estados</td><td>components.css · .faq</td><td>pronto</td></tr>
+                <tr><td>Faixa</td><td>Página › Planos › garantia</td><td>components.css · .band</td><td>pronto, sem estados (parada)</td></tr>
+                <tr><td>Cabeçalho</td><td>Guia › Cabeçalho › topo e rolado</td><td>components.css · .site-header</td><td>pronto</td></tr>
+                <tr><td>Barra de ação</td><td>Guia › Barra de ação</td><td>components.css · .action-bar</td><td>pronto</td></tr>
+                <tr><td>Rodapé</td><td>Página › Rodapé</td><td>components.css · .site-footer</td><td>pronto</td></tr>
+                <tr><td>Aparelho e recorte</td><td>Guia › Aparelho</td><td>components.css · .device / screens.css · .fragment</td><td>pronto</td></tr>
+                <tr><td>Kit de telas do app</td><td>docs/telas/ (9 modelos)</td><td>screens.css · .app-*</td><td>pronto, ilustrativo</td></tr>
+                <tr><td>Campo de formulário</td><td>—</td><td>—</td><td>não existe: a página não coleta dados</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Ícones usados no guia (mesmo conjunto da página) -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v5.5M12 7.5h.01" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <script src="../assets/js/guide.js"></script>
+  </body>
+</html>

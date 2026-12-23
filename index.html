@@ -1,0 +1,1318 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Conekta_All — sua vida e sua família em um só aplicativo</title>
+    <meta
+      name="description"
+      content="Agenda, dinheiro, saúde, rotina e família em um aplicativo, não em dez. A partir de R$ 97 em pagamento único, com 7 dias para pedir reembolso."
+    />
+    <!-- PRÉVIA: remova a linha abaixo quando a página for para o domínio final (ver README.md) -->
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#050a14" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Conekta_All" />
+    <meta property="og:title" content="Conekta_All — sua vida e sua família em um só aplicativo" />
+    <meta
+      property="og:description"
+      content="Agenda, dinheiro, saúde, rotina e família em um aplicativo, não em dez. A partir de R$ 97 em pagamento único, com 7 dias para pedir reembolso."
+    />
+    <!-- Redes sociais exigem endereço completo aqui: troque ao mudar de domínio (ver README.md) -->
+    <meta property="og:url" content="https://chiulegends-design.github.io/conekta-all-site/" />
+    <meta property="og:image" content="https://chiulegends-design.github.io/conekta-all-site/assets/img/og-cover.png?v=1" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="stylesheet" href="assets/css/tokens.css?v=1" />
+    <link rel="stylesheet" href="assets/css/base.css?v=1" />
+    <link rel="stylesheet" href="assets/css/components.css?v=1" />
+    <link rel="stylesheet" href="assets/css/screens.css?v=1" />
+    <link rel="stylesheet" href="assets/css/landing.css?v=1" />
+    <script src="assets/js/main.js?v=1" defer></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div data-scroll-sentinel aria-hidden="true"></div>
+
+    <!-- Conjunto único de ícones (traço 1.75) -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24">
+          <rect x="3" y="4.5" width="18" height="16.5" rx="3" />
+          <path d="M3 9.5h18M8 2.5v4M16 2.5v4" />
+        </symbol>
+        <symbol id="i-wallet" viewBox="0 0 24 24">
+          <rect x="3" y="5.5" width="18" height="13" rx="3" />
+          <path d="M3 10h18M15 14.5h2.5" />
+        </symbol>
+        <symbol id="i-heart" viewBox="0 0 24 24">
+          <path d="M12 20.5s-7.5-4.6-7.5-10.2a4.2 4.2 0 0 1 7.5-2.6 4.2 4.2 0 0 1 7.5 2.6c0 5.600-7.5 10.2-7.5 10.2Z" />
+        </symbol>
+        <symbol id="i-users" viewBox="0 0 24 24">
+          <circle cx="9" cy="8" r="3.5" />
+          <path d="M2.500 20a6.5 6.5 0 0 1 13 0M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.600a6.500 6.500 0 0 1 3.500 5.400" />
+        </symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24">
+          <path d="M12 3 4.500 6v5.500c0 4.700 3.200 8.200 7.500 9.500 4.300-1.300 7.500-4.800 7.500-9.500V6L12 3Z" />
+          <path d="m9 12 2.200 2.200L15 10.400" />
+        </symbol>
+        <symbol id="i-key" viewBox="0 0 24 24">
+          <circle cx="8" cy="15.500" r="4.500" />
+          <path d="m11.200 12.300 8.300-8.300M16.500 7l2.500 2.500M14 9.500l2 2" />
+        </symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24">
+          <rect x="4.500" y="10.500" width="15" height="10" rx="2.500" />
+          <path d="M8 10.500v-3a4 4 0 0 1 8 0v3" />
+        </symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24">
+          <path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12Z" />
+          <circle cx="12" cy="12" r="3" />
+        </symbol>
+        <symbol id="i-info" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v5.500M12 7.500h.01" />
+        </symbol>
+        <symbol id="i-home" viewBox="0 0 24 24">
+          <path d="M4 10.500 12 4l8 6.500V19a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 19v-8.500Z" />
+          <path d="M9.500 20.500v-6h5v6" />
+        </symbol>
+        <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.500-6 4 12 2.500-6h5" /></symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24">
+          <path d="M5.500 4h13A1.500 1.500 0 0 1 20 5.500v9a1.500 1.500 0 0 1-1.500 1.500H10l-4.500 4v-4A1.500 1.500 0 0 1 4 14.500v-9A1.500 1.500 0 0 1 5.500 4Z" />
+        </symbol>
+        <symbol id="i-cloud" viewBox="0 0 24 24">
+          <path d="M7.500 19h9.500a4 4 0 0 0 .6-7.950 5.500 5.500 0 0 0-10.600 1.200A3.400 3.400 0 0 0 7.500 19Z" />
+        </symbol>
+        <symbol id="i-bell" viewBox="0 0 24 24">
+          <path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 2h-15l1.500-2ZM10 21h4" />
+        </symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l10-6.500-10-6.500Z" /></symbol>
+        <symbol id="i-refund" viewBox="0 0 24 24">
+          <path d="M4 12a8 8 0 1 0 2.600-5.900" />
+          <path d="M4 4.500v4h4M12 8v4.500l3 1.500" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- ================================ CABEÇALHO ================================ -->
+    <header class="site-header" data-header>
+      <div class="container site-header__inner">
+        <a class="brand" href="#topo" aria-label="Conekta_All, voltar ao início">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect class="brand__mark-ground" x="0.5" y="0.5" width="31" height="31" rx="9" />
+            <circle class="brand__mark-link brand__mark-link--soft" cx="12.5" cy="16" r="5.5" />
+            <circle class="brand__mark-link" cx="19.5" cy="16" r="5.5" />
+          </svg>
+          <span class="brand__name">Conekta<span>_All</span></span>
+        </a>
+
+        <nav class="site-nav" aria-label="Seções da página">
+          <a href="#por-dentro">Por dentro</a>
+          <a href="#whatsapp">WhatsApp</a>
+          <a href="#ias">As 15 IAs</a>
+          <a href="#planos">Planos</a>
+          <a href="#privacidade">Privacidade</a>
+        </nav>
+
+        <div class="site-header__actions">
+          <a class="btn btn--text btn--sm" href="https://conekta-all.lovable.app/" data-app-link>Entrar</a>
+          <a class="btn btn--secondary btn--sm" href="#planos">Ver planos</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <!-- ============================== PRIMEIRA DOBRA ============================== -->
+      <section class="hero" id="topo" data-hide-action-bar>
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <p class="eyebrow">Vidas organizadas. Famílias conectadas.</p>
+            <h1 class="text-display">
+              Sua vida e sua família em um só aplicativo. <span class="text-emphasis">Não em dez.</span>
+            </h1>
+            <p class="text-body-lg text-muted measure">
+              Agenda, contas, saúde, rotina e casa organizadas no Conekta_All. Compartilhe com cônjuge e filhos só o
+              que você escolher.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#planos">
+                Ver planos e preços
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+              <a class="link" href="https://conekta-all.lovable.app/manual?produto=all" data-app-link>
+                Explorar as telas no Manual
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+            </div>
+            <ul class="proof">
+              <li>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-check" /></svg>A partir de R$ 97 em
+                pagamento único
+              </li>
+              <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check" /></svg>Pix ou cartão</li>
+              <li>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-check" /></svg>7 dias para pedir reembolso
+              </li>
+            </ul>
+          </div>
+
+          <div class="hero__visual">
+            <!-- TELA: Resumo (docs/telas/01-resumo.md) -->
+            <div
+              class="device"
+              role="img"
+              aria-label="Tela Resumo do aplicativo: saudação, versículo do dia, clima e a rotina de hoje com itens para marcar."
+            >
+              <div class="device__screen" data-surface="app" aria-hidden="true">
+                <div class="app-bar">
+                  <div>
+                    <p class="app-bar__title">Resumo</p>
+                    <p class="app-bar__sub">Minha Vida</p>
+                  </div>
+                  <div class="app-bar__icons">
+                    <svg class="icon icon--sm"><use href="#i-bell" /></svg>
+                  </div>
+                </div>
+                <div class="app-body">
+                  <div>
+                    <p class="app-label">Sábado, 31 de outubro</p>
+                    <p class="app-h1">Boa tarde, Ana</p>
+                  </div>
+                  <div class="app-card">
+                    <p class="app-quote">
+                      “Deleita-te também no Senhor, e ele te concederá o que deseja o teu coração.”
+                    </p>
+                    <p class="app-meta">Salmos 37:4 · <span class="app-strong">Abrir a Bíblia</span></p>
+                  </div>
+                  <div class="app-card app-row">
+                    <span class="app-row__slot"><svg class="icon"><use href="#i-cloud" /></svg></span>
+                    <div>
+                      <p class="app-row__title">27° · Nublado</p>
+                      <p class="app-meta">Máx. 27° · mín. 17° · chuva de 1,9 mm</p>
+                    </div>
+                  </div>
+                  <div class="app-group">
+                    <p class="app-label">Rotina de hoje</p>
+                    <ul class="app-list">
+                      <li class="app-card app-row app-row--compact">
+                        <span class="app-check is-done"><svg class="icon"><use href="#i-check" /></svg></span>
+                        <p class="app-row__title is-done">Oração e leitura da Bíblia</p>
+                        <span class="app-row__end">06:30</span>
+                      </li>
+                      <li class="app-card app-row app-row--compact">
+                        <span class="app-check is-done"><svg class="icon"><use href="#i-check" /></svg></span>
+                        <p class="app-row__title is-done">Caminhada de 30 minutos</p>
+                        <span class="app-row__end">07:00</span>
+                      </li>
+                      <li class="app-card app-row app-row--compact">
+                        <span class="app-check"></span>
+                        <p class="app-row__title">Consulta com a cardiologista Dra. Maria Fernanda de Albuquerque</p>
+                        <span class="app-row__end">08:30</span>
+                      </li>
+                      <li class="app-card app-row app-row--compact">
+                        <span class="app-check"></span>
+                        <p class="app-row__title">Buscar a Júlia na natação</p>
+                        <span class="app-row__end">17:30</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="app-tabbar">
+                  <span class="is-selected"><svg class="icon icon--sm"><use href="#i-home" /></svg>Resumo</span>
+                  <span><svg class="icon icon--sm"><use href="#i-calendar" /></svg>Agenda</span>
+                  <span class="app-tabbar__add"><svg class="icon icon--sm"><use href="#i-plus" /></svg></span>
+                  <span><svg class="icon icon--sm"><use href="#i-wallet" /></svg>Dinheiro</span>
+                  <span><svg class="icon icon--sm"><use href="#i-heart" /></svg>Saúde</span>
+                </div>
+              </div>
+            </div>
+            <p class="device-caption">Tela ilustrativa · dados fictícios</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ MENOS APLICATIVOS ============================ -->
+      <section class="section section--surface" id="menos-aplicativos">
+        <div class="container stack stack--12">
+          <header class="section-head section-head--center" data-reveal>
+            <p class="eyebrow">Menos aplicativos. Mais vida.</p>
+            <h2 class="text-headline">Pare de pagar várias assinaturas para organizar uma vida só.</h2>
+            <p class="text-body-lg">
+              O Conekta_All faz o trabalho de mais de dez aplicativos. Você organiza o dia sem trocar de tela, com IAs
+              especializadas ajudando em cada tarefa. E, se quiser, compartilha informações com filhos, cônjuge e quem
+              mais for importante: cada pessoa escolhe o que mostrar.
+            </p>
+          </header>
+
+          <ul class="chips chips--center" aria-label="O que o Conekta_All reúne" data-reveal>
+            <li class="chip">Agenda</li>
+            <li class="chip">Contas e cartões</li>
+            <li class="chip">Refeições</li>
+            <li class="chip">Treinos</li>
+            <li class="chip">Hábitos</li>
+            <li class="chip">Listas e despensa</li>
+            <li class="chip">Clima</li>
+            <li class="chip">Bíblia</li>
+            <li class="chip">Documentos</li>
+            <li class="chip">Milhas</li>
+            <li class="chip">SOS</li>
+          </ul>
+
+          <ul class="pillars" data-reveal>
+            <li class="card">
+              <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar" /></svg></span>
+              <h3 class="text-title">Sua agenda</h3>
+              <p>Compromissos, lembretes e Google Agenda no mesmo calendário.</p>
+            </li>
+            <li class="card">
+              <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-wallet" /></svg></span>
+              <h3 class="text-title">Seu dinheiro</h3>
+              <p>Contas, cartões, metas e o que vem pela frente.</p>
+            </li>
+            <li class="card">
+              <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-heart" /></svg></span>
+              <h3 class="text-title">Sua saúde</h3>
+              <p>Refeições, treinos, sono e relatório para acompanhar.</p>
+            </li>
+            <li class="card">
+              <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-users" /></svg></span>
+              <h3 class="text-title">Suas conexões</h3>
+              <p>Família e contatos importantes, com o que cada um autoriza.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- =============================== POR DENTRO =============================== -->
+      <section class="section" id="por-dentro">
+        <div class="container stack stack--12">
+          <header class="section-head" data-reveal>
+            <p class="eyebrow">Conheça por dentro</p>
+            <h2 class="text-headline">Abra o aplicativo e veja o que importa hoje.</h2>
+          </header>
+
+          <div class="feature feature--reverse" data-reveal>
+            <div class="feature__copy">
+              <div class="feature__block">
+                <h3 class="text-title-lg">O dia inteiro em um olhar.</h3>
+                <p>
+                  Versículo do dia com acesso à Bíblia, previsão do tempo, compromissos e hábitos para marcar. Do
+                  remédio à caminhada, a rotina fica à mão.
+                </p>
+                <a class="link" href="https://conekta-all.lovable.app/manual?produto=all&tela=resumo" data-app-link>
+                  Ver o Resumo no Manual
+                  <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </a>
+              </div>
+              <div class="feature__block">
+                <h3 class="text-title-lg">Cuidados e oportunidades do dia.</h3>
+                <p>
+                  Refeições, treinos, diário e relatório de saúde. No Premium, o Radar reúne e-mails, boletos e
+                  oportunidades de milhas para você conferir.
+                </p>
+                <a class="link" href="https://conekta-all.lovable.app/manual?produto=all&tela=resumo-2" data-app-link>
+                  Ver Saúde e Radar no Manual
+                  <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="feature__visual">
+              <!-- TELA: Saúde de hoje e Radar (docs/telas/02-saude-radar.md) -->
+              <div
+                class="device"
+                role="img"
+                aria-label="Tela Resumo, parte de saúde e Radar: lanche e treino do dia, relatório em PDF, um boleto que vence em dois dias e uma oportunidade de milhas."
+              >
+                <div class="device__screen" data-surface="app" aria-hidden="true">
+                  <div class="app-bar">
+                    <div>
+                      <p class="app-bar__title">Resumo</p>
+                      <p class="app-bar__sub">Minha Vida</p>
+                    </div>
+                    <div class="app-bar__icons">
+                      <svg class="icon icon--sm"><use href="#i-bell" /></svg>
+                    </div>
+                  </div>
+                  <div class="app-body">
+                    <div class="app-group">
+                      <p class="app-label">Saúde de hoje</p>
+                      <div class="app-card app-row">
+                        <span class="app-row__slot">16:00</span>
+                        <div>
+                          <p class="app-row__title">Lanche da tarde</p>
+                          <p class="app-meta">Registrar refeição</p>
+                        </div>
+                        <span class="app-btn app-btn--ghost">Foto</span>
+                      </div>
+                      <div class="app-card app-row">
+                        <span class="app-row__slot"><svg class="icon icon--sm"><use href="#i-pulse" /></svg></span>
+                        <div>
+                          <p class="app-row__title">Treino A · Pernas e glúteos</p>
+                          <p class="app-meta">6 exercícios · 45 min</p>
+                        </div>
+                        <span class="app-btn">Iniciar</span>
+                      </div>
+                      <div class="app-chips">
+                        <span class="app-chip">Relatório de saúde em PDF</span>
+                        <span class="app-chip">Meu diário</span>
+                      </div>
+                    </div>
+                    <div class="app-group">
+                      <p class="app-label">Radar · Premium</p>
+                      <div class="app-card app-group">
+                        <div class="app-split">
+                          <p class="app-row__title">E-mails e boletos</p>
+                          <span class="app-chip app-chip--warn">Vence em 2 dias</span>
+                        </div>
+                        <div class="app-split">
+                          <p class="app-meta">Condomínio Residencial Jardim das Acácias</p>
+                          <span class="app-value">R$ 612,40</span>
+                        </div>
+                      </div>
+                      <div class="app-card app-group">
+                        <div class="app-split">
+                          <p class="app-row__title">Radar dos pontos</p>
+                          <span class="app-chip app-chip--primary">Milhas</span>
+                        </div>
+                        <p class="app-meta">Transferência de pontos com bônus até domingo. Confira as regras.</p>
+                      </div>
+                      <div class="app-card app-split">
+                        <p class="app-row__title">Caixa de entrada</p>
+                        <span class="app-chip app-chip--success">Tudo em dia</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="app-tabbar">
+                    <span class="is-selected"><svg class="icon icon--sm"><use href="#i-home" /></svg>Resumo</span>
+                    <span><svg class="icon icon--sm"><use href="#i-calendar" /></svg>Agenda</span>
+                    <span class="app-tabbar__add"><svg class="icon icon--sm"><use href="#i-plus" /></svg></span>
+                    <span><svg class="icon icon--sm"><use href="#i-wallet" /></svg>Dinheiro</span>
+                    <span><svg class="icon icon--sm"><use href="#i-heart" /></svg>Saúde</span>
+                  </div>
+                </div>
+              </div>
+              <p class="device-caption">Tela ilustrativa · dados fictícios</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ AGENDA E FINANÇAS ============================ -->
+      <section class="section section--surface" id="agenda">
+        <div class="container stack stack--12">
+          <header class="section-head" data-reveal>
+            <p class="eyebrow">Agenda e finanças</p>
+            <h2 class="text-headline">Menos esquecimentos. Mais <span class="text-emphasis">controle</span>.</h2>
+          </header>
+
+          <div class="features">
+            <div class="feature" data-reveal>
+              <div class="feature__copy">
+                <h3 class="text-title-lg">Sua agenda, conectada.</h3>
+                <p>
+                  Organize compromissos, integre com o Google Agenda e veja a agenda de quem está conectado a você,
+                  quando a pessoa autorizar.
+                </p>
+                <a class="link" href="https://conekta-all.lovable.app/manual?produto=all&tela=agenda-dia" data-app-link>
+                  Ver a Agenda no Manual
+                  <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </a>
+              </div>
+              <div class="feature__visual">
+                <!-- TELA: Agenda (docs/telas/03-agenda.md) -->
+                <div
+                  class="device"
+                  role="img"
+                  aria-label="Tela Agenda: visão do dia com consulta às 8h30, pagamento do IPVA às 9h, uma tarefa às 18h e um compromisso compartilhado pelo Pedro às 19h30."
+                >
+                  <div class="device__screen" data-surface="app" aria-hidden="true">
+                    <div class="app-bar">
+                      <div>
+                        <p class="app-bar__title">Agenda</p>
+                        <p class="app-bar__sub">Minha Vida</p>
+                      </div>
+                      <div class="app-bar__icons">
+                        <svg class="icon icon--sm"><use href="#i-bell" /></svg>
+                      </div>
+                    </div>
+                    <div class="app-body">
+                      <div class="app-card app-row">
+                        <span class="app-row__slot"><svg class="icon icon--sm"><use href="#i-calendar" /></svg></span>
+                        <div>
+                          <p class="app-row__title">Google Agenda</p>
+                          <p class="app-meta">Opcional: junte as suas agendas</p>
+                        </div>
+                        <span class="app-btn">Conectar</span>
+                      </div>
+                      <div class="app-seg">
+                        <span class="is-selected">Dia</span><span>Semana</span><span>Mês</span>
+                      </div>
+                      <div class="app-group">
+                        <div class="app-split">
+                          <p class="app-label">Hoje</p>
+                          <p class="app-meta">4 itens</p>
+                        </div>
+                        <ul class="app-list">
+                          <li class="app-card app-row">
+                            <span class="app-row__slot">08:30</span>
+                            <div>
+                              <p class="app-row__title">Consulta com a cardiologista</p>
+                              <p class="app-meta">Compromisso</p>
+                            </div>
+                          </li>
+                          <li class="app-card app-row">
+                            <span class="app-row__slot">09:00</span>
+                            <div>
+                              <p class="app-row__title">Pagar IPVA</p>
+                              <p class="app-meta">Compromisso · lembrete ligado</p>
+                            </div>
+                          </li>
+                          <li class="app-card app-row">
+                            <span class="app-row__slot">18:00</span>
+                            <div>
+                              <p class="app-row__title">Finalizar a apresentação do trimestre para a diretoria</p>
+                              <p class="app-meta">Tarefa</p>
+                            </div>
+                          </li>
+                          <li class="app-card app-row">
+                            <span class="app-row__slot">19:30</span>
+                            <div>
+                              <p class="app-row__title">Treino de futebol</p>
+                              <p class="app-meta">Agenda compartilhada</p>
+                            </div>
+                            <span class="app-chip app-chip--primary">Pedro</span>
+                          </li>
+                        </ul>
+                        <div class="app-card app-card--dashed">+ Adicionar neste dia</div>
+                      </div>
+                    </div>
+                    <div class="app-tabbar">
+                      <span><svg class="icon icon--sm"><use href="#i-home" /></svg>Resumo</span>
+                      <span class="is-selected"><svg class="icon icon--sm"><use href="#i-calendar" /></svg>Agenda</span>
+                      <span class="app-tabbar__add"><svg class="icon icon--sm"><use href="#i-plus" /></svg></span>
+                      <span><svg class="icon icon--sm"><use href="#i-wallet" /></svg>Dinheiro</span>
+                      <span><svg class="icon icon--sm"><use href="#i-heart" /></svg>Saúde</span>
+                    </div>
+                  </div>
+                </div>
+                <p class="device-caption">Tela ilustrativa · dados fictícios</p>
+              </div>
+            </div>
+
+            <div class="feature feature--reverse" data-reveal>
+              <div class="feature__copy">
+                <h3 class="text-title-lg">Seu dinheiro, às claras.</h3>
+                <p>
+                  Contas, cartões, gastos, receitas, metas e calendário financeiro. Veja o que entrou, o que saiu e o
+                  que vem pela frente, sem perder o histórico.
+                </p>
+                <a class="link" href="https://conekta-all.lovable.app/manual?produto=all&tela=dinheiro" data-app-link>
+                  Ver Meu Dinheiro no Manual
+                  <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </a>
+              </div>
+              <div class="feature__visual">
+                <!-- TELA: Meu Dinheiro (docs/telas/04-dinheiro.md) -->
+                <div
+                  class="device"
+                  role="img"
+                  aria-label="Tela Meu Dinheiro: saldo atual de 19.340 reais e 32 centavos, entradas de 11 mil, saídas de 3.410 e as próximas contas a vencer."
+                >
+                  <div class="device__screen" data-surface="app" aria-hidden="true">
+                    <div class="app-bar">
+                      <div>
+                        <p class="app-bar__title">Meu Dinheiro</p>
+                        <p class="app-bar__sub">Minha Vida</p>
+                      </div>
+                      <div class="app-bar__icons">
+                        <svg class="icon icon--sm"><use href="#i-eye" /></svg>
+                      </div>
+                    </div>
+                    <div class="app-body">
+                      <div class="app-card app-card--inverse app-group">
+                        <p class="app-label">Saldo atual</p>
+                        <p class="app-figure">R$ 19.340,32</p>
+                        <div class="app-stats">
+                          <div class="app-stat">
+                            <p class="app-meta">Recebi neste mês</p>
+                            <p class="app-value">R$ 11.000,00</p>
+                          </div>
+                          <div class="app-stat">
+                            <p class="app-meta">Gastei neste mês</p>
+                            <p class="app-value">R$ 3.410,00</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="app-card app-group">
+                        <p class="app-label">Painel financeiro</p>
+                        <div class="app-split">
+                          <p>Entradas</p>
+                          <p class="app-value app-value--in">R$ 11.000,00</p>
+                        </div>
+                        <div class="app-meter"><span class="w-100"></span></div>
+                        <div class="app-split">
+                          <p>Saídas</p>
+                          <p class="app-value app-value--out">R$ 3.410,00</p>
+                        </div>
+                        <div class="app-meter app-meter--out"><span class="w-31"></span></div>
+                        <div class="app-split">
+                          <p class="app-row__title">Fluxo do mês</p>
+                          <p class="app-value app-value--in">+R$ 7.590,00</p>
+                        </div>
+                      </div>
+                      <div class="app-group">
+                        <p class="app-label">Vem pela frente</p>
+                        <ul class="app-list">
+                          <li class="app-card app-row">
+                            <span class="app-row__slot">05/11</span>
+                            <p class="app-row__title">Cartão final 4821</p>
+                            <span class="app-row__end app-row__end--strong">R$ 1.284,90</span>
+                          </li>
+                          <li class="app-card app-row">
+                            <span class="app-row__slot">10/11</span>
+                            <p class="app-row__title">Condomínio Residencial Jardim das Acácias</p>
+                            <span class="app-row__end app-row__end--strong">R$ 612,40</span>
+                          </li>
+                          <li class="app-card app-row">
+                            <span class="app-row__slot">15/11</span>
+                            <p class="app-row__title">Escola da Júlia</p>
+                            <span class="app-row__end app-row__end--strong">R$ 1.150,00</span>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                    <div class="app-tabbar">
+                      <span><svg class="icon icon--sm"><use href="#i-home" /></svg>Resumo</span>
+                      <span><svg class="icon icon--sm"><use href="#i-calendar" /></svg>Agenda</span>
+                      <span class="app-tabbar__add"><svg class="icon icon--sm"><use href="#i-plus" /></svg></span>
+                      <span class="is-selected"><svg class="icon icon--sm"><use href="#i-wallet" /></svg>Dinheiro</span>
+                      <span><svg class="icon icon--sm"><use href="#i-heart" /></svg>Saúde</span>
+                    </div>
+                  </div>
+                </div>
+                <p class="device-caption">Tela ilustrativa · dados fictícios</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================ WHATSAPP ================================ -->
+      <section class="section" id="whatsapp">
+        <div class="container">
+          <div class="feature" data-reveal>
+            <div class="feature__copy">
+              <p class="eyebrow">WhatsApp Assessor · Premium</p>
+              <h2 class="text-headline">Fale no WhatsApp. Confira e confirme.</h2>
+              <p class="text-body-lg">
+                No Premium, texto, áudio, foto e PDF viram registros do seu dia. Envie uma nota fiscal, conte uma
+                despesa ou lembre um compromisso: você confere a resposta e confirma o que quer guardar.
+              </p>
+              <ul class="checklist">
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+                  <span>Áudio vira compromisso ou lançamento para você conferir.</span>
+                </li>
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+                  <span>Foto da refeição ajuda a acompanhar a alimentação.</span>
+                </li>
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+                  <span>Notas e faturas em PDF organizam as informações financeiras.</span>
+                </li>
+              </ul>
+              <a class="link" href="https://conekta-all.lovable.app/manual?produto=all&tela=sos-casa" data-app-link>
+                Conhecer os assistentes no Manual
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+            </div>
+
+            <div class="feature__visual">
+              <!-- TELA: Conversa no WhatsApp (docs/telas/05-whatsapp.md) -->
+              <div
+                class="device"
+                role="img"
+                aria-label="Conversa ilustrativa com o WhatsApp Assessor: um áudio vira um compromisso de dentista para confirmar e a foto de uma nota vira um lançamento de 286 reais e 40 centavos para confirmar."
+              >
+                <div class="device__screen" data-surface="app" aria-hidden="true">
+                  <div class="app-bar">
+                    <div>
+                      <p class="app-bar__title">WhatsApp Assessor</p>
+                      <p class="app-bar__sub">Conekta_All</p>
+                    </div>
+                    <div class="app-bar__icons">
+                      <svg class="icon icon--sm"><use href="#i-chat" /></svg>
+                    </div>
+                  </div>
+                  <div class="chat">
+                    <div class="chat__msg chat__msg--out">
+                      <div class="chat__audio">
+                        <svg class="icon icon--sm"><use href="#i-play" /></svg>
+                        <span class="chat__wave"
+                          ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+                          ><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span
+                        >
+                        <span class="app-meta">0:09</span>
+                      </div>
+                    </div>
+                    <div class="chat__msg">
+                      <p>Entendi: <strong>Dentista da Júlia</strong>, quinta, 05/11, às 14:00. Guardo na agenda?</p>
+                      <div class="chat__actions">
+                        <span class="app-btn">Confirmar</span><span class="app-btn app-btn--ghost">Corrigir</span>
+                      </div>
+                    </div>
+                    <div class="chat__msg chat__msg--out">
+                      <div class="chat__receipt"><i></i><i></i><i></i><i></i><i></i></div>
+                      <p class="app-meta">Foto da nota do mercado</p>
+                    </div>
+                    <div class="chat__msg">
+                      <p>Nota de <strong>R$ 286,40</strong>, 12 itens. Lanço em Alimentação?</p>
+                      <div class="chat__actions">
+                        <span class="app-btn">Confirmar</span><span class="app-btn app-btn--ghost">Corrigir</span>
+                      </div>
+                    </div>
+                    <div class="chat__msg chat__msg--out"><p>Lembrar de pagar o IPVA dia 10</p></div>
+                    <div class="chat__msg">
+                      <p>Lembrete para <strong>10/11</strong>: Pagar IPVA. Confirma?</p>
+                      <div class="chat__actions">
+                        <span class="app-btn">Confirmar</span><span class="app-btn app-btn--ghost">Corrigir</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="device-caption">Conversa ilustrativa · dados fictícios</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================== CLIMA ================================== -->
+      <section class="section section--flush-top" id="clima">
+        <div class="container">
+          <div class="feature feature--reverse" data-reveal>
+            <div class="feature__copy">
+              <h2 class="text-title-lg">Clima para planejar o dia e a semana.</h2>
+              <p>
+                A previsão combina ECMWF, ICON e GFS, três dos principais sistemas de previsão do tempo do mundo, com
+                a localização do seu bairro e atualização periódica.
+              </p>
+              <a class="link" href="https://conekta-all.lovable.app/manual?produto=all&tela=clima" data-app-link>
+                Ver o Clima no Manual
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+            </div>
+            <div class="feature__visual">
+              <!-- TELA: Clima (docs/telas/06-clima.md) -->
+              <div
+                class="device"
+                role="img"
+                aria-label="Tela Clima: 20 graus e céu limpo agora, sem chuva nas próximas duas horas, previsão hora a hora e dos próximos dias."
+              >
+                <div class="device__screen" data-surface="app" aria-hidden="true">
+                  <div class="wx">
+                    <div class="wx__now">
+                      <p class="app-label">Sua região</p>
+                      <p class="wx__temp">20°</p>
+                      <p class="app-row__title">Céu limpo</p>
+                      <p class="app-meta">Máx. 27° · mín. 17°</p>
+                    </div>
+                    <div class="app-card">
+                      <p class="app-row__title">Sem chuva prevista nas próximas 2h</p>
+                      <p class="app-meta">Vento a 14 km/h · estimativa para o seu bairro</p>
+                    </div>
+                    <div class="app-card app-group">
+                      <p class="app-label">Hora a hora</p>
+                      <div class="wx__hours">
+                        <span><span class="app-meta">Agora</span><strong>20°</strong></span>
+                        <span><span class="app-meta">22h</span><strong>19°</strong></span>
+                        <span><span class="app-meta">23h</span><strong>19°</strong></span>
+                        <span><span class="app-meta">00h</span><strong>18°</strong></span>
+                        <span><span class="app-meta">01h</span><strong>18°</strong></span>
+                        <span><span class="app-meta">02h</span><strong>17°</strong></span>
+                      </div>
+                    </div>
+                    <div class="app-card">
+                      <p class="app-label">Próximos dias</p>
+                      <div class="wx__day"><span>Hoje</span><i class="wx__range"></i><span>14° – 28°</span></div>
+                      <div class="wx__day"><span>Qua</span><i class="wx__range"></i><span>17° – 27°</span></div>
+                      <div class="wx__day"><span>Qui</span><i class="wx__range"></i><span>18° – 30°</span></div>
+                      <div class="wx__day"><span>Sex</span><i class="wx__range"></i><span>19° – 31°</span></div>
+                      <div class="wx__day"><span>Sáb</span><i class="wx__range"></i><span>18° – 26°</span></div>
+                      <div class="wx__day"><span>Dom</span><i class="wx__range"></i><span>16° – 24°</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="device-caption">Tela ilustrativa · dados fictícios</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================ AS 15 IAs ================================ -->
+      <section class="section section--surface" id="ias">
+        <div class="container stack stack--12">
+          <header class="section-head" data-reveal>
+            <p class="eyebrow">Por que é diferente</p>
+            <h2 class="text-headline">Quinze IAs especializadas. Você no controle.</h2>
+            <p class="text-body-lg">
+              Cada IA cuida de um tipo de tarefa, da foto do prato ao PDF da fatura. Você confere as informações e
+              confirma o que fica guardado.
+            </p>
+          </header>
+
+          <ol class="numbered" data-reveal>
+            <li>
+              <div>
+                <h3>Refeições</h3>
+                <p>Alimentos e nutrientes a partir da foto do prato.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Notas fiscais</h3>
+                <p>Compras organizadas a partir da nota, com a sua revisão.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Faturas e boletos</h3>
+                <p>Valores e vencimentos, também em PDF.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Áudios e mensagens</h3>
+                <p>Compromissos, despesas e notas ditados no WhatsApp.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Bíblia e estudos</h3>
+                <p>Narração e contexto das passagens.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Exames e saúde</h3>
+                <p>Informações organizadas para acompanhar seus cuidados.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Milhas e viagens</h3>
+                <p>Apoio para planejar a próxima viagem.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Rotinas</h3>
+                <p>Propostas para os seus horários e hábitos.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Casa e cozinha</h3>
+                <p>Ideias com o que você tem na despensa.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Extratos</h3>
+                <p>Ajuda para entender cada lançamento.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Assessor 360°</h3>
+                <p>Uma visão que cruza as áreas da sua vida.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Estudos</h3>
+                <p>Apoio para o estudante se organizar.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Prontuários PRO</h3>
+                <p>Informações reunidas para o profissional revisar.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Relatórios PRO</h3>
+                <p>Apoio aos documentos do consultório.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Captura livre</h3>
+                <p>Ideias e pendências guardadas no lugar certo.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="stack stack--5" data-reveal>
+            <p class="notice">
+              <svg class="icon" aria-hidden="true"><use href="#i-info" /></svg>
+              <span>
+                Os recursos de IA dependem do plano. As ferramentas profissionais fazem parte do PRO. A IA pode cometer
+                erros e não substitui profissionais de saúde.
+              </span>
+            </p>
+            <div>
+              <a class="link" href="https://conekta-all.lovable.app/manual?produto=all" data-app-link>
+                Acessar o Manual completo
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================= VIDA DE VERDADE ============================= -->
+      <section class="section" id="vida">
+        <div class="container stack stack--12">
+          <header class="section-head" data-reveal>
+            <p class="eyebrow">Vida de verdade</p>
+            <h2 class="text-headline">Cuide de você. Conecte quem importa.</h2>
+          </header>
+
+          <ul class="trio" data-reveal>
+            <li class="card">
+              <!-- TELA: Treino (docs/telas/07-saude-treino.md) -->
+              <div
+                class="fragment"
+                data-surface="app"
+                role="img"
+                aria-label="Recorte da tela de treino: Treino B, costas e bíceps, com séries, repetições e cargas."
+              >
+                <div class="app-body" aria-hidden="true">
+                  <div class="app-split">
+                    <div>
+                      <p class="app-row__title">Treino B · Costas e bíceps</p>
+                      <p class="app-meta">Puxada frontal · 3 séries</p>
+                    </div>
+                    <span class="app-chip app-chip--primary">0:51</span>
+                  </div>
+                  <ul class="app-list">
+                    <li class="app-card app-row app-row--compact">
+                      <span class="app-check is-done"><svg class="icon"><use href="#i-check" /></svg></span>
+                      <p class="app-row__title">Série 1 · 12 repetições</p>
+                      <span class="app-row__end app-row__end--strong">35 kg</span>
+                    </li>
+                    <li class="app-card app-row app-row--compact">
+                      <span class="app-check is-done"><svg class="icon"><use href="#i-check" /></svg></span>
+                      <p class="app-row__title">Série 2 · 10 repetições</p>
+                      <span class="app-row__end app-row__end--strong">40 kg</span>
+                    </li>
+                    <li class="app-card app-row app-row--compact">
+                      <span class="app-check"></span>
+                      <p class="app-row__title">Série 3 · 10 repetições</p>
+                      <span class="app-row__end app-row__end--strong">40 kg</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <h3 class="text-title">Saúde e movimento</h3>
+              <p>Dieta, sono, treinos e cuidados em um só lugar.</p>
+              <a
+                class="link"
+                href="https://conekta-all.lovable.app/manual?produto=all&tela=saude-exercicios"
+                data-app-link
+              >
+                Ver Saúde no Manual
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+            </li>
+
+            <li class="card">
+              <!-- TELA: Casa (docs/telas/08-casa.md) -->
+              <div
+                class="fragment"
+                data-surface="app"
+                role="img"
+                aria-label="Recorte da tela Casa: campo para contar o que aconteceu e exemplos como mancha de vinho no sofá e torneira pingando."
+              >
+                <div class="app-body" aria-hidden="true">
+                  <div class="app-card">
+                    <p class="app-row__title">O que aconteceu?</p>
+                    <p class="app-meta">Conte o problema, o material ou o que já tentou.</p>
+                  </div>
+                  <ul class="app-list">
+                    <li class="app-card app-row app-row--compact">
+                      <span class="app-row__slot"><svg class="icon icon--sm"><use href="#i-home" /></svg></span>
+                      <p class="app-row__title">Mancha de vinho no sofá de tecido claro</p>
+                    </li>
+                    <li class="app-card app-row app-row--compact">
+                      <span class="app-row__slot"><svg class="icon icon--sm"><use href="#i-home" /></svg></span>
+                      <p class="app-row__title">Torneira da cozinha pingando</p>
+                    </li>
+                    <li class="app-card app-row app-row--compact">
+                      <span class="app-row__slot"><svg class="icon icon--sm"><use href="#i-home" /></svg></span>
+                      <p class="app-row__title">O que fazer com ovos, arroz e tomate?</p>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <h3 class="text-title">Sua casa, mais leve</h3>
+              <p>Listas, despensa e apoio aos cuidados do lar.</p>
+              <a class="link" href="https://conekta-all.lovable.app/manual?produto=all&tela=sos-casa" data-app-link>
+                Ver Casa no Manual
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+            </li>
+
+            <li class="card">
+              <!-- TELA: SOS (docs/telas/09-sos.md) -->
+              <div
+                class="fragment"
+                data-surface="app"
+                role="img"
+                aria-label="Recorte da tela SOS: botão de emergência, telefones 192, 190 e 193 e dois contatos da família."
+              >
+                <div class="app-body" aria-hidden="true">
+                  <div class="sos">SOS</div>
+                  <div class="app-grid-3">
+                    <div class="app-card"><p class="app-value">192</p><p class="app-meta">SAMU</p></div>
+                    <div class="app-card"><p class="app-value">190</p><p class="app-meta">Polícia</p></div>
+                    <div class="app-card"><p class="app-value">193</p><p class="app-meta">Bombeiros</p></div>
+                  </div>
+                  <div class="app-chips">
+                    <span class="app-chip app-chip--danger">Carlos (marido)</span>
+                    <span class="app-chip app-chip--danger">Mãe · Luíza</span>
+                  </div>
+                </div>
+              </div>
+              <h3 class="text-title">SOS e conexões</h3>
+              <p>Seus contatos importantes à mão quando você precisar.</p>
+              <a class="link" href="https://conekta-all.lovable.app/manual?produto=all&tela=sos-ativo" data-app-link>
+                Ver SOS no Manual
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+            </li>
+          </ul>
+          <p class="device-caption">Recortes ilustrativos · dados fictícios</p>
+        </div>
+      </section>
+
+      <!-- ================================= PLANOS ================================= -->
+      <section class="section" id="planos" data-surface="paper" data-hide-action-bar>
+        <div class="container stack stack--12">
+          <header class="section-head section-head--center">
+            <p class="eyebrow">Um plano para o seu momento</p>
+            <h2 class="text-headline">Comece por você. Ou conecte a família.</h2>
+            <p class="text-body-lg">Três formas de começar, no Pix ou no cartão.</p>
+          </header>
+
+          <div class="plans">
+            <article class="plan">
+              <div class="plan__head">
+                <span class="chip">Sem mensalidade</span>
+                <h3 class="plan__name">Conekta Essential</h3>
+              </div>
+              <p class="plan__desc">Para organizar a sua vida com autonomia, pagando uma única vez.</p>
+              <div>
+                <p class="plan__price">R$ 97</p>
+                <p class="plan__terms">Pagamento único · vitalício</p>
+              </div>
+              <ul class="checklist plan__features">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span>Agenda, rotina e listas</span></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span>Organização financeira</span></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span>Saúde, Bíblia e conexão familiar</span></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span>Funções manuais, sem IA</span></li>
+              </ul>
+              <a
+                class="btn btn--secondary btn--block"
+                href="https://conekta-all.lovable.app/?cadastro=1&produto=all&plano=essential"
+                data-app-link
+                >Quero o Essential</a
+              >
+            </article>
+
+            <article class="plan plan--featured">
+              <div class="plan__head">
+                <span class="chip chip--accent">Organização + Inteligência Artificial</span>
+                <h3 class="plan__name">Conekta Premium</h3>
+              </div>
+              <p class="plan__desc">Tudo do Essential, com IAs especializadas e WhatsApp Assessor.</p>
+              <div>
+                <p class="plan__price">R$ 19,90<span class="plan__period">/mês</span></p>
+                <p class="plan__terms">R$ 97 de adesão · 30 primeiros dias inclusos</p>
+              </div>
+              <ul class="checklist plan__features">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span>Tudo do Essential</span></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span>IAs para o seu dia a dia</span></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span>WhatsApp com áudio, foto e PDF</span></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span>Radar, leituras e assistentes</span></li>
+              </ul>
+              <a
+                class="btn btn--primary btn--block"
+                href="https://conekta-all.lovable.app/?cadastro=1&produto=all&plano=premium"
+                data-app-link
+                >Quero o Premium</a
+              >
+            </article>
+
+            <article class="plan">
+              <div class="plan__head">
+                <span class="chip">Até 5 pessoas</span>
+                <h3 class="plan__name">Conekta Família</h3>
+              </div>
+              <p class="plan__desc">O Premium para até 5 pessoas, cada uma com a própria conta e privacidade.</p>
+              <div>
+                <p class="plan__price">R$ 49,90<span class="plan__period">/mês</span></p>
+                <p class="plan__terms">R$ 97 de adesão · 30 primeiros dias inclusos</p>
+              </div>
+              <ul class="checklist plan__features">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span>Até 5 usuários com Premium</span></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span>Contas individuais e privadas</span></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span>Compartilhamento autorizado</span></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span>Família organizada em conjunto</span></li>
+              </ul>
+              <a
+                class="btn btn--secondary btn--block"
+                href="https://conekta-all.lovable.app/?cadastro=1&produto=all&plano=family1"
+                data-app-link
+                >Quero o Família</a
+              >
+            </article>
+          </div>
+
+          <nav class="plans-more" aria-label="Outras opções de plano">
+            <a class="link" href="https://conekta-all.lovable.app/manual?produto=all#planos" data-app-link>
+              Família Plus e outras opções
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow" /></svg>
+            </a>
+            <a class="link" href="https://conekta-all.lovable.app/manual?produto=pro" data-app-link>
+              Conhecer o Conekta PRO
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow" /></svg>
+            </a>
+            <a class="link" href="https://conekta-all.lovable.app/manual?produto=ecossistema" data-app-link>
+              Ver todo o ecossistema
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow" /></svg>
+            </a>
+          </nav>
+
+          <div class="band">
+            <span class="band__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-refund" /></svg></span>
+            <div class="stack stack--2">
+              <h3 class="text-title-lg">7 dias para testar na sua rotina.</h3>
+              <p>
+                Se não fizer sentido para você, peça o reembolso em até 7 dias, conforme os
+                <a class="link" href="https://conekta-all.lovable.app/termos" data-app-link>Termos de Uso</a>.
+              </p>
+            </div>
+          </div>
+
+          <ul class="proof proof--center">
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check" /></svg>Pix ou cartão</li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check" /></svg>Informações privadas</li>
+            <li>
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-check" /></svg>Compartilhamento por sua
+              escolha
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- =============================== PERGUNTAS =============================== -->
+      <section class="section section--flush-top" id="perguntas" data-surface="paper" data-hide-action-bar>
+        <div class="container stack stack--10">
+          <header class="section-head section-head--center">
+            <p class="eyebrow">Perguntas frequentes</p>
+            <h2 class="text-headline">Tire as dúvidas antes de escolher.</h2>
+          </header>
+
+          <div class="faq">
+            <details class="faq__item">
+              <summary class="faq__question">
+                Preciso pagar mensalidade?
+                <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg>
+              </summary>
+              <p class="faq__answer">
+                No Essential, não: você paga R$ 97 uma única vez e usa as funções manuais. Premium (R$ 19,90/mês) e
+                Família (R$ 49,90/mês) têm mensalidade e R$ 97 de adesão, com os 30 primeiros dias inclusos.
+              </p>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__question">
+                E se eu não gostar?
+                <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg>
+              </summary>
+              <p class="faq__answer">
+                Você tem 7 dias para pedir o reembolso, conforme os Termos de Uso.
+              </p>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__question">
+                Minha família vê tudo o que eu registro?
+                <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg>
+              </summary>
+              <p class="faq__answer">
+                Não. Os registros são privados por padrão. Familiares e profissionais veem somente as áreas que você
+                autoriza, e no plano Família cada pessoa tem a própria conta.
+              </p>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__question">
+                A IA decide alguma coisa por mim?
+                <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg>
+              </summary>
+              <p class="faq__answer">
+                Não. Você confere a resposta e confirma o que quer guardar. A IA pode cometer erros e não substitui
+                profissionais de saúde. Os recursos de IA dependem do plano.
+              </p>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__question">
+                Preciso informar a minha senha do Google?
+                <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg>
+              </summary>
+              <p class="faq__answer">
+                Não. Gmail e Agenda são autorizados na tela do próprio Google. Você pode desconectar no aplicativo ou
+                revogar a permissão na sua Conta Google.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== PRIVACIDADE ============================== -->
+      <section class="section" id="privacidade">
+        <div class="container stack stack--12">
+          <header class="section-head" data-reveal>
+            <p class="eyebrow">Seus dados. Sua privacidade.</p>
+            <h2 class="text-headline">Você decide quem vê o quê.</h2>
+            <p class="text-body-lg">
+              Sua vida merece cuidado, e você merece saber como as suas informações são usadas.
+            </p>
+          </header>
+
+          <ul class="privacy-grid" data-reveal>
+            <li class="card">
+              <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg></span>
+              <h3 class="text-title">Privado por padrão</h3>
+              <p>
+                O acesso aos registros é controlado por conta e por permissão. Familiares e profissionais veem só as
+                áreas que você autoriza, dentro dos controles de cada conexão.
+              </p>
+            </li>
+            <li class="card">
+              <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-key" /></svg></span>
+              <h3 class="text-title">Sua senha do Google continua sua</h3>
+              <p>
+                Gmail e Agenda são autorizados na tela do próprio Google, sem informar a senha ao Conekta_All. Você pode
+                desconectar no aplicativo ou revogar a permissão na sua Conta Google.
+              </p>
+            </li>
+            <li class="card">
+              <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg></span>
+              <h3 class="text-title">Documentos com proteção opcional</h3>
+              <p>
+                Os documentos da Carteira têm acesso privado. Você pode ativar um PIN de quatro dígitos e, nos aparelhos
+                compatíveis, a biometria. A proteção é opcional e não compartilha os seus arquivos.
+              </p>
+            </li>
+            <li class="card">
+              <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-eye" /></svg></span>
+              <h3 class="text-title">Transparência no uso dos dados</h3>
+              <p>
+                Serviços de hospedagem, pagamentos e IA processam os dados necessários às funções que você usa. Análises
+                por IA podem enviar conteúdo ao fornecedor de IA. A Política explica esse uso e como pedir acesso,
+                correção ou exclusão.
+              </p>
+            </li>
+          </ul>
+
+          <div class="stack stack--5" data-reveal>
+            <p class="notice">
+              <svg class="icon" aria-hidden="true"><use href="#i-info" /></svg>
+              <span>
+                Nenhum sistema é totalmente imune a incidentes. Proteção de acesso não é o mesmo que criptografia de
+                ponta a ponta.
+              </span>
+            </p>
+            <div>
+              <a class="link" href="https://conekta-all.lovable.app/privacidade" data-app-link>
+                Ler a Política de Privacidade
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== FECHAMENTO ============================== -->
+      <section class="section section--surface" id="comecar" data-hide-action-bar>
+        <div class="container closing">
+          <h2 class="text-headline">Organize a sua vida. Conecte quem é importante.</h2>
+          <p class="text-body-lg text-muted measure">Comece pelo plano que cabe no seu momento.</p>
+          <a class="btn btn--primary" href="#planos">
+            Escolher meu plano
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow" /></svg>
+          </a>
+          <ul class="proof proof--center">
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check" /></svg>A partir de R$ 97</li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check" /></svg>Pix ou cartão</li>
+            <li>
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-check" /></svg>7 dias para pedir reembolso
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================================= RODAPÉ ================================= -->
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <div class="stack stack--3">
+          <a class="brand" href="#topo" aria-label="Conekta_All, voltar ao início">
+            <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+              <rect class="brand__mark-ground" x="0.5" y="0.5" width="31" height="31" rx="9" />
+              <circle class="brand__mark-link brand__mark-link--soft" cx="12.5" cy="16" r="5.5" />
+              <circle class="brand__mark-link" cx="19.5" cy="16" r="5.5" />
+            </svg>
+            <span class="brand__name">Conekta<span>_All</span></span>
+          </a>
+          <p>Vidas organizadas. Famílias conectadas.</p>
+          <p class="text-caption measure">
+            As telas desta página são ilustrativas e usam dados fictícios. Os recursos de IA dependem do plano.
+          </p>
+        </div>
+        <nav class="site-footer__links" aria-label="Rodapé">
+          <a class="link link--muted" href="https://conekta-all.lovable.app/manual?produto=all" data-app-link
+            >Manual completo</a
+          >
+          <a class="link link--muted" href="https://conekta-all.lovable.app/termos" data-app-link>Termos de Uso</a>
+          <a class="link link--muted" href="https://conekta-all.lovable.app/privacidade" data-app-link>Privacidade</a>
+          <a class="link link--muted" href="https://conekta-all.lovable.app/" data-app-link>Entrar</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Barra de ação do celular: só aparece com JS, entre a primeira dobra e os planos -->
+    <div class="action-bar" data-action-bar>
+      <p class="action-bar__text"><strong>A partir de R$ 97</strong>Pagamento único ou planos com IA</p>
+      <a class="btn btn--primary btn--sm" href="#planos">Ver planos</a>
+    </div>
+  </body>
+</html>

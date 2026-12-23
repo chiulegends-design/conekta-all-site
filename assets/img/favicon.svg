@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Marca provisória do Conekta_All: dois elos. Cores fixas porque um favicon não lê os tokens do site
+       (navy-800 #13223a, ice-50 #f3f6fb, gold-300 #e7c98a). -->
+  <rect width="32" height="32" rx="9" fill="#13223a" />
+  <circle cx="12.5" cy="16" r="5.5" fill="none" stroke="#f3f6fb" stroke-width="2.25" />
+  <circle cx="19.5" cy="16" r="5.5" fill="none" stroke="#e7c98a" stroke-width="2.25" />
+</svg>
