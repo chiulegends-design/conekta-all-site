@@ -4,813 +4,1067 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>Guia do design system · Conekta_All</title>
-    <link rel="stylesheet" href="../assets/css/tokens.css" />
-    <link rel="stylesheet" href="../assets/css/base.css" />
-    <link rel="stylesheet" href="../assets/css/components.css" />
-    <link rel="stylesheet" href="../assets/css/screens.css" />
-    <link rel="stylesheet" href="../assets/css/guide.css" />
+    <title>Guia de design do Conekta</title>
+    <meta name="description" content="Marca, cores, tipografia, ícones, movimento, peças com estados e telas do Conekta." />
+    <link rel="icon" href="../assets/img/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/css/tokens.css?v=3" />
+    <link rel="stylesheet" href="../assets/css/base.css?v=3" />
+    <link rel="stylesheet" href="../assets/css/components.css?v=3" />
+    <link rel="stylesheet" href="../assets/css/screens.css?v=3" />
+    <link rel="stylesheet" href="../assets/css/landing.css?v=3" />
+    <link rel="stylesheet" href="../assets/css/guide.css?v=3" />
+    <script src="../assets/js/guide.js?v=3" defer></script>
   </head>
-  <body>
-    <header class="guide-header container">
-      <p class="eyebrow">Conekta_All · design system</p>
-      <h1 class="text-display" style="margin-top: var(--space-4)">O guia</h1>
-      <p class="text-body-lg text-muted measure" style="margin-top: var(--space-5)">
-        Cada decisão é tomada uma vez, aqui, e reaproveitada em todas as telas. As amostras leem os valores direto de
-        <span class="guide-code">assets/css/tokens.css</span>: se o código mudar, o guia muda junto.
-      </p>
-      <nav class="guide-nav" aria-label="Seções do guia">
-        <a href="#cores">Cores</a>
-        <a href="#tipografia">Tipografia</a>
-        <a href="#espaco">Espaço e raio</a>
-        <a href="#sombra">Sombra, layout e movimento</a>
-        <a href="#escrita">Como escrevemos</a>
-        <a href="#interacao">Regras de interação</a>
-        <a href="#componentes">Componentes</a>
-        <a href="#indice">Índice</a>
-        <a href="../index.html">Ver o site</a>
-      </nav>
-    </header>
-
-    <main class="container">
-      <!-- =============================== CORES =============================== -->
-      <section class="guide-section" id="cores">
-        <div class="guide-legend">
-          <h2>Cores por papel</h2>
-          <p>
-            Um componente pede <span class="guide-code">--color-text-muted</span>, nunca um hexadecimal. O valor muda
-            em um lugar só.
-          </p>
-          <p>
-            São três contextos. <strong>Noite</strong> é o padrão da página. <strong>Papel</strong> entra no momento
-            de decisão (planos e perguntas), onde a leitura precisa ser máxima. <strong>App</strong> é a interface
-            clara do produto, usada só dentro das telas ilustrativas.
-          </p>
-          <p>
-            Um único momento forte de cor por contexto: ouro na noite, marinho no papel, verde-água no app. Verde,
-            âmbar e coral ficam para status.
-          </p>
-        </div>
-        <div class="guide-body">
-          <div class="guide-contexts">
-            <div class="guide-board">
-              <h3>Noite · padrão</h3>
-              <div class="swatches" data-swatches></div>
-            </div>
-            <div class="guide-board" data-surface="paper">
-              <h3>Papel · data-surface="paper"</h3>
-              <div class="swatches" data-swatches></div>
-            </div>
-            <div class="guide-board" data-surface="app">
-              <h3>App · data-surface="app"</h3>
-              <div class="swatches" data-swatches></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================ TIPOGRAFIA ============================ -->
-      <section class="guide-section" id="tipografia">
-        <div class="guide-legend">
-          <h2>Tipografia</h2>
-          <p>
-            <strong>Fraunces</strong> nos títulos: serifada, calorosa, com peso suficiente para o celular.
-            <strong>Manrope</strong> em todo o resto. As duas são variáveis e servidas do próprio site.
-          </p>
-          <p>
-            Os tamanhos têm nome de uso, não de número. Títulos usam quebra equilibrada e cabem em até 3 linhas no
-            celular. Preços usam algarismos tabulares.
-          </p>
-        </div>
-        <div class="guide-body">
-          <div class="guide-board">
-            <div class="type-sample">
-              <p class="text-display">Sua vida e sua família em um só aplicativo.</p>
-              <p class="guide-meta" data-type-meta="display · .text-display"></p>
-            </div>
-            <div class="type-sample">
-              <p class="text-headline">Menos esquecimentos. Mais <span class="text-emphasis">controle</span>.</p>
-              <p class="guide-meta" data-type-meta="headline · .text-headline (com .text-emphasis)"></p>
-            </div>
-            <div class="type-sample">
-              <p class="text-title-lg">Sua agenda, conectada.</p>
-              <p class="guide-meta" data-type-meta="title-lg · .text-title-lg"></p>
-            </div>
-            <div class="type-sample">
-              <p class="text-title">Privados por padrão</p>
-              <p class="guide-meta" data-type-meta="title · .text-title"></p>
-            </div>
-            <div class="type-sample">
-              <p class="text-body-lg measure">
-                Agenda, contas, saúde, rotina e casa organizadas no mesmo lugar. Compartilhe com cônjuge e filhos só o
-                que você escolher.
-              </p>
-              <p class="guide-meta" data-type-meta="body-lg · .text-body-lg"></p>
-            </div>
-            <div class="type-sample">
-              <p class="measure">
-                Contas, cartões, gastos, receitas, metas e calendário financeiro. Veja o que entrou, o que saiu e o que
-                vem pela frente.
-              </p>
-              <p class="guide-meta" data-type-meta="body · padrão do body"></p>
-            </div>
-            <div class="type-sample">
-              <p class="text-small text-muted">R$ 97 de adesão · 30 primeiros dias inclusos</p>
-              <p class="guide-meta" data-type-meta="small · .text-small"></p>
-            </div>
-            <div class="type-sample">
-              <p class="text-caption text-muted">Telas ilustrativas · dados fictícios.</p>
-              <p class="guide-meta" data-type-meta="caption · .text-caption"></p>
-            </div>
-            <div class="type-sample">
-              <p class="eyebrow">Vidas organizadas. Famílias conectadas.</p>
-              <p class="guide-meta" data-type-meta="eyebrow · .eyebrow"></p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ========================== ESPAÇO E RAIO ========================== -->
-      <section class="guide-section" id="espaco">
-        <div class="guide-legend">
-          <h2>Espaço e raio</h2>
-          <p>
-            Base de 4px. A lista tem só os valores que o site usa. Mais apertado dentro de um grupo, mais largo entre
-            grupos: é o espaço que mostra o que anda junto.
-          </p>
-          <p>Raio em cinco degraus, mais o do aparelho e o total (pílulas).</p>
-        </div>
-        <div class="guide-body">
-          <div class="guide-board">
-            <h3>Espaçamento</h3>
-            <div
-              class="scale"
-              data-scale="--space-1,--space-2,--space-3,--space-4,--space-5,--space-6,--space-8,--space-10,--space-12,--space-16,--space-20,--space-24,--gutter,--section-y"
-            ></div>
-          </div>
-          <div class="guide-board">
-            <h3>Raio</h3>
-            <div class="radius-grid">
-              <div>
-                <div class="radius-box" style="border-radius: var(--radius-xs)"></div>
-                <p class="guide-meta">radius-xs · 6px · etiquetas</p>
-              </div>
-              <div>
-                <div class="radius-box" style="border-radius: var(--radius-sm)"></div>
-                <p class="guide-meta">radius-sm · 10px · campos, itens</p>
-              </div>
-              <div>
-                <div class="radius-box" style="border-radius: var(--radius-md)"></div>
-                <p class="guide-meta">radius-md · 14px · botões</p>
-              </div>
-              <div>
-                <div class="radius-box" style="border-radius: var(--radius-lg)"></div>
-                <p class="guide-meta">radius-lg · 20px · cartões</p>
-              </div>
-              <div>
-                <div class="radius-box" style="border-radius: var(--radius-xl)"></div>
-                <p class="guide-meta">radius-xl · 28px · faixas</p>
-              </div>
-              <div>
-                <div class="radius-box" style="border-radius: var(--radius-device)"></div>
-                <p class="guide-meta">radius-device · 44px · aparelho</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== SOMBRA, LAYOUT, MOVIMENTO ==================== -->
-      <section class="guide-section" id="sombra">
-        <div class="guide-legend">
-          <h2>Sombra, layout e movimento</h2>
-          <p>
-            Duas sombras, só em coisas que flutuam: a barra de ação do celular e o aparelho das telas. Cartão no fluxo
-            da página não tem sombra, tem borda.
-          </p>
-          <p>
-            Movimento só onde ajuda. Abrir é mais lento que fechar. Tudo respeita
-            <span class="guide-code">prefers-reduced-motion</span>.
-          </p>
-        </div>
-        <div class="guide-body">
-          <div class="guide-pair">
-            <div class="guide-board">
-              <h3>Sombras · noite</h3>
-              <div class="shadow-grid">
-                <div>
-                  <div class="shadow-box" style="box-shadow: var(--shadow)"></div>
-                  <p class="guide-meta" style="margin-top: var(--space-3)">shadow · peças flutuantes</p>
-                </div>
-                <div>
-                  <div class="shadow-box" style="box-shadow: var(--shadow-strong)"></div>
-                  <p class="guide-meta" style="margin-top: var(--space-3)">shadow-strong · aparelho</p>
-                </div>
-              </div>
-            </div>
-            <div class="guide-board" data-surface="paper">
-              <h3>Sombras · papel</h3>
-              <div class="shadow-grid">
-                <div>
-                  <div class="shadow-box" style="box-shadow: var(--shadow)"></div>
-                  <p class="guide-meta" style="margin-top: var(--space-3)">shadow</p>
-                </div>
-                <div>
-                  <div class="shadow-box" style="box-shadow: var(--shadow-strong)"></div>
-                  <p class="guide-meta" style="margin-top: var(--space-3)">shadow-strong</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="guide-pair">
-            <div class="guide-board">
-              <h3>Layout</h3>
-              <div class="guide-scroll">
-                <table class="guide-table">
-                  <tr><th>Token</th><th>Valor</th><th>Uso</th></tr>
-                  <tr><td>width-content</td><td class="num">72rem</td><td>Coluna de conteúdo</td></tr>
-                  <tr><td>width-narrow</td><td class="num">52rem</td><td>Blocos centrados</td></tr>
-                  <tr><td>width-prose</td><td class="num">38rem</td><td>Texto corrido</td></tr>
-                  <tr><td>width-device</td><td class="num">19.5rem</td><td>Aparelho das telas</td></tr>
-                  <tr><td>header-h</td><td class="num">4rem</td><td>Cabeçalho fixo</td></tr>
-                  <tr><td>control-h</td><td class="num">52px</td><td>Botão padrão</td></tr>
-                  <tr><td>control-h-sm</td><td class="num">44px</td><td>Mínimo de toque</td></tr>
-                </table>
-              </div>
-            </div>
-            <div class="guide-board">
-              <h3>Movimento</h3>
-              <div class="guide-scroll">
-                <table class="guide-table">
-                  <tr><th>Token</th><th>Valor</th><th>Uso</th></tr>
-                  <tr><td>dur-quick</td><td class="num">150ms</td><td>Hover entrando</td></tr>
-                  <tr><td>dur-fast</td><td class="num">250ms</td><td>Hover saindo, fechar</td></tr>
-                  <tr><td>dur-medium</td><td class="num">350ms</td><td>Abrir</td></tr>
-                  <tr><td>dur-slow</td><td class="num">600ms</td><td>Revelar seção ao rolar</td></tr>
-                  <tr><td>ease-out</td><td>curva única</td><td>Quase tudo</td></tr>
-                </table>
-              </div>
-              <p class="guide-meta" style="margin-top: var(--space-4)">
-                Clique é instantâneo, sem transição. Só <span class="guide-code">opacity</span> e
-                <span class="guide-code">transform</span> são animados.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ========================= COMO ESCREVEMOS ========================= -->
-      <section class="guide-section" id="escrita">
-        <div class="guide-legend">
-          <h2>Como escrevemos</h2>
-          <p>
-            Quem chega vem de um anúncio, no celular, e lê o título primeiro. Em três segundos precisa saber: qual
-            problema isso resolve, se é para ela e o que ganha.
-          </p>
-        </div>
-        <div class="guide-body">
-          <div class="guide-pair">
-            <div class="guide-board">
-              <h3>Sempre</h3>
-              <ul class="guide-list">
-                <li>Português do Brasil, tratamento por <strong>você</strong>, frases curtas.</li>
-                <li>Dor primeiro, mecanismo depois: “Não em dez aplicativos” antes de “15 IAs”.</li>
-                <li>Substantivo concreto e verbo observável: agenda, boleto, áudio, foto do prato.</li>
-                <li>Botão com verbo e objeto: “Ver planos e preços”, “Quero o Premium”.</li>
-                <li>A IA ajuda e propõe; a pessoa <strong>confere e confirma</strong>.</li>
-                <li>Preço no formato <span class="num">R$ 19,90/mês</span>, com a condição logo abaixo.</li>
-                <li>Limites ditos com clareza: o que depende do plano, o que a IA não substitui.</li>
-              </ul>
-            </div>
-            <div class="guide-board">
-              <h3>Nunca</h3>
-              <ul class="guide-list">
-                <li>Adjetivo que serve para qualquer produto: completo, inteligente, revolucionário, definitivo.</li>
-                <li>Número inventado: quantidade de usuários, avaliações, economia prometida.</li>
-                <li>Promessa de resultado de saúde ou financeiro.</li>
-                <li>“Saiba mais”, “Enviar”, “Clique aqui”.</li>
-                <li>Palavra sem acento ou texto dentro de imagem.</li>
-                <li>Urgência falsa: contagem regressiva, “últimas vagas”.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ======================= REGRAS DE INTERAÇÃO ======================= -->
-      <section class="guide-section" id="interacao">
-        <div class="guide-legend">
-          <h2>Regras de interação</h2>
-          <p>
-            Escritas uma vez. Cada componente segue a família a que pertence em vez de inventar o próprio
-            comportamento.
-          </p>
-          <p>Hover é sempre mais discreto que selecionado. Nenhum estado muda o tamanho da peça.</p>
-        </div>
-        <div class="guide-body">
-          <div class="guide-board">
-            <div class="guide-scroll">
-              <table class="guide-table">
-                <tr>
-                  <th>Estado</th>
-                  <th>Ação primária (preenchida)</th>
-                  <th>Peça com borda</th>
-                  <th>Peça sem borda</th>
-                </tr>
-                <tr>
-                  <td>Normal</td>
-                  <td>Fundo <span class="guide-code">primary</span>, texto <span class="guide-code">on-primary</span></td>
-                  <td>Borda <span class="guide-code">border</span>, fundo intacto</td>
-                  <td>Texto <span class="guide-code">text-muted</span> ou <span class="guide-code">accent-text</span></td>
-                </tr>
-                <tr>
-                  <td>Hover</td>
-                  <td>Fundo <span class="guide-code">primary-hover</span></td>
-                  <td>Só a borda muda: <span class="guide-code">border-hover</span></td>
-                  <td>Texto <span class="guide-code">text</span>; link ganha sublinhado</td>
-                </tr>
-                <tr>
-                  <td>Pressionado</td>
-                  <td><span class="guide-code">primary-pressed</span>, instantâneo</td>
-                  <td>Fundo <span class="guide-code">tint-pressed</span>, instantâneo</td>
-                  <td>Fundo <span class="guide-code">tint-pressed</span>, instantâneo</td>
-                </tr>
-                <tr>
-                  <td>Foco</td>
-                  <td colspan="3">
-                    Anel de 2px em <span class="guide-code">focus</span>, afastado 3px, com o raio da peça. Só aparece
-                    pelo teclado (<span class="guide-code">:focus-visible</span>).
-                  </td>
-                </tr>
-                <tr>
-                  <td>Desabilitado</td>
-                  <td>Fundo <span class="guide-code">fill-2</span>, texto <span class="guide-code">text-disabled</span></td>
-                  <td>Borda <span class="guide-code">divider</span>, texto <span class="guide-code">text-disabled</span></td>
-                  <td>Texto <span class="guide-code">text-disabled</span></td>
-                </tr>
-                <tr>
-                  <td>Carregando</td>
-                  <td colspan="3">
-                    A peça mantém largura e altura exatas: o rótulo fica no layout, invisível, com o indicador
-                    centralizado por cima.
-                  </td>
-                </tr>
-                <tr>
-                  <td>Selecionado / aberto</td>
-                  <td>Não se aplica</td>
-                  <td>Fundo <span class="guide-code">tint-selected</span> + borda <span class="guide-code">border-strong</span></td>
-                  <td>Fundo <span class="guide-code">tint-selected</span>; o peso da fonte não muda</td>
-                </tr>
-                <tr>
-                  <td>Tempo</td>
-                  <td colspan="3">
-                    Hover entra em 150ms e sai em 250ms. Abrir leva 350ms, fechar 250ms. Clique não tem transição.
-                  </td>
-                </tr>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================ COMPONENTES ============================ -->
-      <section class="guide-section" id="componentes">
-        <div class="guide-legend">
-          <h2>Botão</h2>
-          <p>
-            <strong>Primário:</strong> no máximo um por tela visível. É a próxima coisa que a pessoa deve fazer.
-            <strong>Secundário:</strong> ações de mesmo nível que não são a principal. <strong>Texto:</strong> ações
-            discretas, como “Entrar”.
-          </p>
-          <p>O rótulo tem verbo e objeto. O botão nunca muda de largura entre estados.</p>
-        </div>
-        <div class="guide-body">
-          <div class="guide-board">
-            <h3>Exemplos</h3>
-            <div class="guide-examples">
-              <a class="btn btn--primary" href="#componentes">
-                Ver planos e preços
-                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow" /></svg>
-              </a>
-              <a class="btn btn--secondary" href="#componentes">Quero o Essential</a>
-              <a class="btn btn--text" href="#componentes">Entrar</a>
-              <a class="btn btn--secondary btn--sm" href="#componentes">Ver planos</a>
-            </div>
-          </div>
-          <div class="guide-board">
-            <h3>Matriz de estados · noite</h3>
-            <div class="guide-scroll">
-              <div class="matrix" style="--cols: 6">
-                <div class="matrix__row matrix__head">
-                  <span>Variante</span><span>Normal</span><span>Hover</span><span>Pressionado</span><span>Foco</span
-                  ><span>Desabilitado</span><span>Carregando</span>
-                </div>
-                <div class="matrix__row">
-                  <span class="matrix__head">Primário</span>
-                  <span class="matrix__cell"><span class="btn btn--primary btn--sm">Quero o Premium</span></span>
-                  <span class="matrix__cell"><span class="btn btn--primary btn--sm is-hover">Quero o Premium</span></span>
-                  <span class="matrix__cell"><span class="btn btn--primary btn--sm is-pressed">Quero o Premium</span></span>
-                  <span class="matrix__cell"><span class="btn btn--primary btn--sm is-focus">Quero o Premium</span></span>
-                  <span class="matrix__cell"><span class="btn btn--primary btn--sm is-disabled">Quero o Premium</span></span>
-                  <span class="matrix__cell"><span class="btn btn--primary btn--sm is-loading">Quero o Premium</span></span>
-                </div>
-                <div class="matrix__row">
-                  <span class="matrix__head">Secundário</span>
-                  <span class="matrix__cell"><span class="btn btn--secondary btn--sm">Quero o Família</span></span>
-                  <span class="matrix__cell"><span class="btn btn--secondary btn--sm is-hover">Quero o Família</span></span>
-                  <span class="matrix__cell"><span class="btn btn--secondary btn--sm is-pressed">Quero o Família</span></span>
-                  <span class="matrix__cell"><span class="btn btn--secondary btn--sm is-focus">Quero o Família</span></span>
-                  <span class="matrix__cell"><span class="btn btn--secondary btn--sm is-disabled">Quero o Família</span></span>
-                  <span class="matrix__cell"><span class="btn btn--secondary btn--sm is-loading">Quero o Família</span></span>
-                </div>
-                <div class="matrix__row">
-                  <span class="matrix__head">Texto</span>
-                  <span class="matrix__cell"><span class="btn btn--text btn--sm">Entrar</span></span>
-                  <span class="matrix__cell"><span class="btn btn--text btn--sm is-hover">Entrar</span></span>
-                  <span class="matrix__cell"><span class="btn btn--text btn--sm is-pressed">Entrar</span></span>
-                  <span class="matrix__cell"><span class="btn btn--text btn--sm is-focus">Entrar</span></span>
-                  <span class="matrix__cell"><span class="btn btn--text btn--sm is-disabled">Entrar</span></span>
-                  <span class="matrix__cell"><span class="btn btn--text btn--sm is-loading">Entrar</span></span>
-                </div>
-              </div>
-            </div>
-            <p class="guide-meta" style="margin-top: var(--space-5)">
-              Selecionado não se aplica: nenhum botão da página alterna estado.
-            </p>
-          </div>
-          <div class="guide-board" data-surface="paper">
-            <h3>Matriz de estados · papel</h3>
-            <div class="guide-scroll">
-              <div class="matrix" style="--cols: 6">
-                <div class="matrix__row matrix__head">
-                  <span>Variante</span><span>Normal</span><span>Hover</span><span>Pressionado</span><span>Foco</span
-                  ><span>Desabilitado</span><span>Carregando</span>
-                </div>
-                <div class="matrix__row">
-                  <span class="matrix__head">Primário</span>
-                  <span class="matrix__cell"><span class="btn btn--primary btn--sm">Quero o Premium</span></span>
-                  <span class="matrix__cell"><span class="btn btn--primary btn--sm is-hover">Quero o Premium</span></span>
-                  <span class="matrix__cell"><span class="btn btn--primary btn--sm is-pressed">Quero o Premium</span></span>
-                  <span class="matrix__cell"><span class="btn btn--primary btn--sm is-focus">Quero o Premium</span></span>
-                  <span class="matrix__cell"><span class="btn btn--primary btn--sm is-disabled">Quero o Premium</span></span>
-                  <span class="matrix__cell"><span class="btn btn--primary btn--sm is-loading">Quero o Premium</span></span>
-                </div>
-                <div class="matrix__row">
-                  <span class="matrix__head">Secundário</span>
-                  <span class="matrix__cell"><span class="btn btn--secondary btn--sm">Quero o Família</span></span>
-                  <span class="matrix__cell"><span class="btn btn--secondary btn--sm is-hover">Quero o Família</span></span>
-                  <span class="matrix__cell"><span class="btn btn--secondary btn--sm is-pressed">Quero o Família</span></span>
-                  <span class="matrix__cell"><span class="btn btn--secondary btn--sm is-focus">Quero o Família</span></span>
-                  <span class="matrix__cell"><span class="btn btn--secondary btn--sm is-disabled">Quero o Família</span></span>
-                  <span class="matrix__cell"><span class="btn btn--secondary btn--sm is-loading">Quero o Família</span></span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="guide-section" id="link">
-        <div class="guide-legend">
-          <h2>Link, chip e prova</h2>
-          <p>
-            <strong>Link com seta:</strong> leva para fora da seção (Manual, Termos). O texto diz o destino: “Ver a
-            Agenda no Manual”, nunca “Saiba mais”.
-          </p>
-          <p>
-            <strong>Chip:</strong> só informa, não é clicável. Os estados dele são de dado, não de interação.
-            <strong>Prova:</strong> fatos que tiram o atrito, sempre verdadeiros.
-          </p>
-        </div>
-        <div class="guide-body">
-          <div class="guide-board">
-            <h3>Link · estados</h3>
-            <div class="guide-scroll">
-              <div class="matrix" style="--cols: 3">
-                <div class="matrix__row matrix__head">
-                  <span>Variante</span><span>Normal</span><span>Hover</span><span>Foco</span>
-                </div>
-                <div class="matrix__row">
-                  <span class="matrix__head">Acento</span>
-                  <span class="matrix__cell"
-                    ><span class="link">Ver no Manual <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow" /></svg></span
-                  ></span>
-                  <span class="matrix__cell"
-                    ><span class="link is-hover">Ver no Manual <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow" /></svg></span
-                  ></span>
-                  <span class="matrix__cell"
-                    ><span class="link is-focus">Ver no Manual <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow" /></svg></span
-                  ></span>
-                </div>
-                <div class="matrix__row">
-                  <span class="matrix__head">Discreto</span>
-                  <span class="matrix__cell"><span class="link link--muted">Termos de Uso</span></span>
-                  <span class="matrix__cell"><span class="link link--muted is-hover">Termos de Uso</span></span>
-                  <span class="matrix__cell"><span class="link link--muted is-focus">Termos de Uso</span></span>
-                </div>
-              </div>
-            </div>
-            <p class="guide-meta" style="margin-top: var(--space-5)">
-              Pressionado, desabilitado, carregando e selecionado não se aplicam: link navega na hora.
-            </p>
-          </div>
-          <div class="guide-pair">
-            <div class="guide-board">
-              <h3>Chip · estados de dado</h3>
-              <div class="guide-examples">
-                <span class="chip">Sem mensalidade</span>
-                <span class="chip chip--accent">Organização + IA</span>
-                <span class="chip chip--success">Tudo em dia</span>
-                <span class="chip chip--warn">Vence em 2 dias</span>
-                <span class="chip chip--danger">Não confirmado</span>
-              </div>
-            </div>
-            <div class="guide-board">
-              <h3>Prova</h3>
-              <ul class="proof">
-                <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check" /></svg>Pix ou cartão</li>
-                <li>
-                  <svg class="icon icon--sm" aria-hidden="true"><use href="#i-check" /></svg>7 dias para pedir
-                  reembolso
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="guide-section" id="cartoes">
-        <div class="guide-legend">
-          <h2>Cartão, aviso e listas</h2>
-          <p>
-            <strong>Cartão:</strong> peça com borda, parada. Não reage ao mouse porque não é clicável; o link fica
-            dentro dele.
-          </p>
-          <p>
-            <strong>Aviso:</strong> limite dito com clareza, logo depois da promessa. <strong>Lista numerada:</strong>
-            só para as 15 IAs; número em espaço de largura fixa, para as colunas alinharem.
-          </p>
-        </div>
-        <div class="guide-body">
-          <div class="guide-pair">
-            <div class="guide-board">
-              <h3>Cartão</h3>
-              <div class="card">
-                <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg></span>
-                <h4 class="text-title">Privado por padrão</h4>
-                <p>Familiares e profissionais veem só as áreas que você autoriza.</p>
-              </div>
-            </div>
-            <div class="guide-board">
-              <h3>Lista de checagem e aviso</h3>
-              <ul class="checklist" style="margin-bottom: var(--space-5)">
-                <li>
-                  <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
-                  <span>Áudio vira compromisso ou lançamento para você conferir.</span>
-                </li>
-                <li>
-                  <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
-                  <span>Notas e faturas em PDF organizam as informações financeiras.</span>
-                </li>
-              </ul>
-              <p class="notice">
-                <svg class="icon" aria-hidden="true"><use href="#i-info" /></svg>
-                <span>A IA pode cometer erros e não substitui profissionais de saúde.</span>
-              </p>
-            </div>
-          </div>
-          <div class="guide-board">
-            <h3>Lista numerada</h3>
-            <ol class="numbered">
-              <li><div><h4>Refeições</h4><p>Alimentos e nutrientes a partir da foto do prato.</p></div></li>
-              <li><div><h4>Notas fiscais</h4><p>Compras organizadas a partir da nota, com a sua revisão.</p></div></li>
-              <li><div><h4>Faturas e boletos</h4><p>Valores e vencimentos, também em PDF.</p></div></li>
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      <section class="guide-section" id="plano">
-        <div class="guide-legend">
-          <h2>Plano e pergunta</h2>
-          <p>
-            <strong>Plano:</strong> vive no contexto papel. Um só recebe o destaque (borda forte + botão primário); o
-            destaque é uma borda que já existe, então o cartão não muda de tamanho.
-          </p>
-          <p>
-            <strong>Pergunta:</strong> elemento nativo <span class="guide-code">&lt;details&gt;</span>, que funciona
-            sem JavaScript e com teclado. Peça com borda: no hover só a borda muda; aberta ganha fundo e borda forte.
-          </p>
-        </div>
-        <div class="guide-body">
-          <div class="guide-board" data-surface="paper">
-            <h3>Plano · padrão e destaque</h3>
-            <div class="guide-pair">
-              <article class="plan">
-                <div class="plan__head">
-                  <span class="chip">Sem mensalidade</span>
-                  <h4 class="plan__name">Conekta Essential</h4>
-                </div>
-                <div>
-                  <p class="plan__price">R$ 97</p>
-                  <p class="plan__terms">Pagamento único · vitalício</p>
-                </div>
-                <span class="btn btn--secondary btn--block">Quero o Essential</span>
-              </article>
-              <article class="plan plan--featured">
-                <div class="plan__head">
-                  <span class="chip chip--accent">Organização + Inteligência Artificial</span>
-                  <h4 class="plan__name">Conekta Premium</h4>
-                </div>
-                <div>
-                  <p class="plan__price">R$ 19,90<span class="plan__period">/mês</span></p>
-                  <p class="plan__terms">R$ 97 de adesão · 30 primeiros dias inclusos</p>
-                </div>
-                <span class="btn btn--primary btn--block">Quero o Premium</span>
-              </article>
-            </div>
-          </div>
-          <div class="guide-board" data-surface="paper">
-            <h3>Pergunta · fechada, hover, foco e aberta</h3>
-            <div class="faq">
-              <details class="faq__item">
-                <summary class="faq__question">
-                  Fechada: preciso pagar mensalidade?
-                  <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg>
-                </summary>
-                <p class="faq__answer">No Essential, não: você paga R$ 97 uma única vez.</p>
-              </details>
-              <details class="faq__item is-hover">
-                <summary class="faq__question">
-                  Hover: e se eu não gostar?
-                  <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg>
-                </summary>
-                <p class="faq__answer">Você tem 7 dias para pedir o reembolso, conforme os Termos de Uso.</p>
-              </details>
-              <details class="faq__item">
-                <summary class="faq__question is-focus">
-                  Foco pelo teclado: a IA decide alguma coisa por mim?
-                  <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg>
-                </summary>
-                <p class="faq__answer">Não. Você confere a resposta e confirma o que quer guardar.</p>
-              </details>
-              <details class="faq__item" open>
-                <summary class="faq__question">
-                  Aberta: minha família vê tudo o que eu registro?
-                  <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg>
-                </summary>
-                <p class="faq__answer">
-                  Não. Os registros são privados por padrão. Familiares e profissionais veem somente as áreas que você
-                  autoriza.
-                </p>
-              </details>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="guide-section" id="estrutura">
-        <div class="guide-legend">
-          <h2>Cabeçalho, barra de ação e aparelho</h2>
-          <p>
-            <strong>Cabeçalho:</strong> transparente no topo, fundo sólido depois de rolar. Sem desfoque de fundo, que
-            pesa na rolagem do celular.
-          </p>
-          <p>
-            <strong>Barra de ação:</strong> só no celular e só enquanto nenhum outro botão primário está na tela.
-            <strong>Aparelho:</strong> moldura das telas; aceita HTML do kit de telas ou uma captura real em imagem.
-          </p>
-        </div>
-        <div class="guide-body">
-          <div class="guide-board">
-            <h3>Cabeçalho · no topo e rolado</h3>
-            <div class="stack stack--5">
-              <div class="site-header" style="position: static">
-                <div class="site-header__inner">
-                  <span class="brand">
-                    <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
-                      <rect class="brand__mark-ground" x="0.5" y="0.5" width="31" height="31" rx="9" />
-                      <circle class="brand__mark-link brand__mark-link--soft" cx="12.5" cy="16" r="5.5" />
-                      <circle class="brand__mark-link" cx="19.5" cy="16" r="5.5" />
-                    </svg>
-                    <span class="brand__name">Conekta<span>_All</span></span>
-                  </span>
-                  <div class="site-header__actions">
-                    <span class="btn btn--text btn--sm">Entrar</span>
-                    <span class="btn btn--secondary btn--sm">Ver planos</span>
-                  </div>
-                </div>
-              </div>
-              <div class="site-header is-scrolled" style="position: static">
-                <div class="site-header__inner">
-                  <span class="brand">
-                    <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
-                      <rect class="brand__mark-ground" x="0.5" y="0.5" width="31" height="31" rx="9" />
-                      <circle class="brand__mark-link brand__mark-link--soft" cx="12.5" cy="16" r="5.5" />
-                      <circle class="brand__mark-link" cx="19.5" cy="16" r="5.5" />
-                    </svg>
-                    <span class="brand__name">Conekta<span>_All</span></span>
-                  </span>
-                  <div class="site-header__actions">
-                    <span class="btn btn--text btn--sm">Entrar</span>
-                    <span class="btn btn--secondary btn--sm">Ver planos</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="guide-pair">
-            <div class="guide-board">
-              <h3>Barra de ação · visível</h3>
-              <div class="action-bar is-visible" style="position: static; display: flex">
-                <p class="action-bar__text"><strong>A partir de R$ 97</strong>Pagamento único ou planos com IA</p>
-                <span class="btn btn--primary btn--sm">Ver planos</span>
-              </div>
-              <p class="guide-meta" style="margin-top: var(--space-4)">
-                Escondida: sai da tela por baixo e fica fora da ordem de foco.
-              </p>
-            </div>
-            <div class="guide-board">
-              <h3>Aparelho · recorte de tela</h3>
-              <div class="fragment" data-surface="app">
-                <div class="app-body">
-                  <div class="app-seg"><span class="is-selected">Dia</span><span>Semana</span><span>Mês</span></div>
-                  <ul class="app-list">
-                    <li class="app-card app-row">
-                      <span class="app-row__slot">08:30</span>
-                      <div>
-                        <p class="app-row__title">Consulta com a cardiologista Dra. Maria Fernanda de Albuquerque</p>
-                        <p class="app-meta">Compromisso</p>
-                      </div>
-                    </li>
-                    <li class="app-card app-row">
-                      <span class="app-row__slot">19:30</span>
-                      <div>
-                        <p class="app-row__title">Treino de futebol</p>
-                        <p class="app-meta">Agenda compartilhada</p>
-                      </div>
-                      <span class="app-chip app-chip--primary">Pedro</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              <p class="guide-meta" style="margin-top: var(--space-4)">
-                Kit de telas em <span class="guide-code">assets/css/screens.css</span>. Modelos em
-                <span class="guide-code">docs/telas/</span>.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================== ÍNDICE ============================== -->
-      <section class="guide-section" id="indice">
-        <div class="guide-legend">
-          <h2>Índice de componentes</h2>
-          <p>Uma linha por peça. Atualize na mesma mudança em que a peça mudar.</p>
-        </div>
-        <div class="guide-body">
-          <div class="guide-board">
-            <div class="guide-scroll">
-              <table class="guide-table">
-                <tr><th>Peça</th><th>Onde os estados estão desenhados</th><th>Código</th><th>Situação</th></tr>
-                <tr><td>Botão</td><td>Guia › Botão › Matriz (noite e papel)</td><td>components.css · .btn</td><td>pronto</td></tr>
-                <tr><td>Link</td><td>Guia › Link › estados</td><td>components.css · .link</td><td>pronto</td></tr>
-                <tr><td>Chip</td><td>Guia › Chip › estados de dado</td><td>components.css · .chip</td><td>pronto</td></tr>
-                <tr><td>Prova</td><td>Guia › Prova</td><td>components.css · .proof</td><td>pronto</td></tr>
-                <tr><td>Cartão</td><td>Guia › Cartão (peça parada)</td><td>components.css · .card</td><td>pronto</td></tr>
-                <tr><td>Lista de checagem</td><td>Guia › Cartão, aviso e listas</td><td>components.css · .checklist</td><td>pronto</td></tr>
-                <tr><td>Lista numerada</td><td>Guia › Lista numerada</td><td>components.css · .numbered</td><td>pronto</td></tr>
-                <tr><td>Aviso</td><td>Guia › Cartão, aviso e listas</td><td>components.css · .notice</td><td>pronto</td></tr>
-                <tr><td>Plano</td><td>Guia › Plano › padrão e destaque</td><td>components.css · .plan</td><td>pronto</td></tr>
-                <tr><td>Pergunta</td><td>Guia › Pergunta › 4 estados</td><td>components.css · .faq</td><td>pronto</td></tr>
-                <tr><td>Faixa</td><td>Página › Planos › garantia</td><td>components.css · .band</td><td>pronto, sem estados (parada)</td></tr>
-                <tr><td>Cabeçalho</td><td>Guia › Cabeçalho › topo e rolado</td><td>components.css · .site-header</td><td>pronto</td></tr>
-                <tr><td>Barra de ação</td><td>Guia › Barra de ação</td><td>components.css · .action-bar</td><td>pronto</td></tr>
-                <tr><td>Rodapé</td><td>Página › Rodapé</td><td>components.css · .site-footer</td><td>pronto</td></tr>
-                <tr><td>Aparelho e recorte</td><td>Guia › Aparelho</td><td>components.css · .device / screens.css · .fragment</td><td>pronto</td></tr>
-                <tr><td>Kit de telas do app</td><td>docs/telas/ (9 modelos)</td><td>screens.css · .app-*</td><td>pronto, ilustrativo</td></tr>
-                <tr><td>Campo de formulário</td><td>—</td><td>—</td><td>não existe: a página não coleta dados</td></tr>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- Ícones usados no guia (mesmo conjunto da página) -->
+  <body class="guide">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
       <defs>
-        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
         <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></symbol>
-        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
-        <symbol id="i-info" viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M12 11v5.5M12 7.5h.01" />
-        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+        <linearGradient id="fio" gradientUnits="objectBoundingBox"><stop stop-color="#5fb2ff" /><stop offset="1" stop-color="#1fe0ab" /></linearGradient>
       </defs>
     </svg>
+    <!-- tela:icones -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="a-resumo" viewBox="0 0 24 24"><path d="M4 10.6 12 4l8 6.6V18a2 2 0 0 1-2 2h-3.5v-5.5h-5V20H6a2 2 0 0 1-2-2Z" /></symbol>
+        <symbol id="a-agenda" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4" /><path d="M3.5 10.2h17M8 3v3.6M16 3v3.6" /></symbol>
+        <symbol id="a-rotina" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="m8.3 12.3 2.5 2.5 4.9-5.2" /></symbol>
+        <symbol id="a-listas" viewBox="0 0 24 24"><path d="M10 6.5h10M10 12h10M10 17.5h10" /><path d="m3.5 6.5 1.3 1.3L7 5.4M3.5 12l1.3 1.3L7 10.9M3.5 17.5l1.3 1.3L7 16.4" /></symbol>
+        <symbol id="a-dinheiro" viewBox="0 0 24 24"><path d="M4 8.5V17a3 3 0 0 0 3 3h10.5a2.5 2.5 0 0 0 2.5-2.5V10a2.5 2.5 0 0 0-2.5-2.5H5.7A1.7 1.7 0 0 1 4 5.8 1.8 1.8 0 0 1 5.8 4H17" /><path d="M16 13.8h.01" stroke-width="3" /></symbol>
+        <symbol id="a-saude" viewBox="0 0 24 24"><path d="M12 20s-8-4.7-8-10.5A4.5 4.5 0 0 1 12 6.7a4.5 4.5 0 0 1 8 2.8C20 15.3 12 20 12 20Z" /></symbol>
+        <symbol id="a-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+        <symbol id="a-sino" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 15 6 10ZM10 19.5a2.2 2.2 0 0 0 4 0" /></symbol>
+        <symbol id="a-baixo" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" /></symbol>
+        <symbol id="a-dir" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6" /></symbol>
+        <symbol id="a-esq" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6" /></symbol>
+        <symbol id="a-ok" viewBox="0 0 24 24"><path d="m5 12.5 4.6 4.6L19 7.4" /></symbol>
+        <symbol id="a-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></symbol>
+        <symbol id="a-sobe" viewBox="0 0 24 24"><path d="M12 19V5.5M6.5 11 12 5.5l5.5 5.5" /></symbol>
+        <symbol id="a-desce" viewBox="0 0 24 24"><path d="M12 5v13.5M6.5 13l5.5 5.5 5.5-5.5" /></symbol>
+        <symbol id="a-camera" viewBox="0 0 24 24"><path d="M4 9a2.5 2.5 0 0 1 2.5-2.5h1.3L9 4.5h6l1.2 2h1.3A2.5 2.5 0 0 1 20 9v7.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5Z" /><circle cx="12" cy="12.5" r="3.4" /></symbol>
+        <symbol id="a-fone" viewBox="0 0 24 24"><path d="M8.3 4.5H5.8A1.8 1.8 0 0 0 4 6.4C4.5 14 10 19.5 17.6 20a1.8 1.8 0 0 0 1.9-1.8v-2.5l-4.3-1.7-1.7 2.1a13 13 0 0 1-5.6-5.6L10 8.8Z" /></symbol>
+        <symbol id="a-local" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11.5a7 7 0 0 1 14 0C19 15 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></symbol>
+        <symbol id="a-pausa" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="3.2" /></symbol>
+        <symbol id="a-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.700l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.700Z" /></symbol>
+        <symbol id="a-fechar" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11" /></symbol>
+        <symbol id="a-microfone" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" /></symbol>
+        <symbol id="a-clipe" viewBox="0 0 24 24"><path d="m19 11.5-7.3 7.3a4.6 4.6 0 0 1-6.5-6.5l7.6-7.6a3.1 3.1 0 0 1 4.4 4.4l-7.6 7.6a1.5 1.5 0 0 1-2.2-2.2l6.9-6.9" /></symbol>
+        <symbol id="a-cadeado" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="3" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" /></symbol>
+        <symbol id="a-status" viewBox="0 0 78 14"><rect x="0" y="8.5" width="3.2" height="4.5" rx="1" /><rect x="5" y="6" width="3.2" height="7" rx="1" /><rect x="10" y="3.3" width="3.2" height="9.7" rx="1" /><rect x="15" y=".8" width="3.2" height="12.2" rx="1" /><path d="M32.5 3.3c2.3 0 4.4.9 6 2.4l1.2-1.3a10.4 10.4 0 0 0-14.4 0l1.2 1.3c1.6-1.5 3.7-2.4 6-2.4Zm0 4c1.2 0 2.3.5 3.2 1.3L37 7.2a6.5 6.5 0 0 0-9 0l1.3 1.4c.9-.8 2-1.3 3.2-1.3Zm0 3.6-1.9 1.1 1.9 1.9 1.9-1.9Z" /><path fill-rule="evenodd" d="M51 .8h19.5A3.7 3.7 0 0 1 74.2 4.5v5a3.7 3.7 0 0 1-3.7 3.7H51a3.7 3.7 0 0 1-3.7-3.7v-5A3.7 3.7 0 0 1 51 .8Zm0 1a2.7 2.7 0 0 0-2.7 2.7v5a2.7 2.7 0 0 0 2.7 2.7h19.5a2.7 2.7 0 0 0 2.7-2.7v-5a2.7 2.7 0 0 0-2.7-2.7Z" opacity=".5" /><rect x="49.3" y="2.8" width="19" height="8.4" rx="2" /><path d="M75.4 5v4a2.2 2.2 0 0 0 0-4Z" opacity=".5" /></symbol>
+      </defs>
+    </svg>
+    <!-- /tela:icones -->
 
-    <script src="../assets/js/guide.js"></script>
+    <header class="guide-top" data-surface="sky">
+      <div class="container">
+        <div class="guide-top__bar">
+          <a class="brand" href="../index.html" aria-label="Conekta, ir para o site"><img src="../assets/img/marca/conekta.svg" width="655" height="98" alt="" /></a>
+          <div class="guide-top__actions">
+            <a class="btn btn--text btn--sm" href="https://github.com/chiulegends-design/conekta-all-site/tree/main/design-system/figma">Arquivos para o Figma</a>
+            <a class="btn btn--secondary btn--sm" href="../index.html">Ver o site</a>
+          </div>
+        </div>
+        <h1 class="text-display">Guia de design</h1>
+        <p class="text-body-lg text-muted measure">Cada decisão é tomada uma vez, aqui, e repetida em todas as telas. As amostras leem os valores de <code>tokens.css</code>: se o código mudar, o guia muda junto.</p>
+      </div>
+    </header>
+
+    <div class="container guide-grid">
+      <nav class="guide-nav" aria-label="Seções do guia"><a href="#marca">Marca</a><a href="#cores">Cores</a><a href="#tipografia">Tipografia</a><a href="#espaco">Espaço</a><a href="#icones">Ícones</a><a href="#movimento">Movimento</a><a href="#interacao">Interação</a><a href="#componentes">Peças</a><a href="#telas">Telas</a><a href="#indice">Índice</a></nav>
+      <main id="conteudo">
+        <!-- ============================ MARCA ============================ -->
+        <section class="guide-section" id="marca">
+          <header class="guide-head">
+            <h2 class="text-headline">Marca</h2>
+            <p class="text-body-lg text-muted">O nome é Conekta. O desenho conta a história: três pessoas, um telefone e a linha que liga todos.</p>
+          </header>
+          <div class="guide-row">
+            <div class="guide-legend">
+              <h3 class="text-title">Assinatura</h3>
+              <p>O nome é Gabarito 800 em contorno, redonda e geométrica como o desenho. Em volta fica livre a altura do telefone do símbolo.</p>
+              <p>Largura mínima de 112 px. Em fundo escuro, use a versão com o nome branco.</p>
+            </div>
+            <div class="guide-body">
+              <div class="board board--split">
+                <div class="logo-cell"><span class="logo-space"><img src="../assets/img/marca/conekta.svg" width="655" height="98" alt="Conekta, versão para fundo claro" /></span></div>
+                <div class="logo-cell" data-surface="night"><span class="logo-space"><img src="../assets/img/marca/conekta-escuro.svg" width="655" height="98" alt="Conekta, versão para fundo escuro" /></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="guide-row">
+            <div class="guide-legend">
+              <h3 class="text-title">Símbolo</h3>
+              <p>Vai sozinho no ícone do aplicativo, no favicon e onde o nome já foi lido.</p>
+            </div>
+            <div class="guide-body">
+              <div class="board symbols">
+                <figure><img src="../assets/img/marca/simbolo.svg" width="180" height="85" alt="" /><figcaption>Símbolo</figcaption></figure>
+                <figure><img src="../assets/img/app-icone.svg" width="96" height="96" alt="" /><figcaption>Ícone do aplicativo</figcaption></figure>
+                <figure><img src="../assets/img/favicon.svg" width="48" height="48" alt="" /><figcaption>Favicon</figcaption></figure>
+              </div>
+            </div>
+          </div>
+          <div class="guide-row">
+            <div class="guide-legend">
+              <h3 class="text-title">Linha de conexão</h3>
+              <p>É a assinatura da página. Vai do ciano para o menta, com nós brancos, e sempre liga uma coisa a outra: a fala ao registro, as áreas ao telefone.</p>
+              <p>Solta, só para enfeitar, ela não entra.</p>
+            </div>
+            <div class="guide-body">
+              <div class="board board--flush" data-surface="night">
+                <svg class="guide-line" viewBox="0 0 760 200" fill="none" role="img" aria-label="A linha de conexão com três nós"><path d="M-10 150C120 150 130 48 250 48s140 104 262 104S650 60 770 60" stroke="url(#fio)" stroke-width="10" stroke-linecap="round" /><g fill="#fff" stroke-width="6"><circle cx="152" cy="98" r="11" stroke="#5fb2ff" /><circle cx="381" cy="100" r="11" stroke="#3fc9d5" /><circle cx="622" cy="104" r="11" stroke="#1fe0ab" /></g></svg>
+              </div>
+            </div>
+          </div>
+          <div class="guide-row">
+            <div class="guide-legend">
+              <h3 class="text-title">Não faça</h3>
+              <p>O que estraga a marca primeiro.</p>
+            </div>
+            <div class="guide-body">
+              <ul class="guide-list"><li>Escrever complemento no nome. É só Conekta, em texto também.</li><li>Trocar a cor do nome, esticar, inclinar ou pôr sombra.</li><li>Usar a versão clara sobre o azul royal ou o marinho.</li><li>Pintar a linha de conexão com outra cor ou inverter o sentido dela.</li></ul>
+            </div>
+          </div>
+        </section>
+        <!-- ============================ CORES ============================ -->
+        <section class="guide-section" id="cores">
+          <header class="guide-head">
+            <h2 class="text-headline">Cores</h2>
+            <p class="text-body-lg text-muted">A paleta sai do logo. Uma peça pede um papel, como <code>--color-text-muted</code>, e nunca um hexadecimal: o valor muda em um lugar só.</p>
+          </header>
+          <div class="guide-row">
+            <div class="guide-legend">
+              <h3 class="text-title">Do logo para a página</h3>
+              <p>O branco e o céu dão o espaço. O marinho escreve e faz a noite. O royal é a ação. O menta confirma e assina a linha.</p>
+              <p>Âmbar e coral só entram com significado: atenção, pessoa ou emergência.</p>
+            </div>
+            <div class="guide-body">
+              <div class="palette">
+                <div class="palette__item" style="--p: 34; --c: var(--color-ground)"><b>Branco</b><span>#ffffff</span></div>
+                <div class="palette__item" style="--p: 26; --c: var(--color-sky-top)"><b>Céu</b><span>#d6e6ff</span></div>
+                <div class="palette__item is-dark" style="--p: 18; --c: var(--color-ink)"><b>Marinho</b><span>#04123a</span></div>
+                <div class="palette__item is-dark" style="--p: 12; --c: var(--color-primary)"><b>Royal</b><span>#0b57f0</span></div>
+                <div class="palette__item" style="--p: 7; --c: var(--color-brand-mint)"><b>Menta</b><span>#1fe0ab</span></div>
+                <div class="palette__item" style="--p: 3; --c: var(--color-warn)"><b>Âmbar</b><span>#ffb62e</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="guide-row">
+            <div class="guide-legend">
+              <h3 class="text-title">Cinco superfícies</h3>
+              <p>O contexto é um atributo: <code>data-surface</code>. As mesmas peças se adaptam sozinhas.</p>
+              <p>Em cada superfície existe uma cor de ação só: royal no claro, menta no royal e na noite.</p>
+            </div>
+            <div class="guide-body">
+              <div class="ctxs">
+                <article class="ctx">
+                  <h4 class="text-title-lg">Claro</h4>
+                  <p class="text-muted">O padrão: leitura, planos e perguntas.</p>
+                  <div class="ctx__actions"><span class="btn btn--primary btn--sm">Ver planos</span><span class="btn btn--secondary btn--sm">Entrar</span></div>
+                </article>
+                <article class="ctx" data-surface="sky">
+                  <h4 class="text-title-lg">Céu</h4>
+                  <p class="text-muted">Abertura e família, para respirar.</p>
+                  <div class="ctx__actions"><span class="btn btn--primary btn--sm">Ver planos</span><span class="btn btn--secondary btn--sm">Entrar</span></div>
+                </article>
+                <article class="ctx" data-surface="royal">
+                  <h4 class="text-title-lg">Royal</h4>
+                  <p class="text-muted">O painel do WhatsApp.</p>
+                  <div class="ctx__actions"><span class="btn btn--primary btn--sm">Ver planos</span><span class="btn btn--secondary btn--sm">Entrar</span></div>
+                </article>
+                <article class="ctx" data-surface="night">
+                  <h4 class="text-title-lg">Noite</h4>
+                  <p class="text-muted">Por dentro, plano em destaque e fechamento.</p>
+                  <div class="ctx__actions"><span class="btn btn--primary btn--sm">Ver planos</span><span class="btn btn--secondary btn--sm">Entrar</span></div>
+                </article>
+                <article class="ctx" data-surface="app">
+                  <h4 class="text-title-lg">App</h4>
+                  <p class="text-muted">Só dentro das telas do aplicativo.</p>
+                  <div class="ctx__actions"><span class="btn btn--primary btn--sm">Ver planos</span><span class="btn btn--secondary btn--sm">Entrar</span></div>
+                </article>
+              </div>
+            </div>
+          </div>
+          <div class="guide-row">
+            <div class="guide-legend">
+              <h3 class="text-title">Papéis</h3>
+              <p>Lidos agora de <code>tokens.css</code>. O número ao lado do texto é o contraste medido contra o fundo; o mínimo é 4,5.</p>
+            </div>
+            <div class="guide-body">
+              <div class="guide-scroll"><table class="guide-table roles" data-roles><thead><tr><th scope="col">Papel</th></tr></thead><tbody></tbody></table></div>
+            </div>
+          </div>
+          <div class="guide-row">
+            <div class="guide-legend">
+              <h3 class="text-title">Pessoas</h3>
+              <p>A cor diz de quem é o compromisso, o gasto ou a tarefa. Vale na página inteira e dentro das telas.</p>
+            </div>
+            <div class="guide-body">
+              <div class="board people">
+                <figure data-person="ana"><span class="avatar avatar--lg" aria-hidden="true">A</span><figcaption><b>Ana</b>quem usa</figcaption></figure>
+                <figure data-person="carlos"><span class="avatar avatar--lg" aria-hidden="true">C</span><figcaption><b>Carlos</b>marido</figcaption></figure>
+                <figure data-person="julia"><span class="avatar avatar--lg" aria-hidden="true">J</span><figcaption><b>Júlia</b>filha</figcaption></figure>
+                <figure data-person="pedro"><span class="avatar avatar--lg" aria-hidden="true">P</span><figcaption><b>Pedro</b>filho</figcaption></figure>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- ============================ TIPOGRAFIA ============================ -->
+        <section class="guide-section" id="tipografia">
+          <header class="guide-head">
+            <h2 class="text-headline">Tipografia</h2>
+            <p class="text-body-lg text-muted">Gabarito 800 fala alto: títulos, preços e números grandes. Manrope faz todo o resto. As duas são servidas do próprio site.</p>
+          </header>
+          <div class="guide-row">
+            <div class="guide-legend">
+              <h3 class="text-title">Escala por uso</h3>
+              <p>O nome diz para que serve, não o tamanho. Títulos quebram em linhas equilibradas e cabem em até quatro linhas no celular.</p>
+              <p>Nenhuma palavra do título muda de cor ou de estilo: o tamanho e o espaço já dão o destaque.</p>
+            </div>
+            <div class="guide-body">
+              <div class="board">
+                <div class="type-sample"><p class="text-display">Não em dez.</p><p class="guide-meta" data-type-meta="text-display"></p></div>
+                <div class="type-sample"><p class="text-headline">Você decide quem vê o quê.</p><p class="guide-meta" data-type-meta="text-headline"></p></div>
+                <div class="type-sample"><p class="text-title-lg">Conekta Premium</p><p class="guide-meta" data-type-meta="text-title-lg"></p></div>
+                <div class="type-sample"><p class="text-title">Condomínio vence em 05/11</p><p class="guide-meta" data-type-meta="text-title"></p></div>
+                <div class="type-sample"><p class="text-body-lg">Você envia, confere o que voltou e confirma o que fica guardado.</p><p class="guide-meta" data-type-meta="text-body-lg"></p></div>
+                <div class="type-sample"><p class="text-body">O dia inteiro em um olhar: versículo do dia, previsão do tempo, compromissos e hábitos para marcar.</p><p class="guide-meta" data-type-meta="texto padrão"></p></div>
+                <div class="type-sample"><p class="text-small">30 primeiros dias inclusos</p><p class="guide-meta" data-type-meta="text-small"></p></div>
+                <div class="type-sample"><p class="text-caption text-muted">Telas ilustrativas, com dados fictícios.</p><p class="guide-meta" data-type-meta="text-caption"></p></div>
+              </div>
+            </div>
+          </div>
+          <div class="guide-row">
+            <div class="guide-legend">
+              <h3 class="text-title">Números</h3>
+              <p>Preço, hora e dinheiro usam algarismos de largura igual, para as colunas alinharem. Sempre com R$ e duas casas quando houver centavos.</p>
+            </div>
+            <div class="guide-body">
+              <div class="board numbers"><p class="plan__price"><span class="plan__currency">R$</span>19,90<span class="plan__period">/mês</span></p><p class="numbers__list">R$ 1.979,90<br />R$ 772,20<br />R$ 89,90</p></div>
+            </div>
+          </div>
+        </section>
+        <!-- ============================ ESPAÇO, RAIO E SOMBRA ============================ -->
+        <section class="guide-section" id="espaco">
+          <header class="guide-head">
+            <h2 class="text-headline">Espaço, raio e sombra</h2>
+            <p class="text-body-lg text-muted">Mais apertado dentro do grupo, mais largo entre grupos. É a distância que diz o que anda junto.</p>
+          </header>
+          <div class="guide-row">
+            <div class="guide-legend">
+              <h3 class="text-title">Espaço</h3>
+              <p>Base de 4 px. Se o valor não está aqui, ele não existe.</p>
+            </div>
+            <div class="guide-body">
+              <div class="board"><div class="scale" data-scale="--space-1,--space-2,--space-3,--space-4,--space-5,--space-6,--space-8,--space-10,--space-12,--space-16,--space-20,--space-24"></div></div>
+            </div>
+          </div>
+          <div class="guide-row">
+            <div class="guide-legend">
+              <h3 class="text-title">Raio</h3>
+              <p>Quanto maior a peça, maior o canto. Peça dentro de peça usa um degrau abaixo.</p>
+            </div>
+            <div class="guide-body">
+              <div class="board radius-grid" data-radius="--radius-xs,--radius-sm,--radius-md,--radius-lg,--radius-xl,--radius-2xl,--radius-full"></div>
+            </div>
+          </div>
+          <div class="guide-row">
+            <div class="guide-legend">
+              <h3 class="text-title">Sombra</h3>
+              <p>Só em quem flutua: aparelho, registro, etiqueta e barra do celular. O que está no fluxo da página se separa por cor de fundo.</p>
+            </div>
+            <div class="guide-body">
+              <div class="board shadow-grid" data-surface="sky"><figure><i style="box-shadow: var(--shadow)"></i><figcaption>--shadow<span>etiqueta, barra</span></figcaption></figure><figure><i style="box-shadow: var(--shadow-strong)"></i><figcaption>--shadow-strong<span>registro</span></figcaption></figure><figure><i style="box-shadow: var(--device-shadow)"></i><figcaption>--device-shadow<span>aparelho</span></figcaption></figure></div>
+            </div>
+          </div>
+          <div class="guide-row">
+            <div class="guide-legend">
+              <h3 class="text-title">Medidas da página</h3>
+              <p>O celular vem primeiro. A página responde de 320 a 1920 px sem rolagem lateral.</p>
+            </div>
+            <div class="guide-body">
+              <div class="guide-scroll"><table class="guide-table"><thead><tr><th scope="col">Medida</th><th scope="col">Token</th><th scope="col">Valor</th></tr></thead><tbody data-measures="Coluna de conteúdo|--width-content,Bloco centrado|--width-narrow,Texto corrido|--width-prose,Altura do cabeçalho|--header-h,Botão|--control-h,Menor alvo de toque|--control-h-sm,Margem lateral|--gutter,Respiro de seção|--section-y"></tbody></table></div>
+            </div>
+          </div>
+        </section>
+        <!-- ============================ ÍCONES ============================ -->
+        <section class="guide-section" id="icones">
+          <header class="guide-head">
+            <h2 class="text-headline">Ícones</h2>
+            <p class="text-body-lg text-muted">Vinte e quatro objetos em 3D dão nome às áreas. Dentro das telas e nos botões, um conjunto de linha discreto.</p>
+          </header>
+          <div class="guide-row">
+            <div class="guide-legend">
+              <h3 class="text-title">Família em 3D</h3>
+              <p>Todos saem da mesma cena do Blender: luz do alto à esquerda, plástico fosco, câmera um pouco acima.</p>
+              <p>Azul é o corpo. Menta é a ação. Âmbar é o detalhe. Coral fica para saúde e emergência.</p>
+              <p>Cada um tem silhueta própria e vem sempre com o nome ao lado. Nada de estrelinha para dizer que é IA.</p>
+            </div>
+            <div class="guide-body">
+              <ul class="icon-grid"><li><img src="../assets/img/3d/agenda.webp" width="80" height="80" alt="" loading="lazy" decoding="async" />Agenda</li><li><img src="../assets/img/3d/dinheiro.webp" width="80" height="80" alt="" loading="lazy" decoding="async" />Dinheiro</li><li><img src="../assets/img/3d/saude.webp" width="80" height="80" alt="" loading="lazy" decoding="async" />Saúde</li><li><img src="../assets/img/3d/rotinas.webp" width="80" height="80" alt="" loading="lazy" decoding="async" />Rotinas</li><li><img src="../assets/img/3d/habitos.webp" width="80" height="80" alt="" loading="lazy" decoding="async" />Hábitos</li><li><img src="../assets/img/3d/listas.webp" width="80" height="80" alt="" loading="lazy" decoding="async" />Listas</li><li><img src="../assets/img/3d/casa.webp" width="80" height="80" alt="" loading="lazy" decoding="async" />Casa e cozinha</li><li><img src="../assets/img/3d/documentos.webp" width="80" height="80" alt="" loading="lazy" decoding="async" />Documentos</li><li><img src="../assets/img/3d/treinos.webp" width="80" height="80" alt="" loading="lazy" decoding="async" />Treinos</li><li><img src="../assets/img/3d/refeicoes.webp" width="80" height="80" alt="" loading="lazy" decoding="async" />Refeições</li><li><img src="../assets/img/3d/exames.webp" width="80" height="80" alt="" loading="lazy" decoding="async" />Exames e saúde</li><li><img src="../assets/img/3d/clima.webp" width="80" height="80" alt="" loading="lazy" decoding="async" />Clima</li><li><img src="../assets/img/3d/biblia.webp" width="80" height="80" alt="" loading="lazy" decoding="async" />Bíblia e estudos</li><li><img src="../assets/img/3d/estudos.webp" width="80" height="80" alt="" loading="lazy" decoding="async" />Estudos</li><li><img src="../assets/img/3d/milhas.webp" width="80" height="80" alt="" loading="lazy" decoding="async" />Milhas e viagens</li><li><img src="../assets/img/3d/audios.webp" width="80" height="80" alt="" loading="lazy" decoding="async" />Áudios e mensagens</li><li><img src="../assets/img/3d/captura.webp" width="80" height="80" alt="" loading="lazy" decoding="async" />Captura livre</li><li><img src="../assets/img/3d/notas.webp" width="80" height="80" alt="" loading="lazy" decoding="async" />Notas fiscais</li><li><img src="../assets/img/3d/boletos.webp" width="80" height="80" alt="" loading="lazy" decoding="async" />Faturas e boletos</li><li><img src="../assets/img/3d/extratos.webp" width="80" height="80" alt="" loading="lazy" decoding="async" />Extratos</li><li><img src="../assets/img/3d/assessor.webp" width="80" height="80" alt="" loading="lazy" decoding="async" />Assessor 360°</li><li><img src="../assets/img/3d/prontuarios.webp" width="80" height="80" alt="" loading="lazy" decoding="async" />Prontuários PRO</li><li><img src="../assets/img/3d/relatorios.webp" width="80" height="80" alt="" loading="lazy" decoding="async" />Relatórios PRO</li><li><img src="../assets/img/3d/sos.webp" width="80" height="80" alt="" loading="lazy" decoding="async" />SOS</li></ul>
+            </div>
+          </div>
+          <div class="guide-row">
+            <div class="guide-legend">
+              <h3 class="text-title">Tamanhos</h3>
+              <p>132 no registro, 88 na lista das IAs, 56 em opção e cartão, 36 dentro das telas. Menor que isso, use o ícone de linha.</p>
+            </div>
+            <div class="guide-body">
+              <div class="board sizes"><figure><img src="../assets/img/3d/agenda.webp" width="132" height="132" alt="" /><figcaption>132 px</figcaption></figure><figure><img src="../assets/img/3d/agenda.webp" width="88" height="88" alt="" /><figcaption>88 px</figcaption></figure><figure><img src="../assets/img/3d/agenda.webp" width="56" height="56" alt="" /><figcaption>56 px</figcaption></figure><figure><img src="../assets/img/3d/agenda.webp" width="36" height="36" alt="" /><figcaption>36 px</figcaption></figure></div>
+            </div>
+          </div>
+          <div class="guide-row">
+            <div class="guide-legend">
+              <h3 class="text-title">Linha</h3>
+              <p>Grade de 24, traço de 1,75 e pontas redondas. A cor vem do texto.</p>
+            </div>
+            <div class="guide-body">
+              <ul class="board line-icons" aria-label="Ícones de linha"><li><svg class="icon icon--lg" aria-hidden="true"><use href="#a-resumo" /></svg><span>a-resumo</span></li><li><svg class="icon icon--lg" aria-hidden="true"><use href="#a-agenda" /></svg><span>a-agenda</span></li><li><svg class="icon icon--lg" aria-hidden="true"><use href="#a-rotina" /></svg><span>a-rotina</span></li><li><svg class="icon icon--lg" aria-hidden="true"><use href="#a-listas" /></svg><span>a-listas</span></li><li><svg class="icon icon--lg" aria-hidden="true"><use href="#a-dinheiro" /></svg><span>a-dinheiro</span></li><li><svg class="icon icon--lg" aria-hidden="true"><use href="#a-saude" /></svg><span>a-saude</span></li><li><svg class="icon icon--lg" aria-hidden="true"><use href="#a-mais" /></svg><span>a-mais</span></li><li><svg class="icon icon--lg" aria-hidden="true"><use href="#a-sino" /></svg><span>a-sino</span></li><li><svg class="icon icon--lg" aria-hidden="true"><use href="#a-baixo" /></svg><span>a-baixo</span></li><li><svg class="icon icon--lg" aria-hidden="true"><use href="#a-dir" /></svg><span>a-dir</span></li><li><svg class="icon icon--lg" aria-hidden="true"><use href="#a-esq" /></svg><span>a-esq</span></li><li><svg class="icon icon--lg" aria-hidden="true"><use href="#a-ok" /></svg><span>a-ok</span></li><li><svg class="icon icon--lg" aria-hidden="true"><use href="#a-busca" /></svg><span>a-busca</span></li><li><svg class="icon icon--lg" aria-hidden="true"><use href="#a-sobe" /></svg><span>a-sobe</span></li><li><svg class="icon icon--lg" aria-hidden="true"><use href="#a-desce" /></svg><span>a-desce</span></li><li><svg class="icon icon--lg" aria-hidden="true"><use href="#a-camera" /></svg><span>a-camera</span></li><li><svg class="icon icon--lg" aria-hidden="true"><use href="#a-fone" /></svg><span>a-fone</span></li><li><svg class="icon icon--lg" aria-hidden="true"><use href="#a-local" /></svg><span>a-local</span></li><li><svg class="icon icon--lg" aria-hidden="true"><use href="#a-pausa" /></svg><span>a-pausa</span></li><li><svg class="icon icon--lg" aria-hidden="true"><use href="#a-play" /></svg><span>a-play</span></li><li><svg class="icon icon--lg" aria-hidden="true"><use href="#a-fechar" /></svg><span>a-fechar</span></li><li><svg class="icon icon--lg" aria-hidden="true"><use href="#a-microfone" /></svg><span>a-microfone</span></li><li><svg class="icon icon--lg" aria-hidden="true"><use href="#a-clipe" /></svg><span>a-clipe</span></li><li><svg class="icon icon--lg" aria-hidden="true"><use href="#a-cadeado" /></svg><span>a-cadeado</span></li></ul>
+            </div>
+          </div>
+        </section>
+        <!-- ============================ MOVIMENTO ============================ -->
+        <section class="guide-section" id="movimento">
+          <header class="guide-head">
+            <h2 class="text-headline">Movimento</h2>
+            <p class="text-body-lg text-muted">Um momento encenado na página inteira: a bagunça que se organiza. O resto só responde ao que a pessoa faz.</p>
+          </header>
+          <div class="guide-row">
+            <div class="guide-legend">
+              <h3 class="text-title">O momento</h3>
+              <p>Doze papéis da vida espalhados. Uma espiral, que é a linha do logo, puxa todos para dentro do aplicativo. Uma onda de luz passa e doze cartões saem para o lugar certo.</p>
+              <p>Quem conduz é a rolagem. Com movimento reduzido ou sem JavaScript, aparece só o final organizado.</p>
+            </div>
+            <div class="guide-body">
+              <figure class="board board--flush story"><img src="figma/05-efeito-em-quadros.png" width="1600" height="900" alt="Quadros do efeito: papéis espalhados, espiral, telefone, onda de luz e os doze cartões no lugar." loading="lazy" decoding="async" /></figure>
+            </div>
+          </div>
+          <div class="guide-row">
+            <div class="guide-legend">
+              <h3 class="text-title">Tempos</h3>
+              <p>Entrar é rápido, sair é calmo. O toque responde na hora.</p>
+            </div>
+            <div class="guide-body">
+              <div class="guide-scroll"><table class="guide-table"><thead><tr><th scope="col">Quando</th><th scope="col">Token</th><th scope="col">Duração</th></tr></thead><tbody><tr><td>O ponteiro entra</td><td><code>--dur-quick</code></td><td>150 ms</td></tr><tr><td>O ponteiro sai, algo fecha</td><td><code>--dur-fast</code></td><td>250 ms</td></tr><tr><td>Algo abre</td><td><code>--dur-medium</code></td><td>350 ms</td></tr><tr><td>O leque de telas gira</td><td><code>--dur-slow</code></td><td>700 ms</td></tr><tr><td>Toque e clique</td><td>sem transição</td><td>0 ms</td></tr></tbody></table></div>
+            </div>
+          </div>
+          <div class="guide-row">
+            <div class="guide-legend">
+              <h3 class="text-title">Limites</h3>
+              <p>Regras que mantêm a página leve no celular.</p>
+            </div>
+            <div class="guide-body">
+              <ul class="guide-list"><li>Só <code>transform</code> e <code>opacity</code> se movem. Nunca largura, altura, margem, sombra ou desfoque.</li><li>Nada gira, pulsa ou flutua parado. Seção nenhuma surge de baixo ao rolar.</li><li>Sem escuta de rolagem: o CSS acompanha a página e o JavaScript só avisa quando a seção chega.</li><li>Com <code>prefers-reduced-motion</code>, tudo vira troca direta.</li></ul>
+            </div>
+          </div>
+        </section>
+        <!-- ============================ REGRAS DE INTERAÇÃO ============================ -->
+        <section class="guide-section" id="interacao">
+          <header class="guide-head">
+            <h2 class="text-headline">Regras de interação</h2>
+            <p class="text-body-lg text-muted">Valem para toda peça, inclusive as que ainda não existem.</p>
+          </header>
+          <div class="guide-row">
+            <div class="guide-legend">
+              <h3 class="text-title">O que nunca muda</h3>
+              <p>Se uma peça nova quebra uma destas, a peça está errada.</p>
+            </div>
+            <div class="guide-body">
+              <ul class="guide-list"><li>Um botão primário por tela visível. Dois preenchidos lado a lado dizem que ninguém decidiu.</li><li>Nenhum estado muda o tamanho da peça. Passar o ponteiro, focar, carregar, escolher e abrir mantêm largura e altura.</li><li>O ponteiro é mais discreto que a escolha. Em peça com borda, só a borda muda.</li><li>O anel de foco aparece só para quem usa teclado: 2 px, afastado 3 px, na cor de ação da superfície.</li><li>Todo alvo de toque tem pelo menos 44 por 44 px.</li><li>Texto com contraste de 4,5 ou mais. Borda de controle e ícone que informa, 3 ou mais.</li><li>Cor nunca informa sozinha: vem com palavra, sinal ou posição.</li><li>A IA propõe e a pessoa confirma. Resposta de IA termina em pergunta.</li></ul>
+            </div>
+          </div>
+        </section>
+        <!-- ============================ PEÇAS ============================ -->
+        <section class="guide-section" id="componentes">
+          <header class="guide-head">
+            <h2 class="text-headline">Peças</h2>
+            <p class="text-body-lg text-muted">Cada peça mostra o que é, quando usar e todos os estados. Peça sem estado desenhado não vai para a página.</p>
+          </header>
+          <div class="guide-row guide-row--wide">
+            <div class="guide-legend">
+              <h3 class="text-title">Botão</h3>
+              <p>Primário: a próxima ação da tela, uma vez. Secundário: ação de mesmo assunto que não é a principal. Texto: ação discreta.</p>
+              <p>O rótulo é verbo com objeto: Ver planos e preços. Carregando, a largura não muda.</p>
+            </div>
+            <div class="guide-body">
+              <div class="board guide-scroll"><table class="matrix"><thead><tr><td></td><th scope="col">Normal</th><th scope="col">Ponteiro</th><th scope="col">Apertado</th><th scope="col">Foco</th><th scope="col">Desligado</th><th scope="col">Carregando</th></tr></thead><tbody><tr><th scope="row">Primário</th><td inert><button class="btn btn--primary" type="button" tabindex="-1">Ver planos</button></td><td inert><button class="btn btn--primary is-hover" type="button" tabindex="-1">Ver planos</button></td><td inert><button class="btn btn--primary is-pressed" type="button" tabindex="-1">Ver planos</button></td><td inert><button class="btn btn--primary is-focus" type="button" tabindex="-1">Ver planos</button></td><td inert><button class="btn btn--primary is-disabled" type="button" tabindex="-1" disabled>Ver planos</button></td><td inert><button class="btn btn--primary is-loading" type="button" tabindex="-1">Ver planos</button></td></tr><tr><th scope="row">Secundário</th><td inert><button class="btn btn--secondary" type="button" tabindex="-1">Entrar</button></td><td inert><button class="btn btn--secondary is-hover" type="button" tabindex="-1">Entrar</button></td><td inert><button class="btn btn--secondary is-pressed" type="button" tabindex="-1">Entrar</button></td><td inert><button class="btn btn--secondary is-focus" type="button" tabindex="-1">Entrar</button></td><td inert><button class="btn btn--secondary is-disabled" type="button" tabindex="-1" disabled>Entrar</button></td><td inert><button class="btn btn--secondary is-loading" type="button" tabindex="-1">Entrar</button></td></tr><tr><th scope="row">Texto</th><td inert><button class="btn btn--text" type="button" tabindex="-1">Entrar</button></td><td inert><button class="btn btn--text is-hover" type="button" tabindex="-1">Entrar</button></td><td inert><button class="btn btn--text is-pressed" type="button" tabindex="-1">Entrar</button></td><td inert><button class="btn btn--text is-focus" type="button" tabindex="-1">Entrar</button></td><td inert><button class="btn btn--text is-disabled" type="button" tabindex="-1" disabled>Entrar</button></td><td inert><button class="btn btn--text is-loading" type="button" tabindex="-1">Entrar</button></td></tr></tbody></table></div>
+              <div class="board guide-scroll" data-surface="night"><table class="matrix"><thead><tr><td></td><th scope="col">Normal</th><th scope="col">Ponteiro</th><th scope="col">Apertado</th><th scope="col">Foco</th><th scope="col">Desligado</th><th scope="col">Carregando</th></tr></thead><tbody><tr><th scope="row">Primário</th><td inert><button class="btn btn--primary" type="button" tabindex="-1">Ver planos</button></td><td inert><button class="btn btn--primary is-hover" type="button" tabindex="-1">Ver planos</button></td><td inert><button class="btn btn--primary is-pressed" type="button" tabindex="-1">Ver planos</button></td><td inert><button class="btn btn--primary is-focus" type="button" tabindex="-1">Ver planos</button></td><td inert><button class="btn btn--primary is-disabled" type="button" tabindex="-1" disabled>Ver planos</button></td><td inert><button class="btn btn--primary is-loading" type="button" tabindex="-1">Ver planos</button></td></tr><tr><th scope="row">Secundário</th><td inert><button class="btn btn--secondary" type="button" tabindex="-1">Entrar</button></td><td inert><button class="btn btn--secondary is-hover" type="button" tabindex="-1">Entrar</button></td><td inert><button class="btn btn--secondary is-pressed" type="button" tabindex="-1">Entrar</button></td><td inert><button class="btn btn--secondary is-focus" type="button" tabindex="-1">Entrar</button></td><td inert><button class="btn btn--secondary is-disabled" type="button" tabindex="-1" disabled>Entrar</button></td><td inert><button class="btn btn--secondary is-loading" type="button" tabindex="-1">Entrar</button></td></tr></tbody></table></div>
+            </div>
+          </div>
+          <div class="guide-row">
+            <div class="guide-legend">
+              <h3 class="text-title">Link</h3>
+              <p>Sempre sublinhado, para parecer link antes do ponteiro. Diz o destino: Ver a Agenda no Manual.</p>
+            </div>
+            <div class="guide-body">
+              <div class="board guide-scroll"><table class="matrix"><thead><tr><td></td><th scope="col">Normal</th><th scope="col">Ponteiro</th><th scope="col">Foco</th></tr></thead><tbody><tr><th scope="row">Link</th><td inert><a class="link" href="#componentes" tabindex="-1">Ver a Agenda no Manual</a></td><td inert><a class="link is-hover" href="#componentes" tabindex="-1">Ver a Agenda no Manual</a></td><td inert><a class="link is-focus" href="#componentes" tabindex="-1">Ver a Agenda no Manual</a></td></tr></tbody></table></div>
+            </div>
+          </div>
+          <div class="guide-row">
+            <div class="guide-legend">
+              <h3 class="text-title">Chave</h3>
+              <p>Liga e desliga na hora, sem botão de salvar. O nome da pessoa e da área vai no rótulo de acessibilidade. Toque para experimentar.</p>
+            </div>
+            <div class="guide-body">
+              <div class="board guide-scroll"><table class="matrix"><thead><tr><td></td><th scope="col">Desligada</th><th scope="col">Ligada</th><th scope="col">Foco</th></tr></thead><tbody><tr><th scope="row">Chave</th><td><button class="toggle" type="button" role="switch" aria-checked="false" aria-label="Exemplo" data-guide-toggle><span class="toggle__track" aria-hidden="true"></span></button></td><td><button class="toggle" type="button" role="switch" aria-checked="true" aria-label="Exemplo" data-guide-toggle><span class="toggle__track" aria-hidden="true"></span></button></td><td><button class="toggle is-focus" type="button" role="switch" aria-checked="true" aria-label="Exemplo" data-guide-toggle><span class="toggle__track" aria-hidden="true"></span></button></td></tr></tbody></table></div>
+            </div>
+          </div>
+          <div class="guide-row">
+            <div class="guide-legend">
+              <h3 class="text-title">Aba do leque</h3>
+              <p>Escolhe a tela que fica na frente. As setas do teclado também trocam. O peso da letra não muda ao escolher.</p>
+            </div>
+            <div class="guide-body">
+              <div class="board guide-scroll" data-surface="night"><table class="matrix"><thead><tr><td></td><th scope="col">Normal</th><th scope="col">Ponteiro</th><th scope="col">Escolhida</th><th scope="col">Foco</th></tr></thead><tbody><tr><th scope="row">Aba</th><td inert><button class="inside__tab" type="button" role="tab" tabindex="-1" aria-selected="false">Agenda</button></td><td inert><button class="inside__tab is-hover" type="button" role="tab" tabindex="-1" aria-selected="false">Agenda</button></td><td inert><button class="inside__tab" type="button" role="tab" tabindex="-1" aria-selected="true">Agenda</button></td><td inert><button class="inside__tab is-focus" type="button" role="tab" tabindex="-1" aria-selected="false">Agenda</button></td></tr></tbody></table></div>
+            </div>
+          </div>
+          <div class="guide-row guide-row--wide">
+            <div class="guide-legend">
+              <h3 class="text-title">Opção com ícone</h3>
+              <p>Escolhe o que mostrar ao lado. A escolhida vira branca; o ponteiro só clareia o fundo.</p>
+            </div>
+            <div class="guide-body">
+              <div class="board guide-scroll" data-surface="royal"><table class="matrix"><thead><tr><td></td><th scope="col">Normal</th><th scope="col">Ponteiro</th><th scope="col">Escolhida</th></tr></thead><tbody><tr><th scope="row">Opção</th><td inert><button class="pick" type="button" role="tab" tabindex="-1" aria-selected="false"><img src="../assets/img/3d/audios.webp" width="56" height="56" alt="" /><span><b>Um áudio</b><small>vira compromisso na agenda</small></span></button></td><td inert><button class="pick is-hover" type="button" role="tab" tabindex="-1" aria-selected="false"><img src="../assets/img/3d/audios.webp" width="56" height="56" alt="" /><span><b>Um áudio</b><small>vira compromisso na agenda</small></span></button></td><td inert><button class="pick" type="button" role="tab" tabindex="-1" aria-selected="true"><img src="../assets/img/3d/audios.webp" width="56" height="56" alt="" /><span><b>Um áudio</b><small>vira compromisso na agenda</small></span></button></td></tr></tbody></table></div>
+            </div>
+          </div>
+          <div class="guide-row">
+            <div class="guide-legend">
+              <h3 class="text-title">Registro</h3>
+              <p>O que a conversa virou dentro do aplicativo, com os mesmos valores. Traz a área, o dado principal e um detalhe.</p>
+            </div>
+            <div class="guide-body">
+              <div class="board record-board" data-surface="royal"><div class="record" data-surface="app"><p class="record__when">Depois do seu OK</p><img src="../assets/img/3d/agenda.webp" width="132" height="132" alt="" class="record__icon" /><p class="record__where">Agenda</p><p class="record__main">Dentista da Júlia</p><p class="record__sub">Quinta, 5 de novembro, 14:00</p><p class="record__foot"><span class="avatars"><span class="avatar" data-person="julia">J</span><span class="avatar" data-person="ana">A</span></span>Lembrete 1 hora antes</p></div></div>
+            </div>
+          </div>
+          <div class="guide-row">
+            <div class="guide-legend">
+              <h3 class="text-title">Plano</h3>
+              <p>Três cartões da mesma altura. O destaque troca de superfície, nunca de tamanho. A linha mostra o que se paga hoje e o que vem depois.</p>
+            </div>
+            <div class="guide-body">
+              <div class="plans guide-plans">
+                <article class="plan"><div><h4 class="plan__name">Conekta Essential</h4><p class="plan__desc">Para organizar a sua vida com autonomia, pagando uma única vez.</p></div><p class="plan__price"><span class="plan__currency">R$</span>97<span class="plan__period"> uma vez</span></p><ol class="plan__when"><li><strong>Hoje: R$ 97</strong><span>Pagamento único, vitalício</span></li><li><strong>Depois: nada</strong><span>Sem mensalidade</span></li></ol><span class="btn btn--secondary btn--block">Quero o Essential</span></article>
+                <article class="plan" data-surface="night"><div><h4 class="plan__name">Conekta Premium</h4><p class="plan__desc">Tudo do Essential, com IAs especializadas e WhatsApp Assessor.</p></div><p class="plan__price"><span class="plan__currency">R$</span>19,90<span class="plan__period">/mês</span></p><ol class="plan__when"><li><strong>Hoje: R$ 97 de adesão</strong><span>30 primeiros dias inclusos</span></li><li><strong>Depois: R$ 19,90/mês</strong><span>A partir do fim dos 30 dias</span></li></ol><span class="btn btn--primary btn--block">Quero o Premium</span></article>
+              </div>
+            </div>
+          </div>
+          <div class="guide-row">
+            <div class="guide-legend">
+              <h3 class="text-title">Pergunta</h3>
+              <p>Elemento nativo, abre sem JavaScript. Uma pergunta por objeção real, com a resposta na primeira frase.</p>
+            </div>
+            <div class="guide-body">
+              <div class="board"><div class="faq"><details class="faq__item"><summary class="faq__question">Preciso pagar mensalidade?<svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg></summary><div class="faq__answer"><p>No Essential, não: você paga R$ 97 uma única vez e usa as funções manuais.</p></div></details><details class="faq__item" open><summary class="faq__question">E se eu não gostar?<svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg></summary><div class="faq__answer"><p>Você tem 7 dias para pedir o reembolso, conforme os Termos de Uso.</p></div></details></div></div>
+            </div>
+          </div>
+          <div class="guide-row">
+            <div class="guide-legend">
+              <h3 class="text-title">Prova</h3>
+              <p>Fatos curtos que tiram o medo de quem está para tocar no botão. Fica logo abaixo dele, com no máximo três.</p>
+            </div>
+            <div class="guide-body">
+              <div class="board"><ul class="proof"><li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check" /></svg>A partir de R$ 97 em pagamento único</li><li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check" /></svg>Pix ou cartão</li><li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check" /></svg>7 dias para pedir reembolso</li></ul></div>
+            </div>
+          </div>
+          <div class="guide-row">
+            <div class="guide-legend">
+              <h3 class="text-title">Barra do celular</h3>
+              <p>Aparece entre a abertura e os planos, só no celular, e some quando já existe um botão primário na tela.</p>
+            </div>
+            <div class="guide-body">
+              <div class="board bar-board" data-surface="sky"><div class="action-bar is-visible"><p class="action-bar__text"><strong>A partir de R$ 97</strong>Pagamento único ou com IA</p><span class="btn btn--primary btn--sm">Ver planos</span></div></div>
+            </div>
+          </div>
+        </section>
+        <!-- ============================ TELAS DO APLICATIVO ============================ -->
+        <section class="guide-section" id="telas">
+          <header class="guide-head">
+            <h2 class="text-headline">Telas do aplicativo</h2>
+            <p class="text-body-lg text-muted">Treze telas em HTML e CSS, com os dados de uma família fictícia. Cada uma mora em um arquivo só e o script copia para o site e para cá.</p>
+          </header>
+          <ul class="screens" tabindex="0" aria-label="Telas do aplicativo, role para o lado">
+            <li>
+              <div class="device" role="img" aria-label="Tela Resumo">
+                <div class="device__body"><div class="device__screen" data-surface="app" aria-hidden="true">
+                  <!-- tela:resumo -->
+                  <div class="ui">
+                    <div class="ui-status"><span>9:41</span><svg><use href="#a-status" /></svg></div>
+                    <div class="ui-bar">
+                      <span class="ui-space"><i class="ui-av" data-person="ana">A</i>Minha Vida<svg class="i"><use href="#a-baixo" /></svg></span>
+                      <span class="ui-round ui-round--dot"><svg class="i"><use href="#a-sino" /></svg></span>
+                    </div>
+                    <div class="ui-body">
+                      <div class="ui-hello">
+                        <div><p class="ui-title">Bom dia, Ana</p><p class="ui-sub">Sábado, 31 de outubro</p></div>
+                        <div class="ui-weather"><img src="../assets/img/3d/clima-nuvem.webp" alt="" width="62" height="62" /><div><b>27°</b><span>Nublado</span></div></div>
+                      </div>
+
+                      <div class="ui-next">
+                        <img src="../assets/img/3d/agenda.webp" alt="" width="140" height="140" />
+                        <div><span class="ui-cap">A seguir, em 49 min</span><strong>Natação<br />da Júlia</strong></div>
+                        <div class="ui-next__foot">
+                          <span class="ui-next__time ui-num">10:30</span>
+                          <span class="ui-avs"><i class="ui-av ui-av--s" data-person="julia">J</i><i class="ui-av ui-av--s" data-person="carlos">C</i><i class="ui-av ui-av--s" data-person="ana">A</i></span>
+                        </div>
+                      </div>
+
+                      <div class="ui-two">
+                        <div class="ui-card ui-mini">
+                          <img src="../assets/img/3d/dinheiro.webp" alt="" width="50" height="50" />
+                          <div><span class="ui-cap">Saldo atual</span><b class="ui-num">R$ 19.340,32</b></div>
+                        </div>
+                        <div class="ui-card ui-mini">
+                          <img src="../assets/img/3d/habitos.webp" alt="" width="50" height="50" />
+                          <span class="ui-corner ui-ring" style="width: 44px; height: 44px; --c: var(--app-mint)"><svg viewBox="0 0 44 44" stroke-width="6"><circle cx="22" cy="22" r="18" /><circle cx="22" cy="22" r="18" stroke-dasharray="33.900 113.100" /></svg></span>
+                          <div><span class="ui-cap">Hábitos de hoje</span><b>3 de 10 feitos</b></div>
+                        </div>
+                      </div>
+
+                      <div class="ui-card">
+                        <div class="ui-between"><b class="ui-h">Rotina da manhã</b><span class="ui-cap ui-blue ui-strong">Ver tudo</span></div>
+                        <div class="ui-row"><i class="ui-check is-on"><svg class="i"><use href="#a-ok" /></svg></i><div><b>Oração e leitura da Bíblia</b><small>Salmos 37</small></div><span class="ui-cap ui-num">06:30</span></div>
+                        <div class="ui-row"><i class="ui-check is-on"><svg class="i"><use href="#a-ok" /></svg></i><div><b>Caminhada de 30 minutos</b><small>3,2 km</small></div><span class="ui-cap ui-num">07:00</span></div>
+                        <div class="ui-row"><i class="ui-check"><svg class="i"><use href="#a-ok" /></svg></i><div><b>Beber água</b><small>1,0 de 2,5 litros</small></div><span class="ui-cap ui-num">10:00</span></div>
+                      </div>
+                      <div class="ui-card ui-verse"><img src="../assets/img/3d/biblia.webp" alt="" width="64" height="64" /><p>“Deleita-te também no Senhor, e te concederá os desejos do teu coração.”<small>Salmos 37:4</small></p></div>
+                    </div>
+                    <div class="ui-fade"></div>
+                    <div class="ui-tabs">
+                      <span class="ui-tab is-on"><svg class="i"><use href="#a-resumo" /></svg>Resumo</span>
+                      <span class="ui-tab"><svg class="i"><use href="#a-agenda" /></svg>Agenda</span>
+                      <span class="ui-tab"><svg class="i"><use href="#a-rotina" /></svg>Rotina</span>
+                      <span class="ui-add"><svg class="i"><use href="#a-mais" /></svg></span>
+                      <span class="ui-tab"><svg class="i"><use href="#a-listas" /></svg>Listas</span>
+                      <span class="ui-tab"><svg class="i"><use href="#a-dinheiro" /></svg>Dinheiro</span>
+                      <span class="ui-tab"><svg class="i"><use href="#a-saude" /></svg>Saúde</span>
+                    </div>
+                    <i class="ui-home"></i>
+                  </div>
+                  <!-- /tela:resumo -->
+                </div></div>
+              </div>
+              <p class="screens__name"><b>Resumo</b><code>telas/resumo.html</code></p>
+            </li>
+            <li>
+              <div class="device" role="img" aria-label="Tela Saúde">
+                <div class="device__body"><div class="device__screen" data-surface="app" aria-hidden="true">
+                  <!-- tela:saude -->
+                  <div class="ui">
+                    <div class="ui-status"><span>13:12</span><svg><use href="#a-status" /></svg></div>
+                    <div class="ui-bar">
+                      <span class="ui-title" style="font-size: 30px">Saúde de hoje</span>
+                      <span class="ui-round"><svg class="i"><use href="#a-camera" /></svg></span>
+                    </div>
+                    <div class="ui-body">
+                      <div class="ui-card">
+                        <div class="ui-day-ring">
+                          <div class="ui-ring">
+                            <svg viewBox="0 0 138 138" stroke-width="15"><circle cx="69" cy="69" r="59" /><circle cx="69" cy="69" r="59" stroke-dasharray="210 370.700" /></svg>
+                            <div><b class="ui-num">1.020</b><span class="ui-cap">de 1.800 kcal</span></div>
+                          </div>
+                          <div class="ui-num">
+                            <div class="ui-macro"><span class="ui-between">Proteína<small>81 de 110 g</small></span><span class="ui-meter" style="--v: 74%"><i></i></span></div>
+                            <div class="ui-macro"><span class="ui-between">Carboidrato<small>129 de 190 g</small></span><span class="ui-meter" style="--v: 68%; --c: var(--mint-500)"><i></i></span></div>
+                            <div class="ui-macro"><span class="ui-between">Gordura<small>19 de 60 g</small></span><span class="ui-meter" style="--v: 32%; --c: var(--amber-400)"><i></i></span></div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="ui-card">
+                        <div class="ui-row" style="grid-template-columns: auto minmax(0, 1fr) auto"><img src="../assets/img/prato-mini.webp" alt="" width="46" height="46" style="border-radius: 14px" /><div><b>Almoço</b><small>Arroz, feijão, frango e salada</small></div><b class="ui-num" style="font-size: 15px">680 kcal</b></div>
+                        <div class="ui-row"><span class="ui-ic"><img src="../assets/img/3d/refeicoes.webp" alt="" width="38" height="38" /></span><div><b>Lanche da tarde</b><small class="ui-num">16:00</small></div><span class="ui-btn ui-btn--soft" style="height: 36px; padding-inline: 14px; font-size: 14px">Registrar</span></div>
+                      </div>
+                      <div class="ui-card ui-water">
+                        <div class="ui-glass"><i></i></div>
+                        <div>
+                          <div class="ui-between"><b class="ui-h">Água</b><span class="ui-cap ui-num">1,5 de 2,5 litros</span></div>
+                          <div class="ui-cups ui-num"><span>+200 ml</span><span>+300 ml</span><span>+500 ml</span></div>
+                        </div>
+                      </div>
+                      <div class="ui-card">
+                        <div class="ui-row" style="min-height: 48px"><span class="ui-ic"><img src="../assets/img/3d/treinos.webp" alt="" width="38" height="38" /></span><div><b>Treino B</b><small>Costas e bíceps, 7 exercícios</small></div><span class="ui-btn" style="height: 38px; padding-inline: 16px">Iniciar</span></div>
+                      </div>
+                      <div class="ui-card">
+                        <div class="ui-between"><div><b class="ui-h">Sono</b><p class="ui-cap ui-num">7h35 em média nesta semana</p></div>
+                          <span class="ui-bars"><i style="--v: 70%"></i><i style="--v: 84%"></i><i style="--v: 62%"></i><i style="--v: 78%"></i><i style="--v: 90%"></i><i style="--v: 74%"></i><i class="is-on" style="--v: 96%"></i></span>
+                        </div>
+                        <div class="ui-row" style="margin-top: 8px"><span class="ui-ic"><img src="../assets/img/3d/exames.webp" alt="" width="38" height="38" /></span><div><b>Exames</b><small>Hemograma de 12/10</small></div><svg class="i" style="color: var(--color-text-placeholder)"><use href="#a-dir" /></svg></div>
+                      </div>
+                    </div>
+                    <div class="ui-fade"></div>
+                    <div class="ui-tabs">
+                      <span class="ui-tab"><svg class="i"><use href="#a-resumo" /></svg>Resumo</span>
+                      <span class="ui-tab"><svg class="i"><use href="#a-agenda" /></svg>Agenda</span>
+                      <span class="ui-tab"><svg class="i"><use href="#a-rotina" /></svg>Rotina</span>
+                      <span class="ui-add"><svg class="i"><use href="#a-mais" /></svg></span>
+                      <span class="ui-tab"><svg class="i"><use href="#a-listas" /></svg>Listas</span>
+                      <span class="ui-tab"><svg class="i"><use href="#a-dinheiro" /></svg>Dinheiro</span>
+                      <span class="ui-tab is-on"><svg class="i"><use href="#a-saude" /></svg>Saúde</span>
+                    </div>
+                    <i class="ui-home"></i>
+                  </div>
+                  <!-- /tela:saude -->
+                </div></div>
+              </div>
+              <p class="screens__name"><b>Saúde</b><code>telas/saude.html</code></p>
+            </li>
+            <li>
+              <div class="device" role="img" aria-label="Tela Agenda">
+                <div class="device__body"><div class="device__screen" data-surface="app" aria-hidden="true">
+                  <!-- tela:agenda -->
+                  <div class="ui">
+                    <div class="ui-status"><span>9:41</span><svg><use href="#a-status" /></svg></div>
+                    <div class="ui-bar">
+                      <span class="ui-title" style="font-size: 30px">Outubro</span>
+                      <span class="ui-avs"><i class="ui-av" data-person="ana">A</i><i class="ui-av" data-person="carlos">C</i><i class="ui-av" data-person="julia">J</i><i class="ui-av" data-person="pedro">P</i></span>
+                    </div>
+                    <div class="ui-body">
+                      <div class="ui-week">
+                        <span class="ui-day">Dom<b>25</b><i style="--d1: var(--person-carlos)"></i></span>
+                        <span class="ui-day">Seg<b>26</b><i class="two" style="--d1: var(--person-ana); --d2: var(--person-pedro)"></i></span>
+                        <span class="ui-day">Ter<b>27</b><i style="--d1: var(--person-julia)"></i></span>
+                        <span class="ui-day">Qua<b>28</b><i class="two" style="--d1: var(--person-ana); --d2: var(--person-julia)"></i></span>
+                        <span class="ui-day">Qui<b>29</b><i></i></span>
+                        <span class="ui-day">Sex<b>30</b><i style="--d1: var(--person-ana)"></i></span>
+                        <span class="ui-day is-on">Sáb<b>31</b><i class="two" style="--d1: var(--person-julia); --d2: var(--person-pedro)"></i></span>
+                      </div>
+                      <div class="ui-seg"><span class="is-on">Dia</span><span>Semana</span><span>Mês</span></div>
+                      <div class="ui-hours ui-num">
+                        <span class="ui-hour" data-h="08:00" style="--y: 12px"></span>
+                        <span class="ui-hour" data-h="10:00" style="--y: 118px"></span>
+                        <span class="ui-hour" data-h="12:00" style="--y: 224px"></span>
+                        <span class="ui-hour" data-h="14:00" style="--y: 330px"></span>
+                        <span class="ui-hour" data-h="16:00" style="--y: 436px"></span>
+                        <span class="ui-hour" data-h="18:00" style="--y: 542px"></span>
+                        <div class="ui-event" style="--y: 34px; --h: 60px; --bg: #dcecff; --c: var(--blue-500)"><div><b>Consulta com a cardiologista</b><small>08:30, com você</small></div><i class="ui-av ui-av--s" data-person="ana">A</i></div>
+                        <span class="ui-hour ui-hour--now" data-h="09:41" style="--y: 104px"></span>
+                        <div class="ui-event" style="--y: 140px; --h: 66px; --bg: #ffe6e0; --c: #ff6f5e"><div><b>Natação da Júlia</b><small>10:30, Carlos leva</small></div><span class="ui-avs"><i class="ui-av ui-av--s" data-person="julia">J</i><i class="ui-av ui-av--s" data-person="carlos">C</i></span></div>
+                        <div class="ui-event" style="--y: 246px; --h: 74px; --bg: #d8f7eb; --c: var(--mint-500)"><div><b>Almoço em família</b><small>12:30, na casa da vó Lúcia</small></div><span class="ui-avs"><i class="ui-av ui-av--s" data-person="ana">A</i><i class="ui-av ui-av--s" data-person="carlos">C</i><i class="ui-av ui-av--s" data-person="julia">J</i><i class="ui-av ui-av--s" data-person="pedro">P</i></span></div>
+                        <div class="ui-event" style="--y: 396px; --h: 66px; --bg: #ffefcc; --c: #f0a000"><div><b>Futebol do Pedro</b><small>15:30, no clube</small></div><i class="ui-av ui-av--s" data-person="pedro">P</i></div>
+                      </div>
+                    </div>
+                    <div class="ui-fade"></div>
+                    <div class="ui-tabs">
+                      <span class="ui-tab"><svg class="i"><use href="#a-resumo" /></svg>Resumo</span>
+                      <span class="ui-tab is-on"><svg class="i"><use href="#a-agenda" /></svg>Agenda</span>
+                      <span class="ui-tab"><svg class="i"><use href="#a-rotina" /></svg>Rotina</span>
+                      <span class="ui-add"><svg class="i"><use href="#a-mais" /></svg></span>
+                      <span class="ui-tab"><svg class="i"><use href="#a-listas" /></svg>Listas</span>
+                      <span class="ui-tab"><svg class="i"><use href="#a-dinheiro" /></svg>Dinheiro</span>
+                      <span class="ui-tab"><svg class="i"><use href="#a-saude" /></svg>Saúde</span>
+                    </div>
+                    <i class="ui-home"></i>
+                  </div>
+                  <!-- /tela:agenda -->
+                </div></div>
+              </div>
+              <p class="screens__name"><b>Agenda</b><code>telas/agenda.html</code></p>
+            </li>
+            <li>
+              <div class="device" role="img" aria-label="Tela Dinheiro">
+                <div class="device__body"><div class="device__screen" data-surface="app" aria-hidden="true">
+                  <!-- tela:dinheiro -->
+                  <div class="ui">
+                    <div class="ui-status"><span>9:41</span><svg><use href="#a-status" /></svg></div>
+                    <div class="ui-bar">
+                      <span class="ui-space"><i class="ui-av" data-person="ana">A</i>Meu Dinheiro<svg class="i"><use href="#a-baixo" /></svg></span>
+                      <span class="ui-round"><svg class="i"><use href="#a-busca" /></svg></span>
+                    </div>
+                    <div class="ui-body">
+                      <div class="ui-balance">
+                        <span class="ui-sub">Saldo atual</span>
+                        <b class="ui-num"><small>R$</small>19.340,32</b>
+                        <span class="ui-chip ui-chip--mint ui-num" style="margin-top: 8px"><svg class="i i--16"><use href="#a-sobe" /></svg>R$ 7.590,00 em outubro</span>
+                      </div>
+                      <div class="ui-chart">
+                        <svg viewBox="0 0 402 132" fill="none" aria-hidden="true">
+                          <defs><linearGradient id="g-saldo" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2f80ff" stop-opacity=".34" /><stop offset="1" stop-color="#2f80ff" stop-opacity="0" /></linearGradient><linearGradient id="g-linha" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#5fb2ff" /><stop offset=".6" stop-color="#0b57f0" /><stop offset="1" stop-color="#0b57f0" /></linearGradient><linearGradient id="g-some" x1="0" y1="0" x2="1" y2="0"><stop offset=".78" stop-color="#fff" /><stop offset=".97" stop-color="#fff" stop-opacity="0" /></linearGradient><mask id="m-some"><path d="M0 0h402v132H0z" fill="url(#g-some)" /></mask></defs>
+                          <path d="M0 108c18 0 26 4 40 4 18 0 16-84 34-84 12 0 16 8 28 8 14 0 16 28 32 28 18 0 22 6 40 6 20 0 24-6 44-6 18 0 20-22 38-22 22 0 28 5 50 5 24 0 34-15 58-15 14 0 24-3 38-6V132H0Z" fill="url(#g-saldo)" mask="url(#m-some)" />
+                          <path d="M0 108c18 0 26 4 40 4 18 0 16-84 34-84 12 0 16 8 28 8 14 0 16 28 32 28 18 0 22 6 40 6 20 0 24-6 44-6 18 0 20-22 38-22 22 0 28 5 50 5 24 0 34-15 58-15" stroke="url(#g-linha)" stroke-width="4" stroke-linecap="round" />
+                          <circle cx="364" cy="32" r="13" fill="#0b57f0" fill-opacity=".18" /><circle cx="364" cy="32" r="7" fill="#fff" stroke="#0b57f0" stroke-width="4" />
+                        </svg>
+                      </div>
+                      <div class="ui-axis ui-num"><span>1 out</span><span>8</span><span>15</span><span>22</span><span>31 out</span></div>
+                      <div class="ui-two">
+                        <div class="ui-card ui-flow"><i style="background-color: var(--app-mint-soft); color: var(--app-mint-text)"><svg class="i"><use href="#a-desce" /></svg></i><div><small>Recebi</small><b class="ui-num">R$ 11.000,00</b></div></div>
+                        <div class="ui-card ui-flow"><i style="background-color: var(--app-blue-soft); color: var(--color-primary)"><svg class="i"><use href="#a-sobe" /></svg></i><div><small>Gastei</small><b class="ui-num">R$ 3.410,00</b></div></div>
+                      </div>
+                      <div class="ui-card">
+                        <div class="ui-between"><b class="ui-h">Para onde foi</b><span class="ui-cap ui-num">outubro</span></div>
+                        <div class="ui-stack-bar" style="margin: 13px 0 7px"><i style="--v: 58; --c: var(--blue-600)"></i><i style="--v: 23; --c: var(--mint-500)"></i><i style="--v: 9; --c: var(--blue-300)"></i><i style="--v: 7; --c: var(--amber-400)"></i><i style="--v: 3; --c: var(--coral-500)"></i></div>
+                        <div class="ui-cat ui-num"><i style="--c: var(--blue-600)"></i><span>Moradia</span><b>R$ 1.979,90</b><small>58%</small></div>
+                        <div class="ui-cat ui-num"><i style="--c: var(--mint-500)"></i><span>Alimentação</span><b>R$ 772,20</b><small>23%</small></div>
+                        <div class="ui-cat ui-num"><i style="--c: var(--blue-300)"></i><span>Educação</span><b>R$ 320,00</b><small>9%</small></div>
+                        <div class="ui-cat ui-num"><i style="--c: var(--amber-400)"></i><span>Transporte</span><b>R$ 248,00</b><small>7%</small></div>
+                        <div class="ui-cat ui-num"><i style="--c: var(--coral-500)"></i><span>Saúde</span><b>R$ 89,90</b><small>3%</small></div>
+                      </div>
+                    </div>
+                    <div class="ui-fade"></div>
+                    <div class="ui-tabs">
+                      <span class="ui-tab"><svg class="i"><use href="#a-resumo" /></svg>Resumo</span>
+                      <span class="ui-tab"><svg class="i"><use href="#a-agenda" /></svg>Agenda</span>
+                      <span class="ui-tab"><svg class="i"><use href="#a-rotina" /></svg>Rotina</span>
+                      <span class="ui-add"><svg class="i"><use href="#a-mais" /></svg></span>
+                      <span class="ui-tab"><svg class="i"><use href="#a-listas" /></svg>Listas</span>
+                      <span class="ui-tab is-on"><svg class="i"><use href="#a-dinheiro" /></svg>Dinheiro</span>
+                      <span class="ui-tab"><svg class="i"><use href="#a-saude" /></svg>Saúde</span>
+                    </div>
+                    <i class="ui-home"></i>
+                  </div>
+                  <!-- /tela:dinheiro -->
+                </div></div>
+              </div>
+              <p class="screens__name"><b>Dinheiro</b><code>telas/dinheiro.html</code></p>
+            </li>
+            <li>
+              <div class="device" role="img" aria-label="Tela Clima">
+                <div class="device__body"><div class="device__screen" data-surface="app" aria-hidden="true">
+                  <!-- tela:clima -->
+                  <div class="ui ui--sky">
+                    <div class="ui-status"><span>20:06</span><svg><use href="#a-status" /></svg></div>
+                    <div class="ui-bar"><span class="ui-round"><svg class="i"><use href="#a-esq" /></svg></span><span class="ui-strong" style="display: flex; align-items: center; gap: 6px"><svg class="i i--16"><use href="#a-local" /></svg>Seu bairro</span><span class="ui-round"><svg class="i"><use href="#a-busca" /></svg></span></div>
+                    <div class="ui-body">
+                      <div class="ui-sky">
+                        <img src="../assets/img/3d/clima-lua.webp" alt="" width="148" height="148" />
+                        <b class="ui-num">20°</b>
+                        <span class="ui-h" style="margin-top: 8px">Céu limpo</span>
+                        <span style="font-size: 15px; opacity: 0.86" class="ui-num">Máxima 27°, mínima 17°</span>
+                      </div>
+                      <div class="ui-glasscard ui-num">
+                        <div class="ui-hourly">
+                          <div>Agora<img src="../assets/img/3d/clima-lua.webp" alt="" width="34" height="34" /><b>20°</b></div>
+                          <div>21h<img src="../assets/img/3d/clima-lua.webp" alt="" width="34" height="34" /><b>20°</b></div>
+                          <div>22h<img src="../assets/img/3d/clima-lua.webp" alt="" width="34" height="34" /><b>19°</b></div>
+                          <div>23h<img src="../assets/img/3d/clima-lua.webp" alt="" width="34" height="34" /><b>19°</b></div>
+                          <div>0h<img src="../assets/img/3d/clima-lua.webp" alt="" width="34" height="34" /><b>18°</b></div>
+                          <div>1h<img src="../assets/img/3d/clima-lua.webp" alt="" width="34" height="34" /><b>18°</b></div>
+                          <div>2h<img src="../assets/img/3d/clima-lua.webp" alt="" width="34" height="34" /><b>17°</b></div>
+                        </div>
+                      </div>
+                      <div class="ui-glasscard ui-num">
+                        <span style="font-size: 14px; font-weight: 700; opacity: 0.86">Próximos 9 dias</span>
+                        <div style="margin-top: 4px">
+                          <div class="ui-range"><span>Hoje</span><img src="../assets/img/3d/clima-lua.webp" alt="" width="26" height="26" /><span>17°</span><i style="--a: 14%; --b: 29%"></i><span>27°</span></div>
+                          <div class="ui-range"><span>Dom</span><img src="../assets/img/3d/clima-sol.webp" alt="" width="26" height="26" /><span>17°</span><i style="--a: 14%; --b: 21%"></i><span>28°</span></div>
+                          <div class="ui-range"><span>Seg</span><img src="../assets/img/3d/clima-sol.webp" alt="" width="26" height="26" /><span>18°</span><i style="--a: 21%; --b: 7%"></i><span>30°</span></div>
+                          <div class="ui-range"><span>Ter</span><img src="../assets/img/3d/clima-sol.webp" alt="" width="26" height="26" /><span>19°</span><i style="--a: 29%; --b: 0%"></i><span>31°</span></div>
+                          <div class="ui-range"><span>Qua</span><img src="../assets/img/3d/clima-chuva.webp" alt="" width="26" height="26" /><span>18°</span><i style="--a: 21%; --b: 36%"></i><span>26°</span></div>
+                          <div class="ui-range"><span>Qui</span><img src="../assets/img/3d/clima-chuva.webp" alt="" width="26" height="26" /><span>15°</span><i style="--a: 0%; --b: 50%"></i><span>24°</span></div>
+                          <div class="ui-range"><span>Sex</span><img src="../assets/img/3d/clima-sol.webp" alt="" width="26" height="26" /><span>16°</span><i style="--a: 7%; --b: 43%"></i><span>25°</span></div>
+                          <div class="ui-range"><span>Sáb</span><img src="../assets/img/3d/clima-sol.webp" alt="" width="26" height="26" /><span>17°</span><i style="--a: 14%; --b: 29%"></i><span>27°</span></div>
+                          <div class="ui-range"><span>Dom</span><img src="../assets/img/3d/clima-sol.webp" alt="" width="26" height="26" /><span>18°</span><i style="--a: 21%; --b: 21%"></i><span>28°</span></div>
+                        </div>
+                      </div>
+                    </div>
+                    <i class="ui-home"></i>
+                  </div>
+                  <!-- /tela:clima -->
+                </div></div>
+              </div>
+              <p class="screens__name"><b>Clima</b><code>telas/clima.html</code></p>
+            </li>
+            <li>
+              <div class="device" role="img" aria-label="Tela Treino">
+                <div class="device__body"><div class="device__screen" data-surface="app" aria-hidden="true">
+                  <!-- tela:treino -->
+                  <div class="ui">
+                    <div class="ui-status"><span>18:24</span><svg><use href="#a-status" /></svg></div>
+                    <div class="ui-bar"><span class="ui-round"><svg class="i"><use href="#a-esq" /></svg></span><span class="ui-strong ui-num">32:10</span><span class="ui-btn ui-btn--soft" style="height: 42px; background-color: #fff">Concluir</span></div>
+                    <div class="ui-body">
+                      <div class="ui-between" style="padding-inline: 4px">
+                        <div><p class="ui-title">Costas e bíceps</p><p class="ui-sub">Treino B, exercício 2 de 7</p></div>
+                        <img src="../assets/img/3d/treinos.webp" alt="" width="78" height="78" style="margin: -14px 0 -10px" />
+                      </div>
+                      <div class="ui-meter" style="--v: 21%"><i></i></div>
+                      <div class="ui-card" style="padding: 16px 10px 12px">
+                        <div class="ui-between" style="padding: 0 6px 12px"><div><b class="ui-h">Puxada frontal</b><p class="ui-cap">4 séries, descanso de 60 s</p></div><span class="ui-chip">Costas</span></div>
+                        <div class="ui-sets ui-num">
+                          <div class="ui-set ui-set--head"><span>Série</span><span>Anterior</span><span>kg</span><span>Reps</span><span></span></div>
+                          <div class="ui-set is-done"><span>1</span><span>12 × 40 kg</span><span>45</span><span>12</span><i class="ui-check is-on"><svg class="i"><use href="#a-ok" /></svg></i></div>
+                          <div class="ui-set is-done"><span>2</span><span>10 × 50 kg</span><span>50</span><span>10</span><i class="ui-check is-on"><svg class="i"><use href="#a-ok" /></svg></i></div>
+                          <div class="ui-set is-now"><span>3</span><span>10 × 55 kg</span><span class="ui-field">60</span><span class="ui-field">10</span><i class="ui-check"><svg class="i"><use href="#a-ok" /></svg></i></div>
+                          <div class="ui-set"><span>4</span><span>6 × 60 kg</span><span>65</span><span>6</span><i class="ui-check"><svg class="i"><use href="#a-ok" /></svg></i></div>
+                        </div>
+                      </div>
+                      <div class="ui-card" style="padding: 16px">
+                        <div class="ui-between"><div><b class="ui-h">Remada baixa no cabo</b><p class="ui-cap">4 séries, descanso de 60 s</p></div><span class="ui-chip">Costas</span></div>
+                      </div>
+                      <div class="ui-card" style="padding: 16px">
+                        <div class="ui-between"><div><b class="ui-h">Rosca direta</b><p class="ui-cap">3 séries, descanso de 45 s</p></div><span class="ui-chip ui-chip--mint">Bíceps</span></div>
+                      </div>
+                    </div>
+                    <div class="ui-fade" style="height: 190px"></div>
+                    <div class="ui-rest">
+                      <div class="ui-ring" style="--c: var(--mint-400)"><svg viewBox="0 0 96 96" stroke-width="9"><circle cx="48" cy="48" r="42" /><circle cx="48" cy="48" r="42" stroke-dasharray="224 263.900" /></svg><b class="ui-num">0:51</b></div>
+                      <div><div class="ui-between"><b class="ui-h">Descanso</b><span class="ui-cap" style="color: #a9d0ff">Pular</span></div><div class="ui-rest__opts ui-num"><span>45 s</span><span class="is-on">60 s</span><span>90 s</span><span>2 min</span></div></div>
+                    </div>
+                    <i class="ui-home"></i>
+                  </div>
+                  <!-- /tela:treino -->
+                </div></div>
+              </div>
+              <p class="screens__name"><b>Treino</b><code>telas/treino.html</code></p>
+            </li>
+            <li>
+              <div class="device" role="img" aria-label="Tela Casa">
+                <div class="device__body"><div class="device__screen" data-surface="app" aria-hidden="true">
+                  <!-- tela:casa -->
+                  <div class="ui">
+                    <div class="ui-status"><span>9:41</span><svg><use href="#a-status" /></svg></div>
+                    <div class="ui-bar"><span class="ui-space"><i class="ui-av" data-person="ana">A</i>Casa<svg class="i"><use href="#a-baixo" /></svg></span><span class="ui-round"><svg class="i"><use href="#a-camera" /></svg></span></div>
+                    <div class="ui-body">
+                      <div class="ui-between" style="padding-inline: 4px">
+                        <div><p class="ui-title">Mercado<br />da semana</p></div>
+                        <img src="../assets/img/3d/listas.webp" alt="" width="104" height="104" style="margin: -20px -4px -14px 0" />
+                      </div>
+                      <div class="ui-between" style="padding-inline: 4px"><span class="ui-meter" style="--v: 43%; --c: var(--mint-500); flex: 1"><i></i></span><span class="ui-cap ui-num ui-strong">3 de 7</span></div>
+                      <div class="ui-group">Padaria e café da manhã</div>
+                      <div class="ui-card" style="padding: 4px 16px">
+                        <div class="ui-item is-done"><i class="ui-check ui-check--sq is-on"><svg class="i"><use href="#a-ok" /></svg></i><span>Pão integral</span><i class="ui-av ui-av--s" data-person="ana">A</i></div>
+                        <div class="ui-item is-done"><i class="ui-check ui-check--sq is-on"><svg class="i"><use href="#a-ok" /></svg></i><span>Leite, 6 caixas</span><i class="ui-av ui-av--s" data-person="ana">A</i></div>
+                        <div class="ui-item"><i class="ui-check ui-check--sq"></i><span>Café em pó, 500 g</span><i class="ui-av ui-av--s" data-person="carlos">C</i></div>
+                      </div>
+                      <div class="ui-group">Hortifrúti</div>
+                      <div class="ui-card" style="padding: 4px 16px">
+                        <div class="ui-item is-done"><i class="ui-check ui-check--sq is-on"><svg class="i"><use href="#a-ok" /></svg></i><span>Tomate e alface</span><i class="ui-av ui-av--s" data-person="julia">J</i></div>
+                        <div class="ui-item"><i class="ui-check ui-check--sq"></i><span>Banana, 1 penca</span><i class="ui-av ui-av--s" data-person="pedro">P</i></div>
+                      </div>
+                      <div class="ui-group">Mercearia</div>
+                      <div class="ui-card" style="padding: 4px 16px">
+                        <div class="ui-item"><i class="ui-check ui-check--sq"></i><span>Arroz, 2 kg</span><i class="ui-av ui-av--s" data-person="ana">A</i></div>
+                        <div class="ui-item"><i class="ui-check ui-check--sq"></i><span>Feijão preto, 1 kg</span><i class="ui-av ui-av--s" data-person="ana">A</i></div>
+                      </div>
+                      <div class="ui-group">Na despensa</div>
+                      <div class="ui-card"><div class="ui-row"><span class="ui-ic"><img src="../assets/img/3d/casa.webp" alt="" width="38" height="38" /></span><div><b>Omelete de abobrinha</b><small>15 min, com o que você tem</small></div></div></div>
+                    </div>
+                    <div class="ui-fade"></div>
+                    <div class="ui-tabs">
+                      <span class="ui-tab"><svg class="i"><use href="#a-resumo" /></svg>Resumo</span>
+                      <span class="ui-tab"><svg class="i"><use href="#a-agenda" /></svg>Agenda</span>
+                      <span class="ui-tab"><svg class="i"><use href="#a-rotina" /></svg>Rotina</span>
+                      <span class="ui-add"><svg class="i"><use href="#a-mais" /></svg></span>
+                      <span class="ui-tab is-on"><svg class="i"><use href="#a-listas" /></svg>Listas</span>
+                      <span class="ui-tab"><svg class="i"><use href="#a-dinheiro" /></svg>Dinheiro</span>
+                      <span class="ui-tab"><svg class="i"><use href="#a-saude" /></svg>Saúde</span>
+                    </div>
+                    <i class="ui-home"></i>
+                  </div>
+                  <!-- /tela:casa -->
+                </div></div>
+              </div>
+              <p class="screens__name"><b>Casa</b><code>telas/casa.html</code></p>
+            </li>
+            <li>
+              <div class="device" role="img" aria-label="Tela SOS">
+                <div class="device__body"><div class="device__screen" data-surface="app" aria-hidden="true">
+                  <!-- tela:sos -->
+                  <div class="ui" style="background: linear-gradient(180deg, #ffe0dc 0, #fff1ef 240px, var(--color-ground) 520px)">
+                    <div class="ui-status"><span>9:41</span><svg><use href="#a-status" /></svg></div>
+                    <div class="ui-bar"><span class="ui-round"><svg class="i"><use href="#a-esq" /></svg></span><span class="ui-strong">Emergência</span><span class="ui-round"><svg class="i"><use href="#a-local" /></svg></span></div>
+                    <div class="ui-body">
+                      <div class="ui-sos"><b>SOS<small>Segure para avisar</small></b></div>
+                      <p class="ui-sub" style="text-align: center; padding: 0 24px">Seus contatos recebem um aviso com a sua localização no momento do pedido.</p>
+                      <div class="ui-calls">
+                        <div class="ui-card"><b class="ui-num">192</b><span class="ui-cap">SAMU</span></div>
+                        <div class="ui-card"><b class="ui-num">190</b><span class="ui-cap">Polícia</span></div>
+                        <div class="ui-card"><b class="ui-num">193</b><span class="ui-cap">Bombeiros</span></div>
+                      </div>
+                      <div class="ui-card" style="padding: 8px 16px">
+                        <div class="ui-row" style="min-height: 66px"><i class="ui-av ui-av--l" data-person="carlos">C</i><div><b>Carlos</b><small>Marido</small></div><span class="ui-round" style="background-color: var(--app-mint-soft); color: var(--app-mint-text); box-shadow: none"><svg class="i"><use href="#a-fone" /></svg></span></div>
+                        <div class="ui-row" style="min-height: 66px"><i class="ui-av ui-av--l" style="background-color: var(--violet-300)">L</i><div><b>Lúcia</b><small>Mãe</small></div><span class="ui-round" style="background-color: var(--app-mint-soft); color: var(--app-mint-text); box-shadow: none"><svg class="i"><use href="#a-fone" /></svg></span></div>
+                        <div class="ui-row" style="min-height: 66px"><i class="ui-av ui-av--l" data-person="julia">J</i><div><b>Júlia</b><small>Filha</small></div><span class="ui-round" style="background-color: var(--app-mint-soft); color: var(--app-mint-text); box-shadow: none"><svg class="i"><use href="#a-fone" /></svg></span></div>
+                      </div>
+                    </div>
+                    <div class="ui-fade"></div>
+                    <div class="ui-tabs">
+                      <span class="ui-tab"><svg class="i"><use href="#a-resumo" /></svg>Resumo</span>
+                      <span class="ui-tab"><svg class="i"><use href="#a-agenda" /></svg>Agenda</span>
+                      <span class="ui-tab"><svg class="i"><use href="#a-rotina" /></svg>Rotina</span>
+                      <span class="ui-add"><svg class="i"><use href="#a-mais" /></svg></span>
+                      <span class="ui-tab"><svg class="i"><use href="#a-listas" /></svg>Listas</span>
+                      <span class="ui-tab"><svg class="i"><use href="#a-dinheiro" /></svg>Dinheiro</span>
+                      <span class="ui-tab"><svg class="i"><use href="#a-saude" /></svg>Saúde</span>
+                    </div>
+                    <i class="ui-home"></i>
+                  </div>
+                  <!-- /tela:sos -->
+                </div></div>
+              </div>
+              <p class="screens__name"><b>SOS</b><code>telas/sos.html</code></p>
+            </li>
+            <li>
+              <div class="device" role="img" aria-label="Tela Refeição">
+                <div class="device__body"><div class="device__screen" data-surface="app" aria-hidden="true">
+                  <!-- tela:refeicao -->
+                  <div class="ui" style="color: #fff">
+                    <div class="ui-photo"><img src="../assets/img/prato-tela.webp" alt="" width="402" height="440" /></div>
+                    <div class="ui-status"><span>12:52</span><svg><use href="#a-status" /></svg></div>
+                    <div class="ui-bar"><span class="ui-round" style="background-color: rgb(255 255 255 / 0.94); color: var(--color-text)"><svg class="i"><use href="#a-esq" /></svg></span><span class="ui-strong">Almoço de hoje</span><span class="ui-round" style="background-color: rgb(255 255 255 / 0.94); color: var(--color-text)"><svg class="i"><use href="#a-camera" /></svg></span></div>
+                    <div class="ui-sheet" style="color: var(--color-text)">
+                      <div class="ui-between"><div class="ui-kcal ui-num"><b>680</b><span>kcal</span></div><span class="ui-chip ui-chip--amber">Estimativa, confira</span></div>
+                      <div class="ui-macros ui-num">
+                        <div style="--bg: var(--app-blue-soft)"><b>63 g</b><small>Proteína</small></div>
+                        <div style="--bg: var(--app-mint-soft)"><b>87 g</b><small>Carboidrato</small></div>
+                        <div style="--bg: var(--app-amber-soft)"><b>8 g</b><small>Gordura</small></div>
+                      </div>
+                      <div class="ui-num" style="margin-top: 8px">
+                        <div class="ui-food"><i>1</i><div><b>Arroz branco</b></div><em>160 g <small class="ui-cap">205 kcal</small></em></div>
+                        <div class="ui-food"><i>2</i><div><b>Feijão preto</b></div><em>170 g <small class="ui-cap">220 kcal</small></em></div>
+                        <div class="ui-food"><i>3</i><div><b>Frango grelhado</b></div><em>140 g <small class="ui-cap">240 kcal</small></em></div>
+                        <div class="ui-food"><i>4</i><div><b>Alface e tomate</b></div><em>60 g <small class="ui-cap">15 kcal</small></em></div>
+                      </div>
+                      <span class="ui-btn ui-btn--xl" style="width: 100%; margin-top: 12px">Adicionar à dieta</span>
+                    </div>
+                    <i class="ui-home" style="color: var(--color-text)"></i>
+                  </div>
+                  <!-- /tela:refeicao -->
+                </div></div>
+              </div>
+              <p class="screens__name"><b>Refeição</b><code>telas/refeicao.html</code></p>
+            </li>
+            <li>
+              <div class="device" role="img" aria-label="Tela Conversa: áudio">
+                <div class="device__body"><div class="device__screen" data-surface="app" aria-hidden="true">
+                  <!-- tela:conversa-audio -->
+                  <div class="ui ui--chat">
+                    <div class="ui-status"><span>13:05</span><svg><use href="#a-status" /></svg></div>
+                    <div class="ui-chathead"><svg class="i"><use href="#a-esq" /></svg><img src="../assets/img/app-icone.svg" alt="" width="44" height="44" /><div><b>Conekta</b><small>WhatsApp Assessor</small></div></div>
+                    <div class="ui-chat ui-num">
+                      <div class="ui-when">Hoje</div>
+                      <div class="ui-msg ui-msg--me">Pagar o IPVA dia 10<span class="ui-msg__time">8:30</span></div>
+                      <div class="ui-saved"><svg class="i"><use href="#a-ok" /></svg><span>Guardado nas contas: <b>IPVA, 10/11</b></span></div>
+                      <div class="ui-msg ui-msg--me"><div class="ui-audio"><i><svg class="i i--fill"><use href="#a-play" /></svg></i><svg class="wave" viewBox="0 0 178 34" fill="none"><path d="M3 13v8" /><path d="M11.2 10v14" /><path d="M19.4 6v22" /><path d="M27.599999999999998 11v12" /><path d="M35.8 3v28" /><path d="M44 8v18" /><path d="M52.199999999999996 2v30" /><path d="M60.39999999999999 9v16" /><path d="M68.6 5v24" /><path d="M76.8 12v10" /><path d="M85 7v20" /><path d="M93.19999999999999 2v30" /><path d="M101.39999999999999 10v14" /><path d="M109.6 6v22" /><path d="M117.79999999999998 4v26" opacity=".5" /><path d="M125.99999999999999 11v12" opacity=".5" /><path d="M134.2 8v18" opacity=".5" /><path d="M142.39999999999998 13v8" opacity=".5" /><path d="M150.6 5v24" opacity=".5" /><path d="M158.79999999999998 10v14" opacity=".5" /><path d="M167 12v10" opacity=".5" /><path d="M175.2 14v6" opacity=".5" /></svg></div><span class="ui-msg__time">0:07, enviado às 13:04</span></div>
+                      <div class="ui-msg ui-reply">
+                        <div class="ui-reply__head"><span class="ui-ic"><img src="../assets/img/3d/agenda.webp" alt="" width="38" height="38" /></span><div><b>Dentista da Júlia</b><span class="ui-cap">Novo compromisso</span></div></div>
+                        <p class="ui-reply__big">Quinta, 14:00</p>
+                        <div class="ui-reply__list">
+                          <div><span>Dia</span><span>5 de novembro</span></div>
+                          <div><span>Quem vai</span><span>Júlia e Ana</span></div>
+                          <div><span>Lembrete</span><span>1 hora antes</span></div>
+                        </div>
+                        <p class="ui-reply__ask">Guardo na sua agenda?</p>
+                        <div class="ui-reply__acts"><span class="ui-btn">Confirmar</span><span class="ui-btn ui-btn--soft">Alterar</span></div>
+                      </div>
+                    </div>
+                    <div class="ui-type"><div><span>Mensagem</span><span><svg class="i"><use href="#a-clipe" /></svg><svg class="i"><use href="#a-camera" /></svg></span></div><i><svg class="i"><use href="#a-microfone" /></svg></i></div>
+                    <i class="ui-home"></i>
+                  </div>
+                  <!-- /tela:conversa-audio -->
+                </div></div>
+              </div>
+              <p class="screens__name"><b>Conversa: áudio</b><code>telas/conversa-audio.html</code></p>
+            </li>
+            <li>
+              <div class="device" role="img" aria-label="Tela Conversa: foto">
+                <div class="device__body"><div class="device__screen" data-surface="app" aria-hidden="true">
+                  <!-- tela:conversa-foto -->
+                  <div class="ui ui--chat">
+                    <div class="ui-status"><span>19:42</span><svg><use href="#a-status" /></svg></div>
+                    <div class="ui-chathead"><svg class="i"><use href="#a-esq" /></svg><img src="../assets/img/app-icone.svg" alt="" width="44" height="44" /><div><b>Conekta</b><small>WhatsApp Assessor</small></div></div>
+                    <div class="ui-chat ui-num">
+                      <div class="ui-when">Hoje</div>
+                      <div class="ui-msg ui-msg--me ui-msg--photo"><img src="../assets/img/prato-conversa.webp" alt="" width="250" height="210" /><p>Janta<span class="ui-msg__time">19:41</span></p></div>
+                      <div class="ui-msg ui-reply">
+                        <div class="ui-reply__head"><span class="ui-ic"><img src="../assets/img/3d/refeicoes.webp" alt="" width="38" height="38" /></span><div><b>Janta de hoje</b><span class="ui-cap">Estimativa, confira os alimentos</span></div></div>
+                        <p class="ui-reply__big">680 kcal</p>
+                        <div class="ui-reply__list">
+                          <div><span>Arroz e feijão</span><span>330 g</span></div>
+                          <div><span>Frango grelhado</span><span>140 g</span></div>
+                          <div><span>Alface e tomate</span><span>60 g</span></div>
+                        </div>
+                        <p class="ui-reply__ask">Guardo na sua dieta?</p>
+                        <div class="ui-reply__acts"><span class="ui-btn">Confirmar</span><span class="ui-btn ui-btn--soft">Alterar</span></div>
+                      </div>
+                    </div>
+                    <div class="ui-type"><div><span>Mensagem</span><span><svg class="i"><use href="#a-clipe" /></svg><svg class="i"><use href="#a-camera" /></svg></span></div><i><svg class="i"><use href="#a-microfone" /></svg></i></div>
+                    <i class="ui-home"></i>
+                  </div>
+                  <!-- /tela:conversa-foto -->
+                </div></div>
+              </div>
+              <p class="screens__name"><b>Conversa: foto</b><code>telas/conversa-foto.html</code></p>
+            </li>
+            <li>
+              <div class="device" role="img" aria-label="Tela Conversa: nota">
+                <div class="device__body"><div class="device__screen" data-surface="app" aria-hidden="true">
+                  <!-- tela:conversa-nota -->
+                  <div class="ui ui--chat">
+                    <div class="ui-status"><span>11:20</span><svg><use href="#a-status" /></svg></div>
+                    <div class="ui-chathead"><svg class="i"><use href="#a-esq" /></svg><img src="../assets/img/app-icone.svg" alt="" width="44" height="44" /><div><b>Conekta</b><small>WhatsApp Assessor</small></div></div>
+                    <div class="ui-chat ui-num">
+                      <div class="ui-when">Hoje</div>
+                      <div class="ui-msg ui-msg--me ui-msg--photo"><img src="../assets/img/nota-conversa.webp" alt="" width="250" height="210" /><p>Mercado<span class="ui-msg__time">11:19</span></p></div>
+                      <div class="ui-msg ui-reply">
+                        <div class="ui-reply__head"><span class="ui-ic"><img src="../assets/img/3d/notas.webp" alt="" width="38" height="38" /></span><div><b>Supermercado</b><span class="ui-cap">12 itens lidos na nota</span></div></div>
+                        <p class="ui-reply__big">R$ 286,40</p>
+                        <div class="ui-reply__list">
+                          <div><span>Data</span><span>31/10</span></div>
+                          <div><span>Categoria</span><span>Alimentação</span></div>
+                          <div><span>Espaço</span><span>Minha Vida</span></div>
+                        </div>
+                        <p class="ui-reply__ask">Lanço este gasto?</p>
+                        <div class="ui-reply__acts"><span class="ui-btn">Confirmar</span><span class="ui-btn ui-btn--soft">Alterar</span></div>
+                      </div>
+                    </div>
+                    <div class="ui-type"><div><span>Mensagem</span><span><svg class="i"><use href="#a-clipe" /></svg><svg class="i"><use href="#a-camera" /></svg></span></div><i><svg class="i"><use href="#a-microfone" /></svg></i></div>
+                    <i class="ui-home"></i>
+                  </div>
+                  <!-- /tela:conversa-nota -->
+                </div></div>
+              </div>
+              <p class="screens__name"><b>Conversa: nota</b><code>telas/conversa-nota.html</code></p>
+            </li>
+            <li>
+              <div class="device" role="img" aria-label="Tela Conversa: PDF">
+                <div class="device__body"><div class="device__screen" data-surface="app" aria-hidden="true">
+                  <!-- tela:conversa-pdf -->
+                  <div class="ui ui--chat">
+                    <div class="ui-status"><span>8:16</span><svg><use href="#a-status" /></svg></div>
+                    <div class="ui-chathead"><svg class="i"><use href="#a-esq" /></svg><img src="../assets/img/app-icone.svg" alt="" width="44" height="44" /><div><b>Conekta</b><small>WhatsApp Assessor</small></div></div>
+                    <div class="ui-chat ui-num">
+                      <div class="ui-when">Hoje</div>
+                      <div class="ui-msg ui-msg--me">Comprar café e sabão em pó<span class="ui-msg__time">7:58</span></div>
+                      <div class="ui-saved"><svg class="i"><use href="#a-ok" /></svg><span>Guardado na lista: <b>Mercado da semana</b></span></div>
+                      <div class="ui-msg ui-msg--me"><div class="ui-file"><i>PDF</i><div><b>fatura-novembro.pdf</b><small>3 páginas</small></div></div><span class="ui-msg__time">8:15</span></div>
+                      <div class="ui-msg ui-reply">
+                        <div class="ui-reply__head"><span class="ui-ic"><img src="../assets/img/3d/boletos.webp" alt="" width="38" height="38" /></span><div><b>Cartão final 4821</b><span class="ui-cap">Fatura de novembro</span></div></div>
+                        <p class="ui-reply__big">R$ 1.284,90</p>
+                        <div class="ui-reply__list">
+                          <div><span>Vencimento</span><span>05/11</span></div>
+                          <div><span>Compras</span><span>18 lançamentos</span></div>
+                          <div><span>Lembrete</span><span>2 dias antes</span></div>
+                        </div>
+                        <p class="ui-reply__ask">Coloco nas contas a pagar?</p>
+                        <div class="ui-reply__acts"><span class="ui-btn">Confirmar</span><span class="ui-btn ui-btn--soft">Alterar</span></div>
+                      </div>
+                    </div>
+                    <div class="ui-type"><div><span>Mensagem</span><span><svg class="i"><use href="#a-clipe" /></svg><svg class="i"><use href="#a-camera" /></svg></span></div><i><svg class="i"><use href="#a-microfone" /></svg></i></div>
+                    <i class="ui-home"></i>
+                  </div>
+                  <!-- /tela:conversa-pdf -->
+                </div></div>
+              </div>
+              <p class="screens__name"><b>Conversa: PDF</b><code>telas/conversa-pdf.html</code></p>
+            </li>
+          </ul>
+          <p class="guide-meta">Para mudar uma tela, edite o arquivo dela em <code>design-system/telas/</code> e rode <code>node scripts/telas.mjs</code>. O desenho de cada uma está em <a class="link" href="https://github.com/chiulegends-design/conekta-all-site/tree/main/docs/telas">docs/telas</a>.</p>
+        </section>
+        <!-- ============================ ÍNDICE ============================ -->
+        <section class="guide-section" id="indice">
+          <header class="guide-head">
+            <h2 class="text-headline">Índice</h2>
+            <p class="text-body-lg text-muted">Onde cada peça mora no código.</p>
+          </header>
+          <div class="guide-scroll"><table class="guide-table"><thead><tr><th scope="col">Peça</th><th scope="col">Classe</th><th scope="col">Arquivo</th><th scope="col">Onde aparece</th></tr></thead><tbody><tr><td>Botão</td><td><code>.btn</code></td><td><code>components.css</code></td><td>Página inteira</td></tr><tr><td>Link</td><td><code>.link</code></td><td><code>components.css</code></td><td>Página inteira</td></tr><tr><td>Chave</td><td><code>.toggle</code></td><td><code>components.css</code></td><td>Família</td></tr><tr><td>Pessoa</td><td><code>.avatar</code></td><td><code>components.css</code></td><td>Família, WhatsApp e telas</td></tr><tr><td>Marca</td><td><code>.brand</code></td><td><code>components.css</code></td><td>Cabeçalho e rodapé</td></tr><tr><td>Lista de checagem</td><td><code>.checklist</code></td><td><code>components.css</code></td><td>Planos</td></tr><tr><td>Prova</td><td><code>.proof</code></td><td><code>components.css</code></td><td>Abertura</td></tr><tr><td>Plano</td><td><code>.plan</code></td><td><code>components.css</code></td><td>Planos</td></tr><tr><td>Pergunta</td><td><code>.faq__item</code></td><td><code>components.css</code></td><td>Perguntas</td></tr><tr><td>Barra do celular</td><td><code>.action-bar</code></td><td><code>components.css</code></td><td>Página inteira, só no celular</td></tr><tr><td>Efeito de organização</td><td><code>.order</code></td><td><code>landing.css</code></td><td>Menos aplicativos</td></tr><tr><td>Aba do leque</td><td><code>.inside__tab</code></td><td><code>landing.css</code></td><td>Por dentro</td></tr><tr><td>Leque de telas</td><td><code>.fan</code></td><td><code>landing.css</code></td><td>Por dentro</td></tr><tr><td>Opção com ícone</td><td><code>.pick</code></td><td><code>landing.css</code></td><td>WhatsApp</td></tr><tr><td>Registro</td><td><code>.record</code></td><td><code>landing.css</code></td><td>WhatsApp</td></tr><tr><td>Etiqueta da foto</td><td><code>.tag</code></td><td><code>landing.css</code></td><td>As 15 IAs</td></tr><tr><td>Quadro de acesso</td><td><code>.share</code></td><td><code>landing.css</code></td><td>Família</td></tr><tr><td>Aparelho</td><td><code>.device</code></td><td><code>screens.css</code></td><td>Todas as telas</td></tr><tr><td>Kit do aplicativo</td><td><code>.ui-*</code></td><td><code>screens.css</code></td><td>Dentro do aparelho</td></tr></tbody></table></div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer" data-surface="night">
+      <div class="container site-footer__inner">
+        <div><span class="brand"><img src="../assets/img/marca/conekta-escuro.svg" width="655" height="98" alt="Conekta" /></span><p>Guia interno. As telas são ilustrativas, com dados fictícios.</p></div>
+        <div class="site-footer__links"><a class="link link--muted" href="../index.html">Site</a><a class="link link--muted" href="https://github.com/chiulegends-design/conekta-all-site">Repositório</a></div>
+      </div>
+    </footer>
   </body>
 </html>

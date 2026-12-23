@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Conekta_All · base.css
+   Conekta · base.css
    Fontes, reset, tipografia por uso e utilitários de layout.
    Todo valor vem de tokens.css.
    ========================================================================== */
@@ -154,14 +154,6 @@ p {
   color: var(--color-text-muted);
 }
 
-.text-accent {
-  color: var(--color-accent-text);
-}
-
-.num {
-  font-variant-numeric: tabular-nums;
-}
-
 /* ---------- Layout ---------- */
 .container {
   width: 100%;
@@ -181,21 +173,11 @@ p {
   gap: var(--stack, var(--space-4));
 }
 
-.stack--2 { --stack: var(--space-2); }
 .stack--3 { --stack: var(--space-3); }
-.stack--5 { --stack: var(--space-5); }
-.stack--6 { --stack: var(--space-6); }
-.stack--8 { --stack: var(--space-8); }
 .stack--12 { --stack: var(--space-12); }
 
 .measure {
   max-width: var(--width-prose);
-}
-
-.center {
-  margin-inline: auto;
-  text-align: center;
-  align-items: center;
 }
 
 .visually-hidden {
@@ -255,11 +237,6 @@ p {
   transition:
     opacity var(--dur-medium) var(--ease-out),
     visibility 0s;
-}
-
-/* sem JS, só o primeiro painel (usado onde o resto já está escrito ao lado) */
-html:not(.js) .swap--first > :not(:first-child) {
-  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

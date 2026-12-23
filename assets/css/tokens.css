@@ -1,123 +1,125 @@
 /* ==========================================================================
-   Conekta_All · tokens.css
+   Conekta · tokens.css
    Fonte única de valores do design system.
 
    Regra: componentes e páginas usam SOMENTE os papéis (--color-*, --text-*,
-   --space-*, --radius-*, --dur-*). A paleta bruta (--blue-*, --gold-*, ...)
+   --space-*, --radius-*, --dur-*). A paleta bruta (--navy-*, --blue-*, ...)
    existe só para alimentar os papéis e nunca aparece em um componente.
 
+   A paleta vem do logo: marinho e royal das pessoas, a linha que vai do
+   ciano ao menta. Âmbar e coral entram só quando o assunto pede
+   (atenção, pessoa, emergência).
+
    Cinco contextos de superfície, trocados com o atributo data-surface:
-     (padrão)              noite  · azul profundo, ação em ouro (por dentro, rodapé)
-     data-surface="blue"   azul   · cobalto da marca, ação em ouro (abertura, família, fechamento)
-     data-surface="mint"   menta  · verde da marca, ação em azul profundo (WhatsApp)
-     data-surface="light"  gelo   · claro, ação em cobalto (aplicativos, IAs, planos, perguntas)
-     data-surface="app"    app    · interface clara do produto dentro das telas
+     (padrão)              claro  · branco, ação em azul royal
+     data-surface="sky"    céu    · azul bem claro, ação em azul royal
+     data-surface="royal"  royal  · azul do logo, ação em menta (painel do WhatsApp)
+     data-surface="night"  noite  · marinho, ação em menta
+     data-surface="app"    app    · a interface do produto dentro das telas
    ========================================================================== */
 
 :root {
   /* ---------- 1. Paleta bruta (não usar direto em componentes) ---------- */
-  --blue-950: #060d2e;
-  --blue-900: #0b1547;
-  --blue-850: #101c5c;
-  --blue-800: #16267a;
-  --blue-700: #1531bd;
-  --blue-600: #1a3fe0;   /* cobalto da marca */
-  --blue-500: #3d61f2;
+  --navy-950: #04123a;
+  --navy-900: #071d57;   /* tinta da marca */
+  --navy-850: #0a2468;
+  --navy-800: #0f2f85;
 
-  --ice-50: #f7f9ff;
-  --ice-100: #ebf0ff;
-  --ice-200: #d9e2ff;
-  --ice-300: #c4d3ff;
-  --ice-400: #a5b4e6;
-  --ice-500: #6d7bb0;
+  --blue-800: #0a3bb8;
+  --blue-700: #0a4ad6;
+  --blue-600: #0b57f0;   /* azul royal do logo */
+  --blue-500: #2f80ff;
+  --blue-300: #5fb2ff;   /* ciano da linha de conexão */
+  --blue-200: #a9d0ff;
+  --blue-100: #d6e6ff;
+  --blue-75: #e6f0ff;
+  --blue-50: #f1f6ff;
 
-  --gold-200: #ffe19a;
-  --gold-300: #ffc94d;   /* ouro da marca */
-  --gold-400: #f0b429;
+  --mint-600: #0aa87f;
+  --mint-500: #12c796;
+  --mint-400: #1fe0ab;   /* menta do logo */
+  --mint-300: #6df0cd;
+  --mint-100: #d5f9ed;
+  --mint-800: #04604d;
 
-  --mint-200: #b4f8e8;
-  --mint-300: #64efd0;   /* verde da marca */
-  --mint-400: #45dcbb;
+  --slate-600: #45557f;
+  --slate-500: #5b6a93;
+  --slate-400: #7c89ad;
+  --slate-300: #a5b0cd;
 
-  --slate-600: #434e78;
-  --slate-400: #7480a6;
-  --slate-300: #98a2c4;
+  --amber-400: #ffb62e;
+  --amber-100: #fff0d1;
+  --amber-800: #7a4a00;
 
-  --teal-300: #6fdcc9;
-  --teal-400: #34c3ad;
-  --teal-600: #0c8576;
-  --teal-700: #0a6b60;
+  --coral-500: #ff4f48;
+  --coral-300: #ff9d8f;
+  --coral-100: #ffe5e1;
+  --coral-700: #b3261e;
 
-  --amber-300: #f7cd7a;
-  --amber-400: #f5b94a;
-  --amber-700: #8a5a06;
-
-  --coral-300: #ff9b85;
-  --coral-400: #ff8f7d;
-  --coral-600: #c2452f;
-  --coral-700: #9e3523;
+  --violet-300: #b7a6ff;
 
   /* ---------- 1b. Pessoas: a cor diz de quem é (vale em toda a página) ---------- */
-  --person-ana: var(--gold-300);
+  --person-ana: var(--blue-300);
+  --person-carlos: var(--mint-300);
   --person-julia: var(--coral-300);
-  --person-carlos: var(--ice-300);
-  --person-pedro: var(--mint-300);
-  --person-ink: var(--blue-950);   /* texto sobre qualquer cor de pessoa */
+  --person-pedro: var(--amber-400);
+  --person-ink: var(--navy-950);
 
   /* ---------- 1c. Papéis fixos: iguais em todos os contextos ---------- */
-  --color-ink: var(--blue-950);          /* contorno de parada, texto sobre cor clara */
+  --color-ink: var(--navy-950);
   --color-white: #ffffff;
-  --color-brand-blue: var(--blue-600);
-  --color-brand-gold: var(--gold-300);
-  --color-brand-mint: var(--mint-300);
-  --color-brand-coral: var(--coral-300);
-  --color-brand-ice: var(--ice-300);
-  --color-alert: var(--coral-600);
-  --color-frame: var(--blue-800);        /* moldura do aparelho sobre fundo escuro */
+  --color-brand-mint: var(--mint-400);
 
-  /* ---------- 2. Papéis de cor · contexto "noite" (padrão) ---------- */
-  --color-ground: var(--blue-950);          /* fundo da página */
-  --color-surface: var(--blue-900);         /* faixas e painéis */
-  --color-surface-raised: var(--blue-850);  /* painel sobre faixa */
-  --color-fill-1: var(--blue-850);          /* áreas internas, botão secundário */
-  --color-fill-2: var(--blue-800);          /* segundo degrau */
+  /* a linha de conexão do logo: sempre do ciano para o menta */
+  --line-from: var(--blue-300);
+  --line-to: var(--mint-400);
+  --gradient-line: linear-gradient(90deg, var(--line-from), var(--line-to));
+  --color-sky-top: var(--blue-100);         /* onde o céu começa: abertura e cabeçalho */
+  --gradient-sky: linear-gradient(180deg, var(--color-sky-top), var(--blue-75) 60%, #ffffff);
+  --gradient-royal: linear-gradient(145deg, #1f6dfb 0, var(--blue-600) 42%, var(--blue-800) 100%);
+  --gradient-night: radial-gradient(90% 70% at 50% 42%, var(--navy-800), var(--navy-950) 72%);
 
-  --color-text: var(--ice-50);
-  --color-text-muted: var(--ice-400);
-  --color-text-placeholder: var(--ice-400);
-  --color-text-disabled: var(--ice-500);
-  --color-accent-text: var(--gold-300);
+  /* ---------- 2. Papéis de cor · contexto "claro" (padrão) ---------- */
+  --color-ground: #ffffff;
+  --color-surface: var(--blue-50);          /* faixas e painéis */
+  --color-surface-raised: #ffffff;          /* painel sobre faixa */
+  --color-fill-1: #ffffff;                  /* botão secundário */
+  --color-fill-2: var(--blue-75);           /* segundo degrau */
 
-  --color-border: rgb(196 211 255 / 0.2);
-  --color-border-hover: rgb(196 211 255 / 0.44);
-  --color-border-strong: rgb(196 211 255 / 0.6);
-  --color-divider: rgb(196 211 255 / 0.14);
+  --color-text: var(--navy-900);
+  --color-text-muted: var(--slate-600);
+  --color-text-placeholder: var(--slate-500);
+  --color-text-disabled: var(--slate-300);
+  --color-accent-text: var(--blue-600);
 
-  --color-tint-hover-soft: rgb(196 211 255 / 0.07);
-  --color-tint-hover: rgb(196 211 255 / 0.1);
-  --color-tint-selected: rgb(196 211 255 / 0.16);
-  --color-tint-pressed: rgb(196 211 255 / 0.22);
+  --color-border: rgb(7 29 87 / 0.14);
+  --color-border-hover: rgb(7 29 87 / 0.38);
+  --color-divider: rgb(7 29 87 / 0.1);
 
-  --color-primary: var(--gold-300);         /* a única ação primária */
-  --color-primary-hover: var(--gold-200);
-  --color-primary-pressed: var(--gold-400);
-  --color-on-primary: var(--blue-950);
+  --color-tint-hover-soft: rgb(11 87 240 / 0.06);
+  --color-tint-selected: rgb(11 87 240 / 0.12);
+  --color-tint-pressed: rgb(11 87 240 / 0.18);
 
-  --color-focus: var(--gold-200);
-  --color-overlay: rgb(3 6 24 / 0.72);
+  --color-primary: var(--blue-600);         /* a única ação primária */
+  --color-primary-hover: var(--blue-700);
+  --color-primary-pressed: var(--blue-800);
+  --color-on-primary: #ffffff;
 
-  --color-success: var(--mint-300);
-  --color-success-bg: rgb(100 239 208 / 0.14);
-  --color-success-text: var(--mint-300);
+  --color-focus: var(--blue-600);
+  --color-track: var(--slate-400);          /* trilho de chave desligada */
+
+  --color-success: var(--mint-600);
+  --color-success-bg: var(--mint-100);
+  --color-success-text: var(--mint-800);
   --color-warn: var(--amber-400);
-  --color-warn-bg: rgb(245 185 74 / 0.14);
-  --color-warn-text: var(--amber-300);
-  --color-danger: var(--coral-400);
-  --color-danger-bg: rgb(255 143 125 / 0.14);
-  --color-danger-text: var(--coral-300);
+  --color-warn-bg: var(--amber-100);
+  --color-warn-text: var(--amber-800);
+  --color-danger: var(--coral-500);
+  --color-danger-bg: var(--coral-100);
+  --color-danger-text: var(--coral-700);
 
-  --shadow: 0 14px 34px -14px rgb(3 6 24 / 0.6);         /* peças flutuantes */
-  --shadow-strong: 0 36px 80px -28px rgb(3 6 24 / 0.7);  /* aparelho, diálogos */
+  --shadow: 0 16px 32px -18px rgb(7 40 120 / 0.34);         /* peças flutuantes */
+  --shadow-strong: 0 44px 80px -36px rgb(7 40 120 / 0.5);   /* aparelho, diálogos */
 
   /* ---------- 3. Tipografia ---------- */
   --font-display: "Gabarito Variable", "Gabarito", "Trebuchet MS", system-ui, sans-serif;
@@ -127,24 +129,26 @@
   --weight-medium: 500;
   --weight-semibold: 600;
   --weight-bold: 700;
+  --weight-extrabold: 800;   /* títulos e marca */
 
   /* nome por uso · tamanho / entrelinha / espaçamento */
-  --text-display: clamp(2.5rem, 1.3rem + 5vw, 5.25rem);
-  --leading-display: 0.98;
-  --tracking-display: -0.03em;
+  --text-display: clamp(2.75rem, 1.55rem + 5vw, 5.5rem);
+  --leading-display: 0.96;
+  --tracking-display: -0.035em;
 
-  --text-headline: clamp(2rem, 1.1rem + 3.8vw, 4rem);
-  --leading-headline: 1.02;
-  --tracking-headline: -0.025em;
+  --text-headline: clamp(2.125rem, 1.2rem + 3.7vw, 4.25rem);
+  --leading-headline: 1;
+  --tracking-headline: -0.03em;
 
   --text-title-lg: clamp(1.375rem, 1.15rem + 1vw, 1.875rem);
   --leading-title-lg: 1.12;
+  --tracking-title: -0.02em;
 
   --text-title: 1.125rem;
   --leading-title: 1.35;
 
-  --text-body-lg: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
-  --leading-body-lg: 1.6;
+  --text-body-lg: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --leading-body-lg: 1.55;
 
   --text-body: 1rem;
   --leading-body: 1.6;
@@ -155,11 +159,7 @@
   --text-caption: 0.8125rem;
   --leading-caption: 1.4;
 
-  --text-micro: 0.6875rem;   /* 11px · só dentro das telas ilustrativas */
-  --leading-micro: 1.35;
-
   --leading-tight: 1.2;      /* rótulos de botão e números grandes */
-  --weight-extrabold: 800;   /* títulos e marca */
 
   --icon: 1.5rem;
   --icon-sm: 1.125rem;
@@ -180,28 +180,24 @@
   --space-24: 6rem;    /* 96 */
 
   --gutter: clamp(1.25rem, 0.5rem + 3vw, 2.5rem);     /* margem lateral da página */
-  --section-y: clamp(4rem, 2.5rem + 6vw, 7.5rem);     /* respiro vertical de seção */
+  --section-y: clamp(4.5rem, 2.5rem + 7vw, 8.5rem);   /* respiro vertical de seção */
 
   /* ---------- 5. Raio ---------- */
   --radius-xs: 6px;
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
-  --radius-device: 44px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 36px;
+  --radius-2xl: clamp(28px, 1rem + 2.4vw, 52px);   /* painéis grandes da página */
   --radius-full: 999px;
 
   /* ---------- 6. Layout ---------- */
-  --width-content: 78rem;   /* coluna de conteúdo */
+  --width-content: 80rem;   /* coluna de conteúdo */
   --width-narrow: 52rem;    /* blocos centrados */
-  --width-prose: 38rem;     /* texto corrido */
-  --width-device: 19.5rem;  /* aparelho nas telas ilustrativas */
-  --height-device: 40rem;   /* altura fixa da tela: nada pula entre telas */
-  --height-map: 330px;      /* mapa do dia: px porque acompanha o viewBox do desenho */
-  --width-map: 90rem;       /* largura mínima do mapa; no celular ele desliza */
-  --header-h: 4.25rem;
+  --width-prose: 36rem;     /* texto corrido */
+  --header-h: 4.5rem;
 
-  --control-h: 3.25rem;     /* 52px · botão padrão */
+  --control-h: 3.5rem;      /* 56px · botão padrão */
   --control-h-sm: 2.75rem;  /* 44px · mínimo de toque */
 
   --z-sticky: 40;
@@ -211,139 +207,110 @@
   --dur-quick: 150ms;   /* hover entrando */
   --dur-fast: 250ms;    /* hover saindo, fechar */
   --dur-medium: 350ms;  /* abrir */
-  --dur-slow: 700ms;    /* mapa do dia, leque de telas, juntar aplicativos */
-  --dur-draw: 1800ms;   /* as linhas do mapa se desenham: uma vez, ao abrir a página */
+  --dur-slow: 700ms;    /* leque de telas */
   --ease-out: cubic-bezier(0.22, 0.8, 0.26, 1);
-  --ease-in-out: cubic-bezier(0.5, 0.05, 0.25, 1);
+
+  /* ---------- 8. Aparelho ---------- */
+  --device-metal: linear-gradient(120deg, #0b1228, #04070f 60%);
+  --device-edge: #7d93c7;
+  --device-side: #24376b;
+  --device-line: #0a1230;
+  --device-rim: rgb(255 255 255 / 0.06);
+  --device-island: #000000;
+  --device-shadow: 0 60px 90px -44px rgb(4 24 84 / 0.6), 0 20px 34px -22px rgb(4 24 84 / 0.4);
 }
 
-/* ---------- Contexto "azul": abertura, família e fechamento ---------- */
-[data-surface="blue"] {
+/* a pessoa vem do atributo: <i class="avatar" data-person="julia"> */
+[data-person="ana"] { --person: var(--person-ana); }
+[data-person="carlos"] { --person: var(--person-carlos); }
+[data-person="julia"] { --person: var(--person-julia); }
+[data-person="pedro"] { --person: var(--person-pedro); }
+
+/* ---------- Contexto "céu": abertura e respiros ---------- */
+[data-surface="sky"] {
+  --color-ground: var(--blue-75);
+  --color-surface: #ffffff;
+  --color-fill-2: var(--blue-100);
+
+  background-color: var(--color-ground);
+  color: var(--color-text);
+}
+
+/* ---------- Contexto "royal": o painel azul do WhatsApp ---------- */
+[data-surface="royal"] {
   --color-ground: var(--blue-600);
-  --color-surface: var(--blue-700);
-  --color-surface-raised: var(--blue-700);
-  --color-fill-1: var(--blue-700);
-  --color-fill-2: var(--blue-800);
+  --color-surface: rgb(255 255 255 / 0.1);
+  --color-surface-raised: #ffffff;
+  --color-fill-1: rgb(255 255 255 / 0.1);
+  --color-fill-2: rgb(255 255 255 / 0.18);
 
   --color-text: #ffffff;
-  --color-text-muted: var(--ice-200);
-  --color-text-placeholder: var(--ice-300);
-  --color-text-disabled: var(--ice-400);
-  --color-accent-text: var(--gold-300);
+  --color-text-muted: #e3edff;
+  --color-accent-text: #ffffff;
 
-  --color-border: rgb(255 255 255 / 0.28);
-  --color-border-hover: rgb(255 255 255 / 0.56);
-  --color-border-strong: rgb(255 255 255 / 0.8);
-  --color-divider: rgb(255 255 255 / 0.2);
+  --color-border: rgb(255 255 255 / 0.34);
+  --color-border-hover: rgb(255 255 255 / 0.7);
+  --color-divider: rgb(255 255 255 / 0.22);
 
-  --color-tint-hover-soft: rgb(255 255 255 / 0.1);
-  --color-tint-hover: rgb(255 255 255 / 0.14);
+  --color-tint-hover-soft: rgb(255 255 255 / 0.08);
   --color-tint-selected: rgb(255 255 255 / 0.2);
   --color-tint-pressed: rgb(255 255 255 / 0.26);
 
-  --color-primary: var(--gold-300);
-  --color-primary-hover: var(--gold-200);
-  --color-primary-pressed: var(--gold-400);
-  --color-on-primary: var(--blue-950);
+  --color-primary: var(--mint-400);
+  --color-primary-hover: var(--mint-300);
+  --color-primary-pressed: var(--mint-500);
+  --color-on-primary: var(--navy-950);
   --color-focus: #ffffff;
 
-  --color-success: var(--mint-300);
-  --color-success-bg: rgb(100 239 208 / 0.16);
-  --color-success-text: var(--mint-200);
-  --color-warn: var(--amber-400);
-  --color-warn-bg: rgb(245 185 74 / 0.2);
-  --color-warn-text: var(--gold-200);
-  --color-danger: var(--coral-300);
-  --color-danger-bg: rgb(255 155 133 / 0.2);
+  --device-edge: #a9c4ff;
+  --device-side: #17318a;
+  --device-shadow: 0 70px 90px -44px rgb(2 20 88 / 0.75), 0 24px 40px -22px rgb(2 20 88 / 0.5);
+
+  background-color: var(--color-ground);
+  color: var(--color-text);
+}
+
+/* ---------- Contexto "noite": por dentro, fechamento e rodapé ---------- */
+[data-surface="night"] {
+  --color-ground: var(--navy-950);
+  --color-surface: var(--navy-900);
+  --color-surface-raised: var(--navy-850);
+  --color-fill-1: var(--navy-850);
+  --color-fill-2: var(--navy-800);
+
+  --color-text: #ffffff;
+  --color-text-muted: var(--blue-200);
+  --color-text-placeholder: var(--slate-300);
+  --color-text-disabled: var(--slate-400);
+  --color-accent-text: var(--mint-300);
+
+  --color-border: rgb(169 208 255 / 0.24);
+  --color-border-hover: rgb(169 208 255 / 0.5);
+  --color-divider: rgb(169 208 255 / 0.16);
+
+  --color-tint-hover-soft: rgb(169 208 255 / 0.08);
+  --color-tint-selected: rgb(169 208 255 / 0.18);
+  --color-tint-pressed: rgb(169 208 255 / 0.24);
+
+  --color-primary: var(--mint-400);
+  --color-primary-hover: var(--mint-300);
+  --color-primary-pressed: var(--mint-500);
+  --color-on-primary: var(--navy-950);
+  --color-focus: var(--mint-300);
+
+  --color-success: var(--mint-400);
+  --color-success-bg: rgb(31 224 171 / 0.16);
+  --color-success-text: var(--mint-300);
+  --color-warn-bg: rgb(255 182 46 / 0.18);
+  --color-warn-text: #ffd685;
+  --color-danger-bg: rgb(255 79 72 / 0.2);
   --color-danger-text: var(--coral-300);
 
-  --shadow: 0 14px 34px -14px rgb(3 6 24 / 0.6);
-  --shadow-strong: 0 36px 80px -28px rgb(3 6 24 / 0.6);
-
-  background-color: var(--color-ground);
-  color: var(--color-text);
-}
-
-/* ---------- Contexto "menta": WhatsApp ---------- */
-[data-surface="mint"] {
-  --color-ground: var(--mint-300);
-  --color-surface: var(--mint-200);
-  --color-surface-raised: var(--mint-200);
-  --color-fill-1: var(--mint-200);
-  --color-fill-2: var(--mint-400);
-
-  --color-text: var(--blue-950);
-  --color-text-muted: #17345a;
-  --color-text-placeholder: #2b4a6e;
-  --color-text-disabled: #4a6d86;
-  --color-accent-text: var(--blue-950);
-
-  --color-border: rgb(6 13 46 / 0.24);
-  --color-border-hover: rgb(6 13 46 / 0.5);
-  --color-border-strong: rgb(6 13 46 / 0.76);
-  --color-divider: rgb(6 13 46 / 0.16);
-
-  --color-tint-hover-soft: rgb(6 13 46 / 0.05);
-  --color-tint-hover: rgb(6 13 46 / 0.08);
-  --color-tint-selected: rgb(6 13 46 / 0.12);
-  --color-tint-pressed: rgb(6 13 46 / 0.18);
-
-  --color-primary: var(--blue-950);
-  --color-primary-hover: var(--blue-850);
-  --color-primary-pressed: var(--blue-800);
-  --color-on-primary: #ffffff;
-  --color-focus: var(--blue-950);
-
-  --color-success: var(--blue-950);
-  --color-success-text: var(--blue-950);
-  --shadow-strong: 0 36px 70px -30px rgb(6 13 46 / 0.5);
-
-  background-color: var(--color-ground);
-  color: var(--color-text);
-}
-
-/* ---------- Contexto "gelo": leitura e decisão ---------- */
-[data-surface="light"] {
-  --color-ground: var(--ice-100);
-  --color-surface: #ffffff;
-  --color-surface-raised: #ffffff;
-  --color-fill-1: #ffffff;
-  --color-fill-2: var(--ice-200);
-
-  --color-text: var(--blue-950);
-  --color-text-muted: var(--slate-600);
-  --color-text-placeholder: var(--slate-400);
-  --color-text-disabled: var(--slate-300);
-  --color-accent-text: var(--blue-600);
-
-  --color-border: rgb(6 13 46 / 0.16);
-  --color-border-hover: rgb(6 13 46 / 0.4);
-  --color-border-strong: rgb(6 13 46 / 0.62);
-  --color-divider: rgb(6 13 46 / 0.12);
-
-  --color-tint-hover-soft: rgb(26 63 224 / 0.06);
-  --color-tint-hover: rgb(26 63 224 / 0.09);
-  --color-tint-selected: rgb(26 63 224 / 0.13);
-  --color-tint-pressed: rgb(26 63 224 / 0.18);
-
-  --color-primary: var(--blue-600);
-  --color-primary-hover: var(--blue-700);
-  --color-primary-pressed: var(--blue-800);
-  --color-on-primary: #ffffff;
-  --color-focus: var(--blue-600);
-
-  --color-success: var(--teal-600);
-  --color-success-bg: rgb(12 133 118 / 0.1);
-  --color-success-text: var(--teal-700);
-  --color-warn: var(--amber-400);
-  --color-warn-bg: rgb(245 185 74 / 0.2);
-  --color-warn-text: var(--amber-700);
-  --color-danger: var(--coral-600);
-  --color-danger-bg: rgb(194 69 47 / 0.1);
-  --color-danger-text: var(--coral-700);
-
-  --shadow: 0 14px 34px -16px rgb(6 13 46 / 0.3);
-  --shadow-strong: 0 36px 80px -30px rgb(6 13 46 / 0.42);
+  --shadow: 0 16px 34px -16px rgb(0 6 30 / 0.7);
+  --shadow-strong: 0 44px 90px -36px rgb(0 6 30 / 0.8);
+  --device-edge: #9db4ea;
+  --device-side: #33498a;
+  --device-shadow: 0 60px 90px -40px rgb(0 4 26 / 0.85);
 
   background-color: var(--color-ground);
   color: var(--color-text);
@@ -351,43 +318,66 @@
 
 /* ---------- Contexto "app": a interface do produto dentro das telas ---------- */
 [data-surface="app"] {
-  --color-ground: #eef2fb;
+  --color-ground: #f2f6ff;
   --color-surface: #ffffff;
   --color-surface-raised: #ffffff;
-  --color-fill-1: #f2f5fd;
-  --color-fill-2: #e1e8f7;
-  --color-inverse: var(--blue-900);        /* barra superior do app */
-  --color-on-inverse: var(--ice-50);
+  --color-fill-1: #f2f6ff;
+  --color-fill-2: #e2ebfc;
 
-  --color-text: #0f1b45;
-  --color-text-muted: #56628a;
-  --color-text-placeholder: var(--slate-400);
+  --color-text: var(--navy-900);
+  --color-text-muted: var(--slate-500);
+  --color-text-placeholder: #7584ab;
   --color-text-disabled: var(--slate-300);
-  --color-accent-text: var(--teal-700);
+  --color-accent-text: var(--blue-600);
 
-  --color-border: rgb(15 27 69 / 0.12);
-  --color-border-hover: rgb(15 27 69 / 0.3);
-  --color-border-strong: rgb(15 27 69 / 0.5);
-  --color-divider: rgb(15 27 69 / 0.08);
+  --color-border: rgb(7 29 87 / 0.18);
+  --color-border-hover: rgb(7 29 87 / 0.38);
+  --color-divider: rgb(7 29 87 / 0.08);
 
-  --color-tint-selected: rgb(12 133 118 / 0.1);
-  --color-tint-pressed: rgb(196 211 255 / 0.18);   /* áreas dentro dos cartões escuros do app */
-
-  --color-primary: var(--teal-600);
-  --color-primary-hover: var(--teal-700);
-  --color-primary-pressed: var(--teal-700);
+  --color-primary: var(--blue-600);
+  --color-primary-hover: var(--blue-700);
+  --color-primary-pressed: var(--blue-800);
   --color-on-primary: #ffffff;
+  --color-focus: var(--blue-600);
 
-  --color-success: var(--teal-600);
-  --color-success-bg: rgb(12 133 118 / 0.1);
-  --color-success-text: var(--teal-700);
-  --color-warn: var(--amber-400);
-  --color-warn-bg: rgb(245 185 74 / 0.2);
-  --color-warn-text: var(--amber-700);
-  --color-danger: var(--coral-600);
-  --color-danger-bg: rgb(194 69 47 / 0.1);
-  --color-danger-text: var(--coral-700);
+  /* só o aplicativo usa: assunto e estado em pares fundo + texto */
+  --app-navy: var(--navy-900);
+  --app-sky: linear-gradient(180deg, #d3e4ff 0, #e6f0ff 190px, #f2f6ff 420px);
+  --app-action: linear-gradient(150deg, #3a8bff 0, var(--blue-600) 58%, #0a46d2 100%);
+  --app-blue-soft: #e5eeff;
+  --app-mint: var(--mint-500);
+  --app-mint-soft: #d9f8ec;
+  --app-mint-text: #04705a;
+  --app-coral: var(--coral-500);
+  --app-coral-soft: #ffe7e3;
+  --app-coral-text: var(--coral-700);
+  --app-amber: var(--amber-400);
+  --app-amber-soft: #fff0d1;
+  --app-amber-text: var(--amber-800);
+  --app-track: #dfe8fa;
+  --app-tabs: #ffffff;
+  --app-shadow: 0 14px 26px -20px rgb(7 40 120 / 0.42), 0 1px 2px rgb(7 40 120 / 0.05);
+  --app-float: 0 20px 34px -14px rgb(7 40 120 / 0.42), 0 1px 3px rgb(7 40 120 / 0.1);
+  --app-glow: 0 22px 34px -22px rgb(11 87 240 / 0.9);   /* peça azul em destaque */
+  --app-bar-soft: #c9dcff;
 
-  background-color: var(--color-ground);
+  /* sobre fundo escuro: clima, descanso do treino, cartão do próximo compromisso */
+  --app-on-dark: rgb(255 255 255 / 0.86);
+  --app-glass: rgb(255 255 255 / 0.16);
+
+  /* fundos de cena */
+  --app-photo-veil: linear-gradient(rgb(4 18 58 / 0.62), transparent);
+  --app-rest: linear-gradient(150deg, #0a2a80, var(--navy-950));
+  --app-chat: linear-gradient(180deg, #e3eeff, #d5e6ff);
+  --app-water: linear-gradient(#7cc4ff, #2b7bff);
+  --app-weather: linear-gradient(180deg, #0a2f8f 0%, #2a6be0 46%, #7db7ff 100%);
+  --app-weather-card: rgb(8 40 128 / 0.34);
+  --app-weather-rain: #b9ecff;
+  --app-weather-track: rgb(4 18 58 / 0.3);
+  --app-weather-range: linear-gradient(90deg, #7ff0d0, #ffd45e 70%, #ff9f43);
+  --app-sos: radial-gradient(circle at 34% 24%, #ff8b82, #f23d36 62%, #cf2620);
+  --app-sos-shadow: inset 0 -10px 20px rgb(120 0 0 / 0.35), inset 0 8px 14px rgb(255 255 255 / 0.4),
+    0 22px 34px -16px rgb(207 38 32 / 0.75);
+
   color: var(--color-text);
 }

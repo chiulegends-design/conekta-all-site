@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex" />
+<title>Conekta · doze coisas soltas da vida (texturas)</title>
+<!-- Texturas do efeito "da bagunça ao lugar certo". Cada .t é exportada em PNG e curvada em vida.py.
+     Tudo fictício: nenhum banco, laboratório, companhia aérea ou pessoa de verdade. -->
+<style>
+  @font-face { font-family: "Gabarito Variable"; src: url("../../assets/fonts/gabarito-latin-wght-normal.woff2") format("woff2"); font-weight: 400 900; }
+  @font-face { font-family: "Manrope Variable"; src: url("../../assets/fonts/manrope-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; }
+  * { box-sizing: border-box; margin: 0; }
+  body { display: flex; flex-wrap: wrap; gap: 40px; padding: 40px; background: #71809f; font-family: "Manrope Variable", sans-serif; color: #071d57; }
+  .t { position: relative; overflow: hidden; flex: none; }
+  .mao { font-family: "Segoe Print", "Ink Free", cursive; color: #1c2f7d; font-weight: 700; }
+  .fina { font-family: "Ink Free", "Segoe Print", cursive; color: #1c2f7d; font-weight: 700; }
+  .g { font-family: "Gabarito Variable", sans-serif; font-weight: 800; }
+  svg { display: block; position: absolute; }
+
+  #bilhete { width: 240px; height: 240px; background: linear-gradient(180deg, #f6c62f 0, #ffd84f 12%, #ffe173 60%, #ffd95a); padding: 38px 8px 0; font-size: 34px; line-height: 46px; text-align: center; }
+  #bilhete b { display: block; transform: rotate(-3deg); }
+  #bilhete i { display: block; font-style: normal; font-size: 33px; line-height: 52px; margin-top: 8px; white-space: nowrap; transform: rotate(-4deg); color: #c8261d; }
+
+  #boleto { width: 330px; height: 170px; background: #fff; padding: 14px 16px; font-size: 9.5px; line-height: 12px; color: #33415f; }
+  #boleto .topo { display: flex; align-items: center; justify-content: space-between; border-bottom: 1.5px solid #33415f; padding-bottom: 7px; }
+  #boleto .topo b { font-size: 17px; line-height: 20px; color: #0f1e45; }
+  #boleto .gr { display: grid; grid-template-columns: 1.25fr 0.9fr 1fr; }
+  #boleto .gr div { padding: 6px 8px 5px 0; border-bottom: 1px solid #aeb8cd; }
+  #boleto .gr div + div { padding-left: 8px; border-left: 1px solid #aeb8cd; }
+  #boleto .gr b { display: block; font-size: 15px; line-height: 19px; color: #0f1e45; }
+  #boleto .barras { position: absolute; left: 16px; right: 60px; bottom: 13px; height: 44px; }
+
+  #polaroide { width: 230px; height: 270px; background: linear-gradient(170deg, #ffffff, #f3f3ef); padding: 14px 14px 0; }
+  #polaroide .foto { width: 202px; height: 202px; background: #2b2118 center / cover; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.16); }
+  #polaroide p { font-size: 26px; line-height: 46px; text-align: center; transform: rotate(-2deg); }
+
+  #ficha { width: 230px; height: 290px; background: #fdfdfb; }
+  #ficha header { background: #0b57f0; color: #fff; padding: 12px 16px 10px; display: flex; align-items: baseline; justify-content: space-between; }
+  #ficha header b { font-size: 25px; line-height: 28px; }
+  #ficha header span { font-size: 11px; }
+  #ficha li { display: flex; justify-content: space-between; list-style: none; height: 32px; line-height: 32px; margin: 0 16px; font-size: 13.5px; font-weight: 600; border-bottom: 1px solid #c9d3e6; }
+  #ficha ul { padding: 0; }
+  #ficha li span { color: #45557f; font-weight: 500; }
+
+  #lista { width: 220px; height: 300px; background: repeating-linear-gradient(180deg, transparent 0 33px, #b9cdf0 33px 34.5px) 0 28px, #fffef6; padding: 26px 0 0 44px; font-size: 24px; line-height: 34.5px; }
+  #lista::before { content: ""; position: absolute; left: 34px; top: 0; bottom: 0; width: 1.5px; background: #f3a4a0; }
+  #lista p { position: relative; width: max-content; transform: rotate(-1.4deg); }
+  #lista .ok::after { content: ""; position: absolute; left: -5px; right: -7px; top: 19px; height: 2.6px; background: #1c2f7d; border-radius: 2px; transform: rotate(-3deg); }
+
+  #carteirinha { width: 300px; height: 190px; border-radius: 18px; background: radial-gradient(120% 130% at 100% 0, #6df0cd 0, #1fbfd6 26%, #1f79f5 58%, #0a4ad6); color: #fff; padding: 18px 20px; }
+  #carteirinha b { display: block; font-size: 22px; line-height: 26px; }
+  #carteirinha .n { position: absolute; left: 20px; bottom: 44px; font-size: 23px; letter-spacing: 0.06em; }
+  #carteirinha .d { position: absolute; left: 20px; right: 20px; bottom: 17px; display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; }
+
+  #passagem { width: 340px; height: 160px; background: #fff; }
+  #passagem .faixa { position: absolute; inset: 0 0 auto; height: 34px; background: #0f2f85; color: #fff; font-size: 13px; line-height: 34px; padding: 0 16px; font-weight: 700; display: flex; justify-content: space-between; }
+  #passagem .rota { position: absolute; left: 16px; top: 46px; font-size: 40px; line-height: 44px; display: flex; align-items: center; gap: 12px; }
+  #passagem .rota svg { position: static; }
+  #passagem .min { position: absolute; left: 16px; bottom: 14px; display: flex; gap: 20px; font-size: 10.5px; line-height: 14px; color: #45557f; }
+  #passagem .min b { display: block; font-size: 15px; line-height: 18px; color: #071d57; }
+  #passagem .canhoto { position: absolute; right: 0; top: 34px; bottom: 0; width: 92px; border-left: 2px dashed #aab6cf; padding: 12px 0 0 14px; }
+  #passagem .furo { position: absolute; right: 84px; width: 16px; height: 16px; border-radius: 50%; background: #71809f; }
+
+  #pagina { width: 230px; height: 290px; background: linear-gradient(90deg, #d9cba6 0, #f6edd3 9%, #fbf4e0 50%, #f3e8cb); padding: 18px 18px 0 24px; font-family: Georgia, serif; color: #3a2d18; font-size: 11.6px; line-height: 16px; }
+  #pagina h4 { font-size: 21px; line-height: 26px; text-align: center; margin-bottom: 9px; font-weight: 700; }
+  #pagina mark { background: linear-gradient(180deg, transparent 6%, #ffe05c 6% 94%, transparent 94%); color: inherit; font-weight: 700; }
+  #pagina i { display: block; height: 5px; margin: 7px 0; border-radius: 1px; background: rgb(58 45 24 / 0.34); }
+
+  .nt { border-radius: 30px; padding: 18px 18px; display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: center; color: #fff; }
+  .nt b { display: block; font-size: 18.5px; line-height: 24px; font-weight: 800; }
+  .nt span { display: block; font-size: 15px; line-height: 20px; color: #d6e0f5; font-weight: 500; }
+  .nt em { position: absolute; right: 20px; top: 16px; font-style: normal; font-size: 12px; color: #b9c6e4; }
+  .nt .ap { width: 56px; height: 56px; border-radius: 15px; display: grid; place-items: center; }
+  .nt .ap svg { position: static; }
+  #alarme { width: 310px; height: 118px; background: linear-gradient(160deg, #4a587f, #333f66); }
+  #alerta { width: 310px; height: 118px; background: linear-gradient(160deg, #3f5f9e, #2b4274); }
+
+  #exame { width: 230px; height: 290px; background: #fff; padding: 20px 18px 0; font-size: 11px; line-height: 14px; }
+  #exame h4 { font-size: 21px; line-height: 24px; }
+  #exame .cab { display: flex; justify-content: space-between; color: #45557f; margin: 5px 0 9px; padding-bottom: 8px; border-bottom: 2px solid #12c796; }
+  #exame li { list-style: none; display: grid; grid-template-columns: 1fr 40px 62px; height: 25px; line-height: 25px; border-bottom: 1px solid #d7deec; font-weight: 600; }
+  #exame ul { padding: 0; }
+  #exame li b { font-size: 13px; }
+  #exame li span { color: #5b6a93; font-weight: 500; text-align: right; }
+
+  #telefones { width: 250px; height: 200px; background: linear-gradient(180deg, #ff9d8f, #ffb9ae 14%, #ffc8bf); padding: 20px 18px 0 22px; font-size: 25px; line-height: 38px; }
+  #telefones p { transform: rotate(-2deg); }
+</style>
+</head>
+<body>
+  <div class="t mao" id="bilhete"><b>dentista<br />da Júlia</b><i>quinta 14h!!</i></div>
+
+  <div class="t" id="boleto">
+    <div class="topo"><b class="g">Condomínio</b><span>Boleto, via do pagador</span></div>
+    <div class="gr">
+      <div>Pagador<b>Ana, ap. 74</b></div>
+      <div>Vencimento<b>05/11</b></div>
+      <div>Valor<b>R$ 486,00</b></div>
+    </div>
+    <svg class="barras" id="barras" viewBox="0 0 254 44" preserveAspectRatio="none" fill="#0f1e45"></svg>
+    <svg style="left:126px;top:43px" width="86" height="50" viewBox="0 0 86 50" fill="none" stroke="#e0352f" stroke-width="3" stroke-linecap="round"><path d="M70 9C46 0 8 5 5 24c-3 18 34 24 56 18 18-5 25-20 12-30C62 4 40 5 26 9" /></svg>
+    <span class="mao" style="position:absolute;right:12px;bottom:8px;font-size:22px;line-height:44px;color:#e0352f;transform:rotate(-9deg)">pagar!</span>
+  </div>
+
+  <div class="t" id="polaroide"><div class="foto" style="background-image:url('../../assets/img/cena/prato-celular.webp')"></div><p class="fina">almoço de sexta</p></div>
+
+  <div class="t" id="ficha">
+    <header><b class="g">Treino B</b><span>7 exercícios</span></header>
+    <ul>
+      <li>Remada baixa <span>4 x 10</span></li><li>Puxada frontal <span>4 x 10</span></li><li>Rosca direta <span>3 x 12</span></li><li>Rosca martelo <span>3 x 12</span></li><li>Elevação lateral <span>3 x 15</span></li><li>Prancha <span>3 x 40 s</span></li><li>Bicicleta <span>12 min</span></li>
+    </ul>
+    <svg style="left:120px;top:56px" width="40" height="100" viewBox="0 0 40 100" fill="none" stroke="#e0352f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 10l6 7L30-1M8 42l6 7 14-18" /></svg>
+  </div>
+
+  <div class="t mao" id="lista"><p class="ok">arroz</p><p class="ok">feijão</p><p>café</p><p class="ok">leite</p><p>banana</p><p>sabão em pó</p><p>pão (sábado)</p></div>
+
+  <div class="t" id="carteirinha">
+    <b class="g">Plano de saúde</b>
+    <svg style="right:20px;top:18px" width="36" height="36" viewBox="0 0 36 36" fill="#fff"><path d="M13 2h10v11h11v10H23v11H13V23H2V13h11z" /></svg>
+    <div class="n g">0072 4410 9</div>
+    <div class="d"><span>Júlia</span><span>Validade 12/2027</span></div>
+  </div>
+
+  <div class="t" id="passagem">
+    <div class="faixa"><span>Cartão de embarque</span><span>Ana</span></div>
+    <div class="rota g">GRU <svg width="34" height="34" viewBox="0 0 24 24" fill="#0b57f0"><path d="M21.5 12c0 .9-.8 1.6-1.7 1.6h-4.6l-4 6.9H9l2-6.9H6.4l-1.6 2H3l1-3.6-1-3.6h1.8l1.6 2H11l-2-6.9h2.2l4 6.9h4.6c.9 0 1.7.7 1.7 1.6z" /></svg> REC</div>
+    <div class="min"><div>Data<b>12/12</b></div><div>Embarque<b>07:35</b></div><div>Assento<b>14C</b></div></div>
+    <div class="canhoto"><span style="font-size:10.5px;color:#45557f">Pontos</span><b class="g" style="display:block;font-size:20px;line-height:24px">12.480</b><span style="font-size:10.5px;line-height:14px;display:block;margin-top:9px;color:#c8261d;font-weight:700">vencem em 30/11</span></div>
+  </div>
+
+  <div class="t" id="pagina">
+    <h4>Salmos 37</h4>
+    <i style="width:96%"></i><i></i><i style="width:88%"></i>
+    <p style="margin:9px 0"><mark><sup style="font-size:8px">4</sup> Deleita-te também no Senhor, e te concederá os desejos do teu coração.</mark></p>
+    <i></i><i style="width:94%"></i><i style="width:70%"></i><i style="margin-top:14px"></i><i style="width:92%"></i><i style="width:97%"></i><i style="width:58%"></i>
+  </div>
+
+  <div class="t nt" id="alarme"><div class="ap" style="background:#ffb62e"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#071d57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.5" /><path d="M12 9v4l2.6 1.8M4.5 4.6 2.6 6.5M19.5 4.6l1.9 1.9" /></svg></div><div><b>Beber água</b><span>Adiado 3 vezes</span></div><em>agora</em></div>
+
+  <div class="t nt" id="alerta"><div class="ap" style="background:#d6e6ff"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0b57f0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15.5a4 4 0 0 1-.4-8 5.6 5.6 0 0 1 10.8 1.1 3.5 3.5 0 0 1 .1 6.9zM8.5 18.5l-.9 2M12.5 18.5l-.9 2M16.5 18.5l-.9 2" /></svg></div><div><b>Chuva às 16:00</b><span>Leve guarda-chuva</span></div><em>15 min</em></div>
+
+  <div class="t" id="exame">
+    <h4 class="g">Hemograma</h4>
+    <div class="cab"><span>Ana</span><span>14/10</span></div>
+    <ul><li>Hemácias<b>4,6</b><span>3,9 a 5,0</span></li><li>Hemoglobina<b>13,4</b><span>12 a 15,5</span></li><li>Hematócrito<b>40</b><span>35 a 45</span></li><li>Leucócitos<b>6,2</b><span>4 a 11</span></li><li>Plaquetas<b>251</b><span>150 a 450</span></li><li>Glicose<b>88</b><span>70 a 99</span></li><li>Ferritina<b>52</b><span>13 a 150</span></li></ul>
+  </div>
+
+  <div class="t mao" id="telefones"><p>telefone da vó?</p><p>pediatra</p><p>síndico</p><p>escola do Pedro</p></div>
+<script>
+  // barras do boleto: larguras fixas, sem código de verdade
+  let x = 0, s = 7; const el = document.getElementById("barras"); let h = "";
+  while (x < 252) { s = (s * 73 + 41) % 997; const w = 1 + (s % 3) * 0.9; h += `<rect x="${x.toFixed(1)}" width="${w.toFixed(1)}" height="44"/>`; x += w + 1.2 + (s % 5) * 0.55; }
+  el.innerHTML = h;
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-// Conekta_All · main.js
+// Conekta · main.js
 // Só melhora a página: sem este arquivo, todo o texto continua legível e os links funcionam.
 // Sem escuta de rolagem e sem laço de animação: IntersectionObserver decide quando algo começa,
 // o CSS faz o movimento (transform e opacity) e o JS só troca classes, atributos e variáveis.
@@ -87,131 +87,28 @@
     return { select, get current() { return current; } };
   };
 
-  // ---- Mapa do dia ----
-  // Toca uma vez, do começo ao fim, e para. Qualquer toque da pessoa assume o controle.
-  const day = $("[data-daymap]");
-  if (day) {
-    const stops = $$(".stop", day);
-    const buttons = stops.map((stop) => $("button", stop));
-    const moments = $$("[data-moments] > *");
-    const names = $$("[data-daymap-person]", day);
-    const lines = $$("path[data-person]", day);
-    const track = $("[data-daymap-track]", day);
-    const play = $("[data-daymap-play]", day);
-    const playLabel = $("[data-daymap-play-label]", day);
-    const PAUSE_ON_STOP = 3200;
-    let current = 0;
-    let timer = 0;
-    let playing = false;
-    let person = "";   // vazio: a família toda
-
-    const isShown = (index) => !person || stops[index].dataset.who.split(" ").includes(person);
-    // próxima parada na direção pedida, pulando as que não são da pessoa; sem próxima, fica onde está
-    const next = (from, step) => {
-      for (let i = from + step; stops[i]; i += step) if (isShown(i)) return i;
-      return from;
-    };
-    const first = () => (isShown(0) ? 0 : next(0, 1));
-    const isLast = () => next(current, 1) === current;
-
-    const go = (index) => {
-      current = index;
-      track.style.setProperty("--now-x", stops[current].style.getPropertyValue("--x"));
-      buttons.forEach((button, i) => {
-        if (i === current) button.setAttribute("aria-current", "true");
-        else button.removeAttribute("aria-current");
-      });
-      activate(moments, current);
-    };
-    const label = () => {
-      playLabel.textContent = playing ? "Pausar" : current === first() ? "Ver o dia" : isLast() ? "Rever o dia" : "Continuar";
-    };
-    const stop = () => {
-      window.clearInterval(timer);
-      playing = false;
-      label();
-    };
-    const start = () => {
-      if (isLast()) go(first());
-      playing = true;
-      label();
-      window.clearInterval(timer);
-      timer = window.setInterval(() => {
-        go(next(current, 1));
-        if (isLast()) stop();
-      }, PAUSE_ON_STOP);
-    };
-    const take = (index) => {
-      go(index);
-      stop();
-    };
-    // um nome mostra só o dia da pessoa; o mesmo nome de novo devolve a família toda
-    const choose = (name) => {
-      person = name === person ? "" : name;
-      day.classList.toggle("has-person", Boolean(person));
-      names.forEach((el) => el.setAttribute("aria-pressed", String(el.dataset.person === person)));
-      lines.forEach((el) => el.classList.toggle("is-dim", Boolean(person) && el.dataset.person !== person));
-      stops.forEach((el, i) => el.classList.toggle("is-out", !isShown(i)));
-      take(isShown(current) ? current : isLast() ? first() : next(current, 1));
-    };
-
-    buttons.forEach((button, i) => button.addEventListener("click", () => take(i)));
-    play.addEventListener("click", () => (playing ? stop() : start()));
-    names.forEach((el) => el.addEventListener("click", () => choose(el.dataset.person)));
-    onSwipe($("[data-daymap-viewport]", day), (step) => take(next(current, step)));
-    go(0);
-    label();
-
-    // só anda com o mapa na tela; fora dela, o relógio para
-    if (hasObserver && !reduceMotion) {
-      let started = false;
-      let paused = false;
-      new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting && (!started || paused)) {
-            started = true;
-            paused = false;
-            start();
-          } else if (!entry.isIntersecting && playing) {
-            paused = true;
-            stop();
-          }
-        },
-        { threshold: 0.35 },
-      ).observe(day);
-    }
-  }
-
-  // ---- Juntar aplicativos ----
-  const gather = $("[data-gather]");
-  if (gather) {
-    const tiles = $("[data-tiles]", gather);
-    const options = $$("[data-gather-option]", gather);
-    const set = (loose) => {
-      tiles.classList.toggle("is-loose", loose);
-      options.forEach((option) => option.setAttribute("aria-pressed", String((option.dataset.gatherOption === "loose") === loose)));
-    };
-    let touched = false;
-    options.forEach((option) =>
-      option.addEventListener("click", () => {
-        touched = true;
-        set(option.dataset.gatherOption === "loose");
-      }),
-    );
-    if (hasObserver && !reduceMotion) {
-      set(true);
-      const observer = new IntersectionObserver(
+  // ---- Da bagunça ao lugar certo ----
+  // Quem dirige o movimento é a rolagem, em CSS. Sem suporte a rolagem animada, o mesmo
+  // movimento toca uma vez pelo relógio, quando o palco aparece. Com movimento reduzido, nada liga.
+  const order = $("[data-order]");
+  if (order && hasObserver && !reduceMotion && CSS.supports("width: hypot(1px, 1px)")) {
+    order.classList.add("is-live");
+    if (!CSS.supports("animation-timeline: view()")) {
+      order.classList.add("is-waiting");
+      const once = new IntersectionObserver(
         ([entry]) => {
           if (!entry.isIntersecting) return;
-          observer.disconnect();
-          window.setTimeout(() => !touched && set(false), 1100);
+          once.disconnect();
+          order.classList.remove("is-waiting");
         },
         { threshold: 0.6 },
       );
-      observer.observe(tiles);
-    } else {
-      set(false);
+      once.observe($(".order__stage", order));
     }
+    // enquanto o palco cobre a tela, o cabeçalho e a barra do celular saem da frente
+    new IntersectionObserver(([entry]) => root.classList.toggle("is-staging", entry.isIntersecting), {
+      rootMargin: "0px 0px -98% 0px",
+    }).observe(order);
   }
 
   // ---- Por dentro: leque de telas ----
@@ -239,29 +136,11 @@
     onSwipe($("[data-fan]", inside), (step) => tabs.select(tabs.current + step));
   }
 
-  // ---- WhatsApp: escolher, conferir, confirmar ----
+  // ---- WhatsApp: quatro exemplos ----
   const talk = $("[data-talk]");
-  if (talk) {
-    setupTabs(talk, { onPick: () => show($(".device", talk)) });
-    const slots = $$("[data-kept-slot]", talk);
-    const status = $("[data-kept-status]", talk);
-    $$("[data-confirm]", talk).forEach((button, i) =>
-      button.addEventListener("click", () => {
-        slots[i].classList.add("is-filled");
-        show(slots[i]);
-        button.textContent = "Guardado";
-        button.disabled = true;
-        status.textContent = `Guardado no aplicativo: ${button.dataset.confirm}`;
-      }),
-    );
-  }
-
-  // ---- As 15 IAs ----
-  const ais = $("[data-ais]");
-  if (ais) setupTabs(ais, { onPick: show });
+  if (talk) setupTabs(talk, { onPick: show });
 
   // ---- Família: chaves de compartilhamento ----
-  // o CSS mostra o valor compartilhado ou "Privado" conforme o aria-checked
   $$("[role=switch]").forEach((control) =>
     control.addEventListener("click", () => {
       control.setAttribute("aria-checked", String(control.getAttribute("aria-checked") !== "true"));

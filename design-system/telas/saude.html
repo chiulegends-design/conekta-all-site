@@ -1,0 +1,43 @@
+<div class="ui">
+  <div class="ui-status"><span>13:12</span><svg><use href="#a-status" /></svg></div>
+  <div class="ui-bar">
+    <span class="ui-title" style="font-size: 30px">Saúde de hoje</span>
+    <span class="ui-round"><svg class="i"><use href="#a-camera" /></svg></span>
+  </div>
+  <div class="ui-body">
+    <div class="ui-card">
+      <div class="ui-day-ring">
+        <div class="ui-ring">
+          <svg viewBox="0 0 138 138" stroke-width="15"><circle cx="69" cy="69" r="59" /><circle cx="69" cy="69" r="59" stroke-dasharray="210 370.700" /></svg>
+          <div><b class="ui-num">1.020</b><span class="ui-cap">de 1.800 kcal</span></div>
+        </div>
+        <div class="ui-num">
+          <div class="ui-macro"><span class="ui-between">Proteína<small>81 de 110 g</small></span><span class="ui-meter" style="--v: 74%"><i></i></span></div>
+          <div class="ui-macro"><span class="ui-between">Carboidrato<small>129 de 190 g</small></span><span class="ui-meter" style="--v: 68%; --c: var(--mint-500)"><i></i></span></div>
+          <div class="ui-macro"><span class="ui-between">Gordura<small>19 de 60 g</small></span><span class="ui-meter" style="--v: 32%; --c: var(--amber-400)"><i></i></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="ui-card">
+      <div class="ui-row" style="grid-template-columns: auto minmax(0, 1fr) auto"><img src="{{img}}/prato-mini.webp" alt="" width="46" height="46" style="border-radius: 14px" /><div><b>Almoço</b><small>Arroz, feijão, frango e salada</small></div><b class="ui-num" style="font-size: 15px">680 kcal</b></div>
+      <div class="ui-row"><span class="ui-ic"><img src="{{img}}/3d/refeicoes.webp" alt="" width="38" height="38" /></span><div><b>Lanche da tarde</b><small class="ui-num">16:00</small></div><span class="ui-btn ui-btn--soft" style="height: 36px; padding-inline: 14px; font-size: 14px">Registrar</span></div>
+    </div>
+    <div class="ui-card ui-water">
+      <div class="ui-glass"><i></i></div>
+      <div>
+        <div class="ui-between"><b class="ui-h">Água</b><span class="ui-cap ui-num">1,5 de 2,5 litros</span></div>
+        <div class="ui-cups ui-num"><span>+200 ml</span><span>+300 ml</span><span>+500 ml</span></div>
+      </div>
+    </div>
+    <div class="ui-card">
+      <div class="ui-row" style="min-height: 48px"><span class="ui-ic"><img src="{{img}}/3d/treinos.webp" alt="" width="38" height="38" /></span><div><b>Treino B</b><small>Costas e bíceps, 7 exercícios</small></div><span class="ui-btn" style="height: 38px; padding-inline: 16px">Iniciar</span></div>
+    </div>
+    <div class="ui-card">
+      <div class="ui-between"><div><b class="ui-h">Sono</b><p class="ui-cap ui-num">7h35 em média nesta semana</p></div>
+        <span class="ui-bars"><i style="--v: 70%"></i><i style="--v: 84%"></i><i style="--v: 62%"></i><i style="--v: 78%"></i><i style="--v: 90%"></i><i style="--v: 74%"></i><i class="is-on" style="--v: 96%"></i></span>
+      </div>
+      <div class="ui-row" style="margin-top: 8px"><span class="ui-ic"><img src="{{img}}/3d/exames.webp" alt="" width="38" height="38" /></span><div><b>Exames</b><small>Hemograma de 12/10</small></div><svg class="i" style="color: var(--color-text-placeholder)"><use href="#a-dir" /></svg></div>
+    </div>
+  </div>
+  {{abas:saude}}
+</div>

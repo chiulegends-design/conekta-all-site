@@ -1,11 +1,10 @@
 /* ==========================================================================
-   Conekta_All · components.css
+   Conekta · components.css
    Peças reutilizáveis. Cada uma segue as regras de interação do guia
    (design-system/index.html › Regras de interação) e usa só tokens.
 
-   Índice: ícone · botão · link · segmentado · chave · pessoa · chip · marca · cabeçalho
-           cabeça de seção · lista de checagem · prova · aviso · plano · pergunta
-           barra de ação · rodapé · aparelho
+   Índice: ícone, botão, link, chave, pessoa, marca, cabeçalho, cabeça de seção,
+           lista de checagem, prova, plano, pergunta, barra de ação, rodapé
    ========================================================================== */
 
 /* ---------- Ícone (um único conjunto: traço 1.75, cantos redondos) ---------- */
@@ -199,124 +198,49 @@ p > .link {
   display: inline;
 }
 
-/* ---------- Segmentado (escolher um entre poucos) ---------- */
-.seg {
-  display: inline-flex;
-  gap: var(--space-1);
+/* ---------- Chave (ligar e desligar; role="switch") ---------- */
+.toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 4.5rem;
   max-width: 100%;
-  padding: var(--space-1);
-  border-radius: var(--radius-full);
-  background-color: var(--color-fill-2);
-}
-
-.seg__item {
-  min-height: var(--control-h-sm);
-  padding-inline: var(--space-5);
+  height: var(--control-h-sm);
   border: 0;
   border-radius: var(--radius-full);
-  background-color: transparent;
-  font-weight: var(--weight-bold);
-  font-size: var(--text-small);
-  line-height: var(--leading-tight);
-  color: var(--color-text-muted);
+  background: none;
   cursor: pointer;
 }
 
-.seg__item:hover {
-  color: var(--color-text);
-}
-
-.seg__item[aria-selected="true"],
-.seg__item[aria-pressed="true"] {
-  background-color: var(--color-primary);
-  color: var(--color-on-primary);
-}
-
-/* ---------- Chave (ligar e desligar) ---------- */
-.switch {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--space-4);
-  width: 100%;
-  min-height: var(--control-h);
-  padding: var(--space-3) var(--space-5);
-  border: 0;
-  background-color: transparent;
-  text-align: left;
-  cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-out);
-}
-
-.switch:hover {
-  background-color: var(--color-tint-hover-soft);
-  transition-duration: var(--dur-quick);
-}
-
-.switch__label {
-  display: block;
-  font-weight: var(--weight-bold);
-}
-
-/* rótulo + valor; os dois valores ocupam o mesmo lugar e só o do estado atual aparece */
-.switch__text {
-  display: grid;
-}
-
-.switch__value {
-  grid-area: 2 / 1;
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-  font-size: var(--text-small);
-  line-height: var(--leading-small);
-  color: var(--color-text-muted);
-}
-
-.switch__value .icon {
-  width: var(--space-4);
-  height: var(--space-4);
-}
-
-.switch[aria-checked="true"] .switch__value--off,
-.switch[aria-checked="false"] .switch__value--on {
-  visibility: hidden;
-}
-
-.switch__track {
+.toggle__track {
   position: relative;
-  width: var(--space-12);
-  height: 1.75rem;
+  width: 3.25rem;
+  height: 2rem;
   border-radius: var(--radius-full);
-  background-color: var(--color-text-placeholder);
+  background-color: var(--color-track);
   transition: background-color var(--dur-fast) var(--ease-out);
 }
 
-.switch__track::after {
+.toggle__track::after {
   content: "";
   position: absolute;
-  inset: var(--space-1) auto auto var(--space-1);
-  width: var(--space-5);
-  height: var(--space-5);
-  border-radius: var(--radius-full);
+  top: 0.25rem;
+  left: 0.25rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
   background-color: var(--color-on-primary);
   transition: transform var(--dur-fast) var(--ease-out);
 }
 
-.switch[aria-checked="true"] .switch__track {
+.toggle[aria-checked="true"] .toggle__track {
   background-color: var(--color-primary);
 }
 
-.switch[aria-checked="true"] .switch__track::after {
-  transform: translateX(var(--space-5));
+.toggle[aria-checked="true"] .toggle__track::after {
+  transform: translateX(1.25rem);
 }
 
 /* ---------- Pessoa (a cor diz de quem é) ---------- */
-[data-person="ana"] { --person: var(--person-ana); }
-[data-person="julia"] { --person: var(--person-julia); }
-[data-person="carlos"] { --person: var(--person-carlos); }
-[data-person="pedro"] { --person: var(--person-pedro); }
-
 .avatar {
   display: inline-grid;
   place-items: center;
@@ -326,7 +250,7 @@ p > .link {
   border-radius: var(--radius-full);
   background-color: var(--person);
   color: var(--person-ink);
-  font-size: var(--text-micro);
+  font-size: 0.6875em;
   line-height: 1;
   font-weight: var(--weight-extrabold);
 }
@@ -339,45 +263,6 @@ p > .link {
   margin-left: calc(-1 * var(--space-1));
 }
 
-/* ---------- Chip (só informa; não é clicável) ---------- */
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-1) var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-full);
-  font-size: var(--text-small);
-  line-height: var(--leading-small);
-  font-weight: var(--weight-semibold);
-  color: var(--color-text-muted);
-  white-space: nowrap;
-}
-
-.chip--accent {
-  border-color: transparent;
-  background-color: var(--color-tint-selected);
-  color: var(--color-accent-text);
-}
-
-.chip--success {
-  border-color: transparent;
-  background-color: var(--color-success-bg);
-  color: var(--color-success-text);
-}
-
-.chip--warn {
-  border-color: transparent;
-  background-color: var(--color-warn-bg);
-  color: var(--color-warn-text);
-}
-
-.chip--danger {
-  border-color: transparent;
-  background-color: var(--color-danger-bg);
-  color: var(--color-danger-text);
-}
-
 /* ---------- Marca ---------- */
 .brand {
   display: inline-flex;
@@ -388,22 +273,13 @@ p > .link {
   color: var(--color-text);
 }
 
-.brand__mark {
-  width: var(--space-8);
-  height: var(--space-8);
-  flex: none;
+.brand img {
+  width: auto;
+  height: 1.75rem;
 }
 
-.brand__mark-ground { fill: var(--color-fill-2); }
-.brand__mark-link { fill: none; stroke: var(--color-brand-mint); stroke-width: 2.25; stroke-linecap: round; }
-.brand__mark-link--soft { stroke: var(--color-brand-gold); }
-
-.brand__name {
-  font-family: var(--font-display);
-  font-size: 1.375rem;
-  line-height: var(--leading-tight);
-  font-weight: var(--weight-extrabold);
-  letter-spacing: var(--tracking-headline);
+.brand--lg img {
+  height: 2.25rem;
 }
 
 /* ---------- Cabeçalho ---------- */
@@ -537,24 +413,6 @@ p > .link {
   justify-content: center;
 }
 
-/* ---------- Aviso ---------- */
-.notice {
-  display: grid;
-  grid-template-columns: var(--icon) minmax(0, 1fr);
-  gap: var(--space-3);
-  max-width: var(--width-narrow);
-  padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  font-size: var(--text-small);
-  line-height: var(--leading-small);
-  color: var(--color-text-muted);
-}
-
-.notice .icon {
-  color: var(--color-text-muted);
-}
-
 /* ---------- Plano ---------- */
 .plans {
   display: grid;
@@ -578,7 +436,7 @@ p > .link {
   color: var(--color-text);
 }
 
-/* destaque: troca de superfície (data-surface="blue"), nunca de tamanho */
+/* destaque: troca de superfície (data-surface="night"), nunca de tamanho */
 .plan[data-surface] {
   background-color: var(--color-ground);
 }
@@ -820,36 +678,8 @@ p > .link {
   }
 }
 
-/* ---------- Aparelho (moldura das telas ilustrativas) ---------- */
-.device {
-  position: relative;
-  width: min(100%, var(--width-device));
-  flex: none;
-  padding: var(--space-2);
-  border-radius: var(--radius-device);
-  background-color: var(--device-frame, var(--color-ink));
-  box-shadow: var(--shadow-strong);
-}
-
-.device__screen {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  height: var(--height-device);
-  overflow: hidden;
-  border-radius: calc(var(--radius-device) - var(--space-2));
-}
-
-/* a mesma moldura aceita uma captura real: <img class="device__screen"> */
-img.device__screen {
-  width: 100%;
-  object-fit: cover;
-  object-position: top;
-}
-
-.device-caption {
+.caption {
   font-size: var(--text-caption);
   line-height: var(--leading-caption);
   color: var(--color-text-muted);
-  text-align: center;
 }

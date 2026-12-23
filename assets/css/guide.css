@@ -1,67 +1,138 @@
 /* ==========================================================================
-   Conekta_All · guide.css
-   Layout do guia do design system (design-system/index.html).
-   Só organiza a página do guia; nenhum valor novo, tudo vem de tokens.css.
+   Conekta · guide.css
+   Só organiza a página do guia (design-system/index.html).
+   Nenhum valor novo: tudo vem de tokens.css. As peças mostradas usam o CSS real da página.
+
+   1 topo e navegação   2 seção, linha e quadro   3 marca   4 cores   5 tipografia
+   6 espaço, raio e sombra   7 ícones   8 tabelas e matrizes   9 peças   10 telas
    ========================================================================== */
 
-.guide-header {
-  padding-block: var(--space-16) var(--space-10);
-  border-bottom: 1px solid var(--color-divider);
+/* ---------- 1. Topo e navegação ---------- */
+.guide-top {
+  padding-block: var(--space-4) var(--space-16);
+  background: var(--gradient-sky);
 }
 
-.guide-nav {
+.guide-top__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  margin-bottom: var(--space-16);
+}
+
+.guide-top__actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  margin-top: var(--space-6);
+}
+
+.guide-top .text-body-lg {
+  margin-top: var(--space-5);
+}
+
+/* no celular a navegação é uma faixa que rola; no computador, uma coluna que acompanha */
+.guide-nav {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  gap: var(--space-1);
+  margin-inline: calc(-1 * var(--gutter));
+  padding: var(--space-2) var(--gutter);
+  overflow-x: auto;
+  background-color: var(--color-ground);
+  scrollbar-width: none;
 }
 
 .guide-nav a {
-  display: inline-flex;
+  flex: none;
+  display: flex;
   align-items: center;
   min-height: var(--control-h-sm);
   padding-inline: var(--space-4);
-  border: 1px solid var(--color-border);
   border-radius: var(--radius-full);
-  font-size: var(--text-small);
   font-weight: var(--weight-semibold);
   color: var(--color-text-muted);
-  transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 
 .guide-nav a:hover {
-  border-color: var(--color-border-hover);
   color: var(--color-text);
-  transition-duration: var(--dur-quick);
 }
 
-/* anatomia de cada seção: legenda estreita à esquerda + quadro à direita */
+.guide-nav a[aria-current="true"] {
+  background-color: var(--color-fill-2);
+  color: var(--color-text);
+}
+
+@media (min-width: 75rem) {
+  .guide-grid {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: var(--space-16);
+  }
+
+  .guide-nav {
+    top: var(--space-6);
+    align-self: start;
+    flex-direction: column;
+    margin: var(--space-16) 0 0 calc(-1 * var(--space-4));
+    padding: 0;
+    overflow: visible;
+  }
+}
+
+/* ---------- 2. Seção, linha e quadro ---------- */
 .guide-section {
+  padding-block: var(--space-16) var(--space-8);
+  scroll-margin-top: var(--space-12);
+}
+
+@media (min-width: 75rem) {
+  .guide-section {
+    scroll-margin-top: calc(-1 * var(--space-8));
+  }
+}
+
+.guide-head {
   display: grid;
-  gap: var(--space-8);
-  padding-block: var(--space-16);
-  border-bottom: 1px solid var(--color-divider);
+  gap: var(--space-4);
+  max-width: var(--width-narrow);
+  margin-bottom: var(--space-10);
+}
+
+/* legenda estreita à esquerda, amostra à direita */
+.guide-row {
+  display: grid;
+  gap: var(--space-5);
+  padding-block: var(--space-8);
+  border-top: 1px solid var(--color-divider);
 }
 
 @media (min-width: 62rem) {
-  .guide-section {
-    grid-template-columns: 17rem minmax(0, 1fr);
-    gap: var(--space-12);
-  }
-
-  .guide-legend {
-    position: sticky;
-    top: var(--space-8);
-    align-self: start;
+  .guide-row {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: var(--space-10);
   }
 }
 
-.guide-legend h2 {
+/* matriz larga: a legenda vai para cima e a amostra usa a linha toda */
+.guide-row--wide {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.guide-legend {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  max-width: var(--width-prose);
+}
+
+.guide-legend .text-title {
   font-family: var(--font-display);
-  font-size: var(--text-title-lg);
-  line-height: var(--leading-title-lg);
-  font-weight: var(--weight-medium);
-  margin-bottom: var(--space-3);
+  font-weight: var(--weight-extrabold);
 }
 
 .guide-legend p {
@@ -70,96 +141,31 @@
   color: var(--color-text-muted);
 }
 
-.guide-legend p + p {
-  margin-top: var(--space-3);
-}
-
 .guide-body {
   display: grid;
-  gap: var(--space-8);
+  align-content: start;
+  gap: var(--space-4);
   min-width: 0;
 }
 
-.guide-board {
+.board {
+  min-width: 0;
   padding: var(--space-6);
-  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.board[data-surface] {
   background-color: var(--color-ground);
-  color: var(--color-text);
-  min-width: 0;
 }
 
-.guide-board > h3,
-.guide-subtitle {
-  font-size: var(--text-eyebrow);
-  line-height: var(--leading-eyebrow);
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
-  font-weight: var(--weight-bold);
-  color: var(--color-text-muted);
-  margin-bottom: var(--space-5);
+.board--flush {
+  padding: 0;
+  overflow: hidden;
 }
 
-.guide-contexts {
-  display: grid;
-  gap: var(--space-5);
-}
-
-@media (min-width: 48rem) {
-  .guide-contexts {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-/* amostras de cor */
-.swatches {
-  display: grid;
-  gap: var(--space-3);
-}
-
-.swatch {
-  display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr);
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.swatch__chip {
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--color-border);
-}
-
-.swatch__name {
-  font-size: var(--text-caption);
-  line-height: var(--leading-caption);
-  font-weight: var(--weight-semibold);
-  overflow-wrap: anywhere;
-}
-
-.swatch__value {
-  display: block;
-  font-weight: var(--weight-regular);
-  color: var(--color-text-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-/* amostras de tipo */
-.type-sample {
-  display: grid;
-  gap: var(--space-2);
-  padding-block: var(--space-5);
-  border-bottom: 1px solid var(--color-divider);
-}
-
-.type-sample:first-of-type {
-  padding-top: 0;
-}
-
-.type-sample:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
+.guide-scroll {
+  overflow-x: auto;
 }
 
 .guide-meta {
@@ -169,7 +175,217 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* escalas: espaço, raio, sombra */
+.guide code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}
+
+.guide-list {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--width-narrow);
+}
+
+.guide-list li {
+  position: relative;
+  padding-left: var(--space-6);
+}
+
+.guide-list li::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+}
+
+/* ---------- 3. Marca ---------- */
+.board--split {
+  display: grid;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.logo-cell {
+  display: grid;
+  place-items: center;
+  padding: var(--space-12) var(--space-6);
+}
+
+/* o contorno mostra a área livre em volta da assinatura */
+.logo-space {
+  padding: 1.75rem;
+  border: 1px dashed var(--color-border-hover);
+}
+
+.logo-space img {
+  width: 15rem;
+  height: auto;
+}
+
+@media (min-width: 48rem) {
+  .board--split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.symbols,
+.sizes,
+.people {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-8);
+}
+
+.symbols figure,
+.sizes figure {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+}
+
+.guide figcaption {
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+  color: var(--color-text-muted);
+}
+
+.guide-line {
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- 4. Cores ---------- */
+.palette {
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+/* quanto mais larga, mais a cor aparece na página */
+.palette__item {
+  flex: var(--p) 1 6.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 9rem;
+  padding: var(--space-4);
+  background-color: var(--c);
+  color: var(--color-ink);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+}
+
+.palette__item.is-dark {
+  color: var(--color-white);
+}
+
+.ctxs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr));
+  gap: var(--space-4);
+}
+
+.ctx {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.ctx[data-surface] {
+  border-color: transparent;
+  background-color: var(--color-ground);
+}
+
+.ctx__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-4);
+}
+
+.roles__cell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.roles__chip {
+  flex: none;
+  width: 2.75rem;
+  height: 1.75rem;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+}
+
+.roles__chip i {
+  display: block;
+  height: 100%;
+}
+
+.roles__cell .is-low {
+  font-weight: var(--weight-bold);
+  color: var(--color-danger-text);
+}
+
+.people figure {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.people b {
+  display: block;
+  font-size: var(--text-body);
+  color: var(--color-text);
+}
+
+/* ---------- 5. Tipografia ---------- */
+.type-sample {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--color-divider);
+}
+
+.type-sample:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.type-sample:last-child {
+  padding-bottom: 0;
+}
+
+.numbers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6) var(--space-16);
+}
+
+.numbers__list {
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* ---------- 6. Espaço, raio e sombra ---------- */
 .scale {
   display: grid;
   gap: var(--space-3);
@@ -177,13 +393,13 @@
 
 .scale__row {
   display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr);
+  grid-template-columns: 8rem minmax(0, 1fr);
   align-items: center;
   gap: var(--space-4);
 }
 
 .scale__bar {
-  height: var(--space-3);
+  height: var(--space-4);
   border-radius: var(--radius-xs);
   background-color: var(--color-primary);
 }
@@ -191,24 +407,82 @@
 .radius-grid,
 .shadow-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
-  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: var(--space-6);
 }
 
-.radius-box {
-  height: 5rem;
-  border: 1px solid var(--color-border-hover);
-  background-color: var(--color-fill-1);
+.radius-grid figure,
+.shadow-grid figure {
+  display: grid;
+  gap: var(--space-3);
 }
 
-.shadow-box {
-  height: 5.5rem;
+.radius-grid i {
+  height: 6.5rem;
+  background-color: var(--color-primary);
+}
+
+.shadow-grid {
+  gap: var(--space-10) var(--space-8);
+  padding-bottom: var(--space-10);
+}
+
+.shadow-grid i {
+  height: 6.5rem;
   border-radius: var(--radius-md);
-  border: 1px solid var(--color-border);
-  background-color: var(--color-surface-raised);
+  background-color: var(--color-surface);
 }
 
-/* tabelas de regra */
+.shadow-grid figcaption {
+  padding-top: var(--space-4);
+}
+
+.shadow-grid span,
+.radius-grid span {
+  display: block;
+}
+
+/* ---------- 7. Ícones ---------- */
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.25rem, 1fr));
+  gap: var(--space-6) var(--space-4);
+}
+
+.icon-grid li {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-small);
+  line-height: 1.3;
+  font-weight: var(--weight-semibold);
+  text-align: center;
+}
+
+.line-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
+  gap: var(--space-5) var(--space-3);
+}
+
+.line-icons li {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+}
+
+.line-icons .icon {
+  color: var(--color-text);
+}
+
+.story img {
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- 8. Tabelas e matrizes ---------- */
 .guide-table {
   width: 100%;
   border-collapse: collapse;
@@ -218,97 +492,117 @@
 
 .guide-table th,
 .guide-table td {
-  padding: var(--space-3) var(--space-4) var(--space-3) 0;
+  padding: var(--space-3) var(--space-5) var(--space-3) 0;
   border-bottom: 1px solid var(--color-divider);
   text-align: left;
-  vertical-align: top;
 }
 
-.guide-table th {
-  font-size: var(--text-caption);
-  font-weight: var(--weight-bold);
-  color: var(--color-text-muted);
+/* nome de classe e de token nunca quebra no meio: a tabela rola */
+.guide-table code {
   white-space: nowrap;
 }
 
+.guide-table thead th {
+  color: var(--color-text-muted);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}
+
+.guide-table tbody th,
 .guide-table td:first-child {
   font-weight: var(--weight-semibold);
 }
 
-.guide-scroll {
+.matrix {
+  border-collapse: collapse;
+}
+
+.matrix th {
+  padding: 0 var(--space-6) var(--space-3) 0;
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-muted);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.matrix tbody th {
+  padding-bottom: 0;
+}
+
+.matrix td {
+  padding: var(--space-2) var(--space-6) var(--space-2) 0;
+  white-space: nowrap;
+}
+
+.matrix .pick {
+  width: 19rem;
+}
+
+.roles th {
+  white-space: nowrap;
+}
+
+/* ---------- 9. Peças ---------- */
+.record-board {
+  display: grid;
+  justify-items: center;
+  padding-block: var(--space-16) var(--space-12);
+  overflow: clip;
+}
+
+/* na página o registro flutua ao lado da conversa; aqui fica parado no quadro */
+.record-board .record {
+  position: relative;
+  inset: auto;
+  margin: 0;
+}
+
+.guide-plans {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+
+.bar-board {
+  padding: var(--space-10) var(--space-4) 0;
+  overflow: hidden;
+}
+
+/* a barra real é fixa e só existe no celular; aqui ela aparece parada */
+.bar-board .action-bar {
+  position: static;
+  display: flex;
+  width: min(100%, 24rem);
+  margin-inline: auto;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+/* ---------- 10. Telas ---------- */
+.screens {
+  display: flex;
+  gap: var(--space-8);
+  margin-inline: calc(-1 * var(--gutter));
+  padding: var(--space-4) var(--gutter) var(--space-8);
   overflow-x: auto;
 }
 
-.guide-list {
+.screens .device {
+  --s: 0.72;
+}
+
+.screens__name {
   display: grid;
-  gap: var(--space-3);
+  margin-top: var(--space-5);
   font-size: var(--text-small);
   line-height: var(--leading-small);
 }
 
-.guide-list li {
-  padding-left: var(--space-5);
-  position: relative;
-}
-
-.guide-list li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.6em;
-  width: var(--space-2);
-  height: var(--space-2);
-  border-radius: var(--radius-full);
-  background-color: var(--color-primary);
-}
-
-.guide-pair {
-  display: grid;
-  gap: var(--space-5);
-}
-
-@media (min-width: 48rem) {
-  .guide-pair {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* matriz de estados */
-.matrix {
-  display: grid;
-  gap: var(--space-4);
-}
-
-.matrix__row {
-  display: grid;
-  grid-template-columns: 7rem repeat(var(--cols, 6), minmax(9.5rem, 1fr));
-  align-items: center;
-  gap: var(--space-4);
-}
-
-.matrix__head {
-  font-size: var(--text-caption);
-  font-weight: var(--weight-bold);
+.screens__name code {
   color: var(--color-text-muted);
 }
 
-.matrix__cell {
-  display: flex;
-  align-items: center;
-  min-height: var(--control-h);
-}
-
-.guide-examples {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-4);
-}
-
-.guide-code {
-  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
-  font-size: var(--text-caption);
-  padding: 0.1em 0.4em;
-  border-radius: var(--radius-xs);
-  background-color: var(--color-fill-1);
+@media (min-width: 75rem) {
+  .screens {
+    margin-inline: 0;
+    padding-inline: var(--space-2);
+  }
 }

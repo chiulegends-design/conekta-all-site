@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex" />
+<title>Conekta · nota da compra (textura)</title>
+<!-- Textura da nota fotografada na conversa "Uma nota da compra". Mercado fictício, sem valor fiscal.
+     Os 12 itens somam R$ 286,40, o mesmo valor da resposta e do lançamento. Curvada em nota.py. -->
+<style>
+  @font-face { font-family: "Manrope Variable"; src: url("../../assets/fonts/manrope-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; }
+  * { box-sizing: border-box; margin: 0; }
+  body { padding: 40px; background: #71809f; }
+  #nota { position: relative; width: 300px; height: 640px; overflow: hidden; padding: 22px 18px 0; background: linear-gradient(180deg, #fbfbf8, #f6f6f1); color: #23252b; font: 700 12px/19px "Consolas", "Courier New", monospace; }
+  h1 { font: 800 25px/28px "Manrope Variable", sans-serif; text-align: center; letter-spacing: -0.01em; }
+  .c { text-align: center; }
+  .l { display: flex; justify-content: space-between; gap: 8px; white-space: nowrap; }
+  hr { border: 0; border-top: 1.6px dashed #6a6d76; margin: 9px 0; }
+  .li .l { height: 23px; line-height: 23px; font-size: 13.5px; }
+  .tot { font: 800 27px/34px "Manrope Variable", sans-serif; }
+  svg { display: block; margin: 12px auto 0; }
+</style>
+</head>
+<body>
+  <div id="nota">
+    <h1>Mercado do Bairro</h1>
+    <p class="c">Compra de sábado, 31/10 às 11:02</p>
+    <hr />
+    <div class="li" id="itens"></div>
+    <hr />
+    <p class="l"><span>Itens</span><span id="qtd"></span></p>
+    <p class="l tot"><span>Total</span><span id="total"></span></p>
+    <p class="l"><span>Cartão de débito</span><span id="pago"></span></p>
+    <hr />
+    <p class="c">Sem valor fiscal</p>
+    <svg id="barras" width="236" height="40" viewBox="0 0 236 40" preserveAspectRatio="none" fill="#23252b"></svg>
+  </div>
+<script>
+  const itens = [["Arroz 5 kg", 28.9], ["Feijão 1 kg x2", 17.8], ["Café 500 g", 21.9], ["Leite 1 L x12", 68.4], ["Frango 1,2 kg", 26.3], ["Ovos 30 un", 24.9], ["Banana 1,5 kg", 8.9], ["Tomate 1 kg", 9.8], ["Alface x2", 7], ["Pão de forma", 12.5], ["Sabão em pó 2 kg", 34.9], ["Queijo 400 g", 25.1]];
+  const real = (v) => v.toFixed(2).replace(".", ",");
+  document.getElementById("itens").innerHTML = itens.map(([n, v]) => `<p class="l"><span>${n}</span><span>${real(v)}</span></p>`).join("");
+  const soma = itens.reduce((s, [, v]) => s + v, 0);
+  document.getElementById("qtd").textContent = itens.length;
+  document.getElementById("total").textContent = "R$ " + real(soma);
+  document.getElementById("pago").textContent = real(soma);
+  let x = 0, b = "", s = 7; const prox = () => (s = (s * 73 + 41) % 251);
+  while (x < 236) { const w = 1.4 + (prox() % 4) * 1.1; b += `<rect x="${x.toFixed(1)}" width="${w.toFixed(1)}" height="40"/>`; x += w + 1.5 + (prox() % 3) * 1.2; }
+  document.getElementById("barras").innerHTML = b;
+</script>
+</body>
+</html>
