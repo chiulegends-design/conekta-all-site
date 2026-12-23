@@ -1,30 +1,24 @@
 /* ==========================================================================
    Conekta_All · landing.css
-   Composição da página de apresentação: só grades e posições.
-   Nenhum valor novo aqui; cor, tamanho e raio vêm de tokens.css.
+   Composição da página de apresentação e das suas demonstrações.
+
+   Índice: abertura · mapa do dia · juntar aplicativos · por dentro (leque)
+           WhatsApp · 15 IAs · família · planos · perguntas · fechamento
+
+   Movimento: só transform e opacity. As posições das demonstrações chegam por
+   variáveis (--x, --y, --dx...), escritas no HTML como dado ou pelo main.js.
    ========================================================================== */
 
-/* ---------- Primeira dobra ---------- */
+/* ---------- Abertura ---------- */
 .hero {
   position: relative;
-  padding-block: var(--space-10) var(--section-y);
   overflow: clip;
 }
 
-/* brilho azul atrás do aparelho: gradiente estático, não anima */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(60% 45% at 50% 78%, var(--color-halo), transparent 70%);
-  pointer-events: none;
-}
-
 .hero__grid {
-  position: relative;
   display: grid;
-  gap: var(--space-12);
-  align-items: center;
+  gap: var(--space-10);
+  padding-top: var(--space-8);
 }
 
 .hero__copy {
@@ -37,14 +31,15 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-3) var(--space-6);
+  gap: var(--space-2) var(--space-6);
 }
 
-.hero__visual,
-.feature__visual {
+/* o aparelho entra por trás do mapa: a altura visível é fixa e o mapa, opaco, cobre o resto */
+.hero__phone {
   display: grid;
   justify-items: center;
-  gap: var(--space-4);
+  align-items: start;
+  height: 24rem;
 }
 
 @media (max-width: 29.99rem) {
@@ -54,129 +49,1262 @@
 }
 
 @media (min-width: 62rem) {
-  .hero {
-    padding-top: var(--space-16);
-  }
-
-  .hero::before {
-    background: radial-gradient(34rem 30rem at 78% 46%, var(--color-halo), transparent 70%);
-  }
-
   .hero__grid {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    grid-template-columns: minmax(0, 1fr) var(--width-device);
     gap: var(--space-16);
+    align-items: end;
+    padding-top: var(--space-6);
+  }
+
+  .hero__copy {
+    align-self: center;
+    padding-bottom: var(--space-8);
+  }
+
+  .hero__phone {
+    height: 28.5rem;
   }
 }
 
-/* ---------- Pilares (4 cartões) ---------- */
-.pillars {
-  display: grid;
-  gap: var(--space-4);
-}
-
-@media (min-width: 40rem) {
-  .pillars {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (min-width: 80rem) {
+  .hero__grid {
+    padding-right: calc(var(--gutter) + var(--space-16));
   }
 }
 
-@media (min-width: 62rem) {
-  .pillars {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+/* ---------- Mapa do dia ---------- */
+.daymap {
+  position: relative;
+  z-index: 1;
+  background-color: var(--color-surface);
+}
+
+.daymap__viewport {
+  position: relative;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.js .daymap__viewport {
+  overflow: clip;
+  touch-action: pan-y;
+}
+
+.daymap__track {
+  position: relative;
+  width: max(100%, var(--width-map));
+  height: var(--height-map);
+}
+
+/* no celular o mapa desliza por baixo do ponteiro, que fica no meio da tela; os nomes ficam parados */
+@media (max-width: 89.99rem) {
+  .js .daymap__track {
+    transform: translateX(clamp(100vw - var(--width-map), 50vw - var(--now-x, 0) * var(--width-map) / 100, 0px));
+    transition: transform var(--dur-slow) var(--ease-out);
   }
 }
 
-/* ---------- Linha de recurso: texto + aparelho ---------- */
-.features {
-  display: grid;
-  gap: var(--space-20);
+.daymap__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-width: 10;
+  stroke-linejoin: round;
 }
 
-.feature {
-  display: grid;
-  gap: var(--space-10);
-  align-items: center;
+.daymap__lines path {
+  stroke: var(--person);
+  vector-effect: non-scaling-stroke;
+  transition: opacity var(--dur-fast) var(--ease-out);
 }
 
-.feature__copy {
+.daymap__lines .is-dim {
+  opacity: 0.2;
+}
+
+/* entrada: uma cortina da cor do mapa corre para a direita e o dia se desenha, uma única vez */
+.daymap__track::after {
+  content: "";
+  position: absolute;
+  inset: 0 -2px 0 0;
+  background-color: var(--color-surface);
+  transform: scaleX(0);
+  transform-origin: right;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .daymap__track::after {
+    animation: draw-day var(--dur-draw) var(--ease-in-out) var(--dur-quick) backwards;
+  }
+}
+
+@keyframes draw-day {
+  from {
+    transform: none;
+  }
+}
+
+/* nome da pessoa: um toque mostra só o dia dela, outro volta à família toda */
+.daymap__name {
+  position: absolute;
+  z-index: 1;
+  left: var(--gutter);
+  top: calc(var(--y) * 1px);
+  padding: calc(var(--space-1) - 2px) calc(var(--space-3) - 2px);
+  border: 2px solid var(--person);
+  border-radius: var(--radius-full);
+  background-color: var(--person);
+  color: var(--person-ink);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  font-weight: var(--weight-extrabold);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+/* área de toque de pelo menos 44px em volta do nome */
+.daymap__name::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--space-3)) calc(-1 * var(--space-2));
+}
+
+.daymap__name:hover {
+  border-color: var(--color-white);
+}
+
+.has-person .daymap__name[aria-pressed="false"] {
+  background-color: var(--color-surface);
+  color: var(--person);
+}
+
+html:not(.js) .daymap__name,
+html:not(.js) .stop__btn,
+html:not(.js) .switch {
+  pointer-events: none;
+}
+
+html:not(.js) .daymap__hint {
+  display: none;
+}
+
+/* ponteiro: a hora de agora */
+.daymap__needle {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  pointer-events: none;
+  transform: translateX(calc(var(--now-x, 0) * 1%));
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.daymap__needle::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -1px;
+  width: 2px;
+  background-color: var(--color-text);
+  opacity: 0.55;
+}
+
+html:not(.js) .daymap__needle {
+  display: none;
+}
+
+/* parada */
+.stop {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1px);
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    visibility 0s;
+}
+
+/* fora do dia da pessoa escolhida */
+.stop.is-out {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    visibility 0s linear var(--dur-fast);
+}
+
+.stop__btn {
+  display: block;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* área de toque de pelo menos 44px em volta da marca */
+.stop__btn::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--space-6)) auto auto calc(-1 * var(--space-6));
+  width: var(--space-12);
+  height: calc(var(--span, 0) * 1px + var(--space-12));
+}
+
+.stop__dot {
+  position: absolute;
+  left: -11px;
+  top: -11px;
+  width: 22px;
+  height: calc(var(--span, 0) * 1px + 22px);
+  border: 4px solid var(--color-ink);
+  border-radius: var(--radius-full);
+  background-color: var(--color-white);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.stop__btn:focus-visible {
+  outline: none;
+}
+
+.stop__btn:focus-visible .stop__dot {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.stop__label {
+  position: absolute;
+  left: -11px;
+  top: calc(var(--span, 0) * 1px + 16px);
+  width: max-content;
+  max-width: 7.25rem;
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  font-size: var(--text-caption);
+  line-height: 1.2;
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.stop__label strong {
+  display: block;
+  font-weight: var(--weight-extrabold);
+  font-variant-numeric: tabular-nums;
+}
+
+.stop--above .stop__label {
+  top: auto;
+  bottom: 16px;
+}
+
+.stop__btn:hover .stop__label {
+  background-color: var(--color-tint-hover);
+}
+
+.stop__btn[aria-current="true"] .stop__dot {
+  background-color: var(--color-primary);
+}
+
+.stop__btn[aria-current="true"] .stop__label {
+  background-color: var(--color-white);
+  color: var(--color-ink);
+}
+
+.daymap__bar {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-5);
-  max-width: var(--width-prose);
-}
-
-.feature__copy p {
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  padding-block: var(--space-4) var(--space-6);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
   color: var(--color-text-muted);
 }
 
-.feature__block {
+.daymap__bar p {
+  max-width: 56rem;
+}
+
+.daymap__controls {
+  display: flex;
+  gap: var(--space-2);
+}
+
+html:not(.js) .daymap__controls {
+  display: none;
+}
+
+/* ---------- Juntar aplicativos ---------- */
+.gather {
+  display: grid;
+  gap: var(--space-12);
+  align-items: center;
+}
+
+.gather__copy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-3);
+  gap: var(--space-6);
 }
 
-.feature__block + .feature__block {
-  padding-top: var(--space-6);
-  border-top: 1px solid var(--color-divider);
+.gather__copy p {
+  max-width: var(--width-prose);
+  color: var(--color-text-muted);
+}
+
+html:not(.js) .gather .seg {
+  display: none;
+}
+
+.tiles {
+  --loose: 0.42%;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  width: min(100%, 34rem);
+  margin-inline: auto;
+  padding: var(--space-3);
+}
+
+/* a placa de um só aplicativo: aparece quando tudo se junta */
+.tiles::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-device);
+  background-color: var(--color-surface);
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+}
+
+.tiles.is-loose::before {
+  opacity: 0;
+  transform: scale(0.86);
+}
+
+/* abaixo de 390px, três por linha: o nome cabe com folga dentro do bloco */
+@media (max-width: 24.37rem) {
+  .tiles {
+    --loose: 0%;   /* só giram: com três por linha, deslocar cobriria o vizinho */
+    gap: var(--space-4);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.tile {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-2);
+  aspect-ratio: 1;
+  border-radius: 26%;
+  background-color: var(--tile, var(--color-brand-blue));
+  color: var(--tile-ink, var(--color-white));
+  font-size: clamp(0.6875rem, 0.45rem + 0.9vw, 0.875rem);
+  line-height: var(--leading-tight);
+  font-weight: var(--weight-bold);
+  text-align: center;
+  transition: transform var(--dur-slow) var(--ease-out);
+  transition-delay: calc(var(--i) * 25ms);
+}
+
+.tile .icon {
+  width: 34%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+/* a cobrança de cada assinatura solta: some quando tudo se junta */
+.tile__bill {
+  position: absolute;
+  top: calc(-1 * var(--space-2));
+  right: calc(-1 * var(--space-2));
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-alert);
+  color: var(--color-white);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-extrabold);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.tile--gold { --tile: var(--color-brand-gold); --tile-ink: var(--color-ink); }
+.tile--mint { --tile: var(--color-brand-mint); --tile-ink: var(--color-ink); }
+.tile--coral { --tile: var(--color-brand-coral); --tile-ink: var(--color-ink); }
+.tile--night { --tile: var(--color-ink); }
+.tile--ice { --tile: var(--color-brand-ice); --tile-ink: var(--color-ink); }
+
+.tile--brand .brand__mark {
+  width: 48%;
+  height: auto;
+}
+
+/* --loose regula o quanto os blocos se espalham: menos no celular, para não sair da tela */
+.tiles.is-loose .tile {
+  transform: translate(calc(var(--dx) * var(--loose)), calc(var(--dy) * var(--loose))) rotate(calc(var(--r) * 1deg));
+}
+
+.tiles.is-loose .tile__bill {
+  opacity: 1;
+  transform: none;
+}
+
+.tiles.is-loose .tile--brand {
+  transform: scale(0);
 }
 
 @media (min-width: 62rem) {
-  .feature {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-16);
+  .gather {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: var(--space-20);
   }
 
-  .feature--reverse .feature__visual {
-    order: -1;
+  .tiles {
+    --loose: 0.6%;
+    gap: var(--space-3);
+    padding: var(--space-5);
   }
 }
 
-/* ---------- Trio (recortes de tela) ---------- */
-.trio {
+@media (min-width: 88rem) {
+  .tiles {
+    --loose: 1%;
+  }
+}
+
+/* ---------- Por dentro: leque de telas ---------- */
+/* posição no leque: não herda, para a troca não recalcular tudo o que há dentro das oito telas */
+@property --o {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.inside {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: var(--space-8);
+  overflow-x: clip;
+}
+
+.inside__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.inside__tabs {
+  display: flex;
+  gap: var(--space-1);
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+html:not(.js) .inside__tabs {
+  display: none;
+}
+
+.inside__tab {
+  flex: none;
+  min-height: var(--control-h-sm);
+  padding: var(--space-1) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  line-height: var(--leading-tight);
+  font-weight: var(--weight-bold);
+  text-align: left;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.inside__tab:hover {
+  color: var(--color-text);
+}
+
+.inside__tab[aria-selected="true"] {
+  background-color: var(--color-text);
+  color: var(--color-ground);
+}
+
+.inside__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  max-width: var(--width-prose);
+}
+
+.inside__text p {
+  color: var(--color-text-muted);
+}
+
+/* palco: sem JS, uma fila que rola; com JS, um leque com a tela escolhida na frente */
+.fan {
+  display: flex;
   gap: var(--space-5);
+  overflow-x: auto;
+  padding-block: var(--space-4);
 }
 
-.trio .card {
+.fan .device {
+  --device-frame: var(--color-frame);
+}
+
+.js .fan {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+/* véu: escurece quem está atrás sem deixar um aparelho aparecer através do outro */
+.js .fan .device::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--color-ground);
+  opacity: 0.8;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.js .fan .device[data-offset="1"]::after,
+.js .fan .device[data-offset="-1"]::after {
+  opacity: 0.5;
+}
+
+.js .fan .device[data-offset="0"]::after {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.js .fan .device {
+  grid-area: 1 / 1;
+  cursor: pointer;
+  transform: translateX(calc(var(--o) * 62%)) scale(0.6);
+  opacity: 0;
+  visibility: hidden;
+  z-index: 0;
+  transition:
+    transform var(--dur-slow) var(--ease-out),
+    opacity var(--dur-slow) var(--ease-out),
+    visibility 0s linear var(--dur-slow);
+}
+
+.js .fan .device[data-offset="2"],
+.js .fan .device[data-offset="-2"],
+.js .fan .device[data-offset="1"],
+.js .fan .device[data-offset="-1"],
+.js .fan .device[data-offset="0"] {
+  visibility: visible;
+  transition:
+    transform var(--dur-slow) var(--ease-out),
+    opacity var(--dur-slow) var(--ease-out),
+    visibility 0s;
+}
+
+.js .fan .device[data-offset="2"],
+.js .fan .device[data-offset="-2"] {
+  transform: translateX(calc(var(--o) * 46%)) rotate(calc(var(--o) * 5deg)) scale(0.76);
+  opacity: 1;
+  z-index: 1;
+}
+
+.js .fan .device[data-offset="1"],
+.js .fan .device[data-offset="-1"] {
+  transform: translateX(calc(var(--o) * 56%)) rotate(calc(var(--o) * 5deg)) scale(0.88);
+  opacity: 1;
+  z-index: 2;
+}
+
+.js .fan .device[data-offset="0"] {
+  transform: none;
+  opacity: 1;
+  z-index: 3;
+  cursor: default;
+}
+
+@media (min-width: 62rem) {
+  .inside {
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    gap: var(--space-8);
+    align-items: center;
+  }
+
+  /* o leque fica à direita e abre conforme sobra largura: nunca passa por cima do texto */
+  .fan {
+    --far: clamp(6.625rem, 6.625rem + (100vw - 64rem) * 0.09, 9rem);
+    padding-left: 7.5rem;
+  }
+
+  .js .fan .device[data-offset="2"],
+  .js .fan .device[data-offset="-2"] {
+    transform: translateX(calc(var(--o) * var(--far))) rotate(calc(var(--o) * 5deg)) scale(0.76);
+  }
+
+  .inside__tabs {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-inline: calc(-1 * var(--space-4));
+    padding-inline: 0;
+  }
+
+  .inside__tab {
+    font-size: var(--text-title-lg);
+  }
+}
+
+@media (min-width: 80rem) {
+  .inside {
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  }
+
+  .fan {
+    padding-left: var(--space-16);
+  }
+}
+
+/* ---------- WhatsApp ---------- */
+.talk {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.talk .talk__ask {
+  font-family: var(--font-display);
+  font-size: var(--text-title-lg);
+  line-height: var(--leading-title-lg);
+  font-weight: var(--weight-extrabold);
+  color: var(--color-text);
+}
+
+.talk__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+}
+
+.talk__copy p {
+  color: var(--color-text-muted);
+  max-width: var(--width-prose);
+}
+
+.talk__foot {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+}
+
+.talk__pick {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 26rem;
+}
+
+html:not(.js) .talk__ask,
+html:not(.js) .talk__pick {
+  display: none;
+}
+
+.pick {
+  display: flex;
+  align-items: center;
   gap: var(--space-3);
+  min-height: var(--space-16);
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  font-weight: var(--weight-bold);
+  text-align: left;
+  line-height: var(--leading-tight);
+  cursor: pointer;
 }
 
-.trio .fragment {
+.pick:hover {
+  background-color: var(--color-tint-hover);
+}
+
+.pick[aria-selected="true"] {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.talk__stage {
+  display: grid;
+  gap: var(--space-6);
+  justify-items: center;
+}
+
+.talk__stage .device__screen {
+  height: 27rem;
+}
+
+.talk__stage .chat__scene {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+}
+
+.talk__stage .chat .swap {
+  flex: 1;
+}
+
+/* a saudação fica no alto; o resto da conversa, embaixo */
+.chat__hello {
+  margin-bottom: auto;
+}
+
+/* botão de verdade dentro da conversa */
+.chat__confirm {
+  width: 100%;
+  min-height: var(--control-h-sm);
+  margin-top: var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.chat__confirm:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.chat__confirm:disabled {
+  background-color: var(--color-success-bg);
+  color: var(--color-success-text);
+  cursor: default;
+}
+
+html:not(.js) .chat__confirm {
+  display: none;
+}
+
+/* o que ficou guardado: quatro lugares fixos, que se preenchem */
+.kept {
+  width: 100%;
+  max-width: 26rem;
+}
+
+.kept__title {
   margin-bottom: var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--text-title-lg);
+  line-height: var(--leading-title-lg);
+  font-weight: var(--weight-extrabold);
+}
+
+.kept__list {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.kept__slot {
+  position: relative;
+  display: grid;
+  min-height: 4.75rem;
+  border: 2px dashed var(--color-border-hover);
+  border-radius: var(--radius-md);
+}
+
+.kept__slot > * {
+  grid-area: 1 / 1;
+}
+
+.kept__wait {
+  align-self: center;
+  padding-inline: var(--space-4);
+  font-size: var(--text-small);
+  color: var(--color-text-muted);
+}
+
+.kept__item {
+  display: grid;
+  grid-template-columns: var(--space-10) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  margin: -2px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  transition:
+    opacity var(--dur-medium) var(--ease-out),
+    transform var(--dur-medium) var(--ease-out);
+}
+
+.kept__item small {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  opacity: 0.8;
+}
+
+.kept__item .icon {
+  color: var(--color-brand-mint);
+}
+
+.js .kept__slot:not(.is-filled) .kept__item {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(calc(-1 * var(--space-8)));
+}
+
+.is-filled .kept__wait,
+html:not(.js) .kept__wait {
+  visibility: hidden;
+}
+
+@media (min-width: 48rem) {
+  .talk__stage {
+    grid-template-columns: var(--width-device) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-8);
+  }
+}
+
+/* telas médias: as quatro opções em uma linha, logo acima do aparelho */
+@media (min-width: 48rem) and (max-width: 74.99rem) {
+  .talk__pick {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: none;
+  }
+
+  .kept {
+    max-width: none;
+  }
+}
+
+@media (min-width: 75rem) {
+  .talk {
+    grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    gap: var(--space-6) var(--space-16);
+  }
+
+  .talk > .text-headline {
+    grid-column: 1 / -1;
+    margin-bottom: var(--space-6);
+  }
+
+  .talk__stage {
+    grid-area: 2 / 2 / span 2 / auto;
+    gap: var(--space-12);
+  }
+
+  .kept {
+    max-width: none;
+  }
+}
+
+/* ---------- As 15 IAs: índice em letra grande ---------- */
+.ais {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.ais__copy {
+  display: grid;
+  gap: var(--space-10);
+}
+
+.ais__note {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  max-width: var(--width-prose);
+}
+
+.ais__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.ais__head .tile {
+  width: 4.5rem;
+  flex: none;
+}
+
+.ais__head .icon {
+  width: 46%;
+}
+
+.ais__names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-inline: calc(-1 * var(--space-3));
+}
+
+html:not(.js) .ais__names {
+  display: none;
+}
+
+.ais__name {
+  min-height: var(--control-h-sm);
+  padding: var(--space-1) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 0.9rem + 2vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: var(--tracking-headline);
+  font-weight: var(--weight-extrabold);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.ais__name:hover {
+  color: var(--color-accent-text);
+}
+
+.ais__name[aria-selected="true"] {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.ais__panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-6);
+  border-radius: var(--radius-xl);
+}
+
+/* ida e volta: duas paradas ligadas pela mesma linha do mapa */
+.route {
+  position: relative;
+  display: grid;
+  gap: var(--space-10);
+  padding-left: var(--space-12);
+}
+
+/* a linha vai do centro da primeira parada ao centro da segunda */
+.route > li:first-child::after {
+  content: "";
+  position: absolute;
+  top: 13px;
+  bottom: calc(-1 * var(--space-10) - 13px);
+  left: calc(-1 * var(--space-12) + 9px);
+  width: 8px;
+  background-color: var(--color-brand-gold);
+}
+
+.route > li {
+  position: relative;
+}
+
+.route > li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(-1 * var(--space-12));
+  z-index: 1;
+  width: 26px;
+  height: 26px;
+  border: 5px solid var(--color-ink);
+  border-radius: var(--radius-full);
+  background-color: var(--color-white);
+}
+
+.route span {
+  display: block;
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  color: var(--color-text-muted);
+}
+
+.route strong {
+  display: block;
+  margin-top: var(--space-1);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+  line-height: var(--leading-title-lg);
+  font-weight: var(--weight-extrabold);
+  text-wrap: balance;
+}
+
+/* o que volta: linhas de nome e valor, como no aplicativo */
+.sample {
+  margin-top: var(--space-4);
+  padding: var(--space-1) var(--space-4);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+}
+
+.sample li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sample li + li {
+  border-top: 1px solid var(--color-divider);
+}
+
+.sample b {
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+}
+
+@media (min-width: 62rem) {
+  .ais {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+    gap: var(--space-10) var(--space-16);
+  }
+
+  .ais__note {
+    grid-column: 1 / -1;
+  }
+
+  .ais__panel {
+    padding: var(--space-10);
+  }
+}
+
+/* telas médias: a lista de nomes é alta; a ficha acompanha a rolagem em vez de esticar */
+@media (min-width: 62rem) and (max-width: 79.99rem) {
+  .js .ais > .swap {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-6));
+    align-self: start;
+  }
+}
+
+/* sem JS, as 15 fichas aparecem lado a lado */
+html:not(.js) .ais {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+html:not(.js) .ais > .swap {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+}
+
+/* ---------- Família: quem vê o quê ---------- */
+.share {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(84%, 19.5rem);   /* sobra um pedaço do próximo cartão: convida a deslizar */
+  gap: var(--space-4);
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  scroll-padding-inline: var(--gutter);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+@media (min-width: 62rem) {
+  .share {
+    grid-auto-columns: minmax(0, 1fr);
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+}
+
+.share__person {
+  scroll-snap-align: start;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}
+
+.share__head {
+  padding: var(--space-6) var(--space-5) var(--space-5);
+  background-color: var(--person);
+  color: var(--person-ink);
+}
+
+.share__head h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-title-lg);
+  line-height: var(--leading-title-lg);
+  font-weight: var(--weight-extrabold);
+}
+
+.share__list li + li {
+  border-top: 1px solid var(--color-divider);
+}
+
+.share__list .switch:focus-visible {
+  outline-offset: -4px;
+}
+
+.promises {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.promises h3 {
+  margin-bottom: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-title-lg);
+  line-height: var(--leading-title-lg);
+  font-weight: var(--weight-extrabold);
+}
+
+.promises p {
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 48rem) {
+  .promises {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-10) var(--space-16);
+  }
 }
 
 /* ---------- Planos ---------- */
 .plans-more {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: var(--space-1) var(--space-8);
 }
 
-/* ---------- Privacidade ---------- */
-.privacy-grid {
+.refund {
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-3) var(--space-10);
+  align-items: center;
+  padding: var(--space-8) var(--space-6);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-brand-gold);
+  color: var(--color-ink);
+}
+
+.refund .link {
+  color: inherit;
+}
+
+.refund__days {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 2rem + 6vw, 6.5rem);
+  line-height: 0.9;
+  letter-spacing: var(--tracking-display);
+  font-weight: var(--weight-extrabold);
+  white-space: nowrap;
 }
 
 @media (min-width: 48rem) {
-  .privacy-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .refund {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: var(--space-8) var(--space-10);
   }
 }
 
+/* ---------- Perguntas ---------- */
+.ask {
+  display: grid;
+  gap: var(--space-8);
+}
+
+@media (min-width: 62rem) {
+  .ask {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: var(--space-20);
+    align-items: start;
+  }
+}
+
+/* ---------- Fechamento: as quatro linhas chegam ao mesmo botão ---------- */
+.closing {
+  position: relative;
+  overflow: clip;
+  padding-top: var(--section-y);
+}
+
+.closing__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  text-align: center;
+}
+
+.closing__copy .text-display {
+  max-width: 14em;
+}
+
+.closing__line {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 17rem;
+}
+
+.closing__line .daymap__lines {
+  stroke-width: 10;
+}
+
+.closing__line .btn {
+  position: relative;
+}
+
+.closing .proof {
+  padding-bottom: var(--space-12);
+}
+
 /* ---------- Ajustes de ritmo ---------- */
+/* respiro usado quando o main.js mostra a resposta a um toque (cabeçalho em cima, barra de ação embaixo) */
+.ais__panel,
+.talk__stage .device,
+.kept__slot {
+  scroll-margin-block: calc(var(--header-h) + var(--space-4)) var(--space-6);
+}
+
+@media (max-width: 47.99rem) {
+  .ais__panel,
+  .talk__stage .device,
+  .kept__slot {
+    scroll-margin-bottom: calc(var(--control-h-sm) + var(--space-12));
+  }
+}
+
 .section--flush-top {
   padding-top: 0;
 }
 
-.closing {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-6);
-  text-align: center;
+.caption {
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  color: var(--color-text-muted);
 }

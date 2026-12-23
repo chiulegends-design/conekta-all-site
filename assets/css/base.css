@@ -5,21 +5,11 @@
    ========================================================================== */
 
 @font-face {
-  font-family: "Fraunces Variable";
+  font-family: "Gabarito Variable";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400 900;
   font-display: swap;
-  src: url("../fonts/fraunces-latin-opsz-normal.woff2") format("woff2-variations");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Fraunces Variable";
-  font-style: italic;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("../fonts/fraunces-latin-opsz-italic.woff2") format("woff2-variations");
+  src: url("../fonts/gabarito-latin-wght-normal.woff2") format("woff2-variations");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -120,8 +110,7 @@ p {
   font-size: var(--text-display);
   line-height: var(--leading-display);
   letter-spacing: var(--tracking-display);
-  font-weight: var(--weight-medium);
-  font-optical-sizing: auto;
+  font-weight: var(--weight-extrabold);
 }
 
 .text-headline {
@@ -129,8 +118,7 @@ p {
   font-size: var(--text-headline);
   line-height: var(--leading-headline);
   letter-spacing: var(--tracking-headline);
-  font-weight: var(--weight-medium);
-  font-optical-sizing: auto;
+  font-weight: var(--weight-extrabold);
 }
 
 .text-title-lg {
@@ -138,7 +126,7 @@ p {
   font-size: var(--text-title-lg);
   line-height: var(--leading-title-lg);
   letter-spacing: var(--tracking-headline);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-extrabold);
 }
 
 .text-title {
@@ -170,21 +158,6 @@ p {
   color: var(--color-accent-text);
 }
 
-/* palavra em destaque dentro de um título: itálico da serifada + cor de acento */
-.text-emphasis {
-  font-style: italic;
-  color: var(--color-accent-text);
-}
-
-.eyebrow {
-  font-size: var(--text-eyebrow);
-  line-height: var(--leading-eyebrow);
-  letter-spacing: var(--tracking-eyebrow);
-  font-weight: var(--weight-bold);
-  text-transform: uppercase;
-  color: var(--color-accent-text);
-}
-
 .num {
   font-variant-numeric: tabular-nums;
 }
@@ -199,10 +172,6 @@ p {
 
 .section {
   padding-block: var(--section-y);
-}
-
-.section--surface {
-  background-color: var(--color-surface);
 }
 
 /* pilha vertical: o espaço entre os filhos vem de --stack */
@@ -258,29 +227,44 @@ p {
   transform: translateY(0);
 }
 
-/* ---------- Revelar ao rolar (só com JS ligado e movimento permitido) ---------- */
-.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(var(--space-4));
-  transition:
-    opacity var(--dur-slow) var(--ease-out),
-    transform var(--dur-slow) var(--ease-out);
+/* ---------- Troca: vários painéis no mesmo lugar ----------
+   Com JS, todos ocupam a mesma célula (a altura é a do maior: nada pula) e só o .is-active aparece.
+   Sem JS, aparecem todos, um depois do outro. */
+.swap {
+  display: grid;
+  gap: var(--space-6);
 }
 
-.js [data-reveal].is-visible {
+.js .swap {
+  gap: 0;
+}
+
+.js .swap > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    visibility 0s linear var(--dur-fast);
+}
+
+.js .swap > .is-active {
   opacity: 1;
-  transform: none;
+  visibility: visible;
+  transition:
+    opacity var(--dur-medium) var(--ease-out),
+    visibility 0s;
+}
+
+/* sem JS, só o primeiro painel (usado onde o resto já está escrito ao lado) */
+html:not(.js) .swap--first > :not(:first-child) {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .js [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
 
   *,

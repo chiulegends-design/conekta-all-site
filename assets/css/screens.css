@@ -1,6 +1,6 @@
 /* ==========================================================================
    Conekta_All · screens.css
-   Kit das telas ilustrativas do aplicativo (dentro de .device ou .fragment).
+   Kit das telas ilustrativas do aplicativo (dentro de .device).
    Vive no contexto data-surface="app" e usa os mesmos papéis de cor.
    São ilustrações: o bloco inteiro é uma imagem para leitores de tela
    (role="img" + aria-label no .device, aria-hidden no conteúdo).
@@ -47,8 +47,14 @@
   flex-direction: column;
   gap: var(--space-3);
   min-height: 0;
-  padding: var(--space-4) var(--space-3);
+  padding: var(--space-4) var(--space-3) var(--space-3);
   overflow: hidden;
+}
+
+@media (max-width: 21.99rem) {
+  .app-body {
+    gap: var(--space-2);
+  }
 }
 
 .app-group {
@@ -58,16 +64,15 @@
 }
 
 .app-label {
-  font-size: var(--text-micro);
-  line-height: var(--leading-micro);
-  letter-spacing: var(--tracking-eyebrow);
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
   font-weight: var(--weight-bold);
-  text-transform: uppercase;
   color: var(--color-text-muted);
 }
 
 .app-h1 {
-  font-size: var(--text-title-lg);
+  font-family: var(--font-display);
+  font-size: 1.5rem;   /* fixo: a tela não cresce com a janela */
   line-height: var(--leading-tight);
   font-weight: var(--weight-bold);
 }
@@ -112,8 +117,7 @@
 }
 
 .app-quote {
-  font-family: var(--font-display);
-  font-style: italic;
+  font-weight: var(--weight-semibold);
   font-size: var(--text-small);
   line-height: var(--leading-small);
 }
@@ -275,7 +279,8 @@
 }
 
 .app-figure {
-  font-size: var(--text-title-lg);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
   line-height: var(--leading-tight);
   font-weight: var(--weight-bold);
   font-variant-numeric: tabular-nums;
@@ -459,9 +464,9 @@
 
 .wx__temp {
   font-family: var(--font-display);
-  font-size: var(--text-display);
+  font-size: 4rem;
   line-height: 1;
-  font-weight: var(--weight-regular);
+  font-weight: var(--weight-extrabold);
   font-variant-numeric: lining-nums;
 }
 
@@ -504,15 +509,16 @@
 .sos {
   display: grid;
   place-items: center;
-  width: var(--space-20);
-  height: var(--space-20);
-  margin-inline: auto;
+  width: 9rem;
+  height: 9rem;
+  margin: var(--space-6) auto;
   border-radius: var(--radius-full);
   background-color: var(--color-danger);
   color: var(--color-surface);
-  font-size: var(--text-title);
+  font-family: var(--font-display);
+  font-size: 2.75rem;
   font-weight: var(--weight-extrabold);
-  box-shadow: 0 0 0 var(--space-2) var(--color-danger-bg);
+  box-shadow: 0 0 0 var(--space-4) var(--color-danger-bg);
 }
 
 .app-grid-3 {
@@ -522,22 +528,81 @@
   text-align: center;
 }
 
-/* ---------- Recorte de tela dentro de cartão ---------- */
-.fragment {
-  position: relative;
+/* ---------- Agora (tela da abertura: muda com a parada do mapa) ---------- */
+.now {
   display: flex;
   flex-direction: column;
-  height: var(--height-fragment);
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  gap: var(--space-3);
 }
 
-.fragment::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: var(--space-10);
-  background: linear-gradient(to bottom, transparent, var(--color-ground));
-  pointer-events: none;
+.now__card {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-brand-blue);
+  color: var(--color-white);
+}
+
+.now__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.now__time {
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+  font-weight: var(--weight-extrabold);
+  font-variant-numeric: tabular-nums;
+}
+
+.now__title {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  line-height: var(--leading-title-lg);
+  font-weight: var(--weight-bold);
+}
+
+.now__who {
+  font-size: var(--text-micro);
+  line-height: var(--leading-micro);
+  color: var(--color-brand-ice);
+}
+
+.now .avatars .avatar {
+  box-shadow: 0 0 0 2px var(--color-surface);
+}
+
+.now__card .avatars .avatar {
+  width: 1.75rem;
+  height: 1.75rem;
+  box-shadow: 0 0 0 2px var(--color-brand-blue);
+}
+
+/* prato e nota: desenhos simples do que a pessoa fotografou */
+.shot {
+  width: var(--space-16);
+  height: var(--space-16);
+  flex: none;
+  border-radius: var(--radius-sm);
+}
+
+.app-shot {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* ---------- Números grandes (treino) ---------- */
+.app-timer {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+  font-weight: var(--weight-extrabold);
+  font-variant-numeric: tabular-nums;
 }

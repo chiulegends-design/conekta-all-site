@@ -3,43 +3,45 @@
    Fonte única de valores do design system.
 
    Regra: componentes e páginas usam SOMENTE os papéis (--color-*, --text-*,
-   --space-*, --radius-*, --dur-*). A paleta bruta (--navy-*, --gold-*, ...)
+   --space-*, --radius-*, --dur-*). A paleta bruta (--blue-*, --gold-*, ...)
    existe só para alimentar os papéis e nunca aparece em um componente.
 
-   Três contextos de superfície, trocados com o atributo data-surface:
-     (padrão)              noite  · fundo azul-marinho, texto gelo, ação em ouro
-     data-surface="paper"  papel  · fundo marfim, texto marinho, ação em marinho
+   Cinco contextos de superfície, trocados com o atributo data-surface:
+     (padrão)              noite  · azul profundo, ação em ouro (por dentro, rodapé)
+     data-surface="blue"   azul   · cobalto da marca, ação em ouro (abertura, família, fechamento)
+     data-surface="mint"   menta  · verde da marca, ação em azul profundo (WhatsApp)
+     data-surface="light"  gelo   · claro, ação em cobalto (aplicativos, IAs, planos, perguntas)
      data-surface="app"    app    · interface clara do produto dentro das telas
    ========================================================================== */
 
 :root {
   /* ---------- 1. Paleta bruta (não usar direto em componentes) ---------- */
-  --navy-950: #050a14;
-  --navy-900: #0a1322;
-  --navy-850: #0e1a2e;
-  --navy-800: #13223a;
-  --navy-700: #1c2f4d;
-  --navy-600: #2a4168;
+  --blue-950: #060d2e;
+  --blue-900: #0b1547;
+  --blue-850: #101c5c;
+  --blue-800: #16267a;
+  --blue-700: #1531bd;
+  --blue-600: #1a3fe0;   /* cobalto da marca */
+  --blue-500: #3d61f2;
 
-  --ice-50: #f3f6fb;
-  --ice-200: #c9d4e5;
-  --ice-300: #a8b5ca;
-  --ice-400: #7f8ca3;
-  --ice-500: #5d6a81;
+  --ice-50: #f7f9ff;
+  --ice-100: #ebf0ff;
+  --ice-200: #d9e2ff;
+  --ice-300: #c4d3ff;
+  --ice-400: #a5b4e6;
+  --ice-500: #6d7bb0;
 
-  --gold-200: #f1dcab;
-  --gold-300: #e7c98a;
-  --gold-400: #dcb86c;
-  --gold-700: #86621a;
+  --gold-200: #ffe19a;
+  --gold-300: #ffc94d;   /* ouro da marca */
+  --gold-400: #f0b429;
 
-  --paper-50: #fffdf8;
-  --paper-100: #f8f4eb;
-  --paper-200: #efe9da;
-  --paper-300: #e4dcc8;
+  --mint-200: #b4f8e8;
+  --mint-300: #64efd0;   /* verde da marca */
+  --mint-400: #45dcbb;
 
-  --slate-600: #4a5870;
-  --slate-400: #7a869b;
-  --slate-300: #9aa3b2;
+  --slate-600: #434e78;
+  --slate-400: #7480a6;
+  --slate-300: #98a2c4;
 
   --teal-300: #6fdcc9;
   --teal-400: #34c3ad;
@@ -50,58 +52,75 @@
   --amber-400: #f5b94a;
   --amber-700: #8a5a06;
 
-  --coral-300: #ffb3a6;
+  --coral-300: #ff9b85;
   --coral-400: #ff8f7d;
   --coral-600: #c2452f;
   --coral-700: #9e3523;
 
+  /* ---------- 1b. Pessoas: a cor diz de quem é (vale em toda a página) ---------- */
+  --person-ana: var(--gold-300);
+  --person-julia: var(--coral-300);
+  --person-carlos: var(--ice-300);
+  --person-pedro: var(--mint-300);
+  --person-ink: var(--blue-950);   /* texto sobre qualquer cor de pessoa */
+
+  /* ---------- 1c. Papéis fixos: iguais em todos os contextos ---------- */
+  --color-ink: var(--blue-950);          /* contorno de parada, texto sobre cor clara */
+  --color-white: #ffffff;
+  --color-brand-blue: var(--blue-600);
+  --color-brand-gold: var(--gold-300);
+  --color-brand-mint: var(--mint-300);
+  --color-brand-coral: var(--coral-300);
+  --color-brand-ice: var(--ice-300);
+  --color-alert: var(--coral-600);
+  --color-frame: var(--blue-800);        /* moldura do aparelho sobre fundo escuro */
+
   /* ---------- 2. Papéis de cor · contexto "noite" (padrão) ---------- */
-  --color-ground: var(--navy-950);          /* fundo da página */
-  --color-surface: var(--navy-900);         /* faixas e cartões */
-  --color-surface-raised: var(--navy-850);  /* cartão sobre faixa */
-  --color-fill-1: var(--navy-800);          /* áreas internas, botão secundário */
-  --color-fill-2: var(--navy-700);          /* segundo degrau de cinza */
+  --color-ground: var(--blue-950);          /* fundo da página */
+  --color-surface: var(--blue-900);         /* faixas e painéis */
+  --color-surface-raised: var(--blue-850);  /* painel sobre faixa */
+  --color-fill-1: var(--blue-850);          /* áreas internas, botão secundário */
+  --color-fill-2: var(--blue-800);          /* segundo degrau */
 
   --color-text: var(--ice-50);
-  --color-text-muted: var(--ice-300);
+  --color-text-muted: var(--ice-400);
   --color-text-placeholder: var(--ice-400);
   --color-text-disabled: var(--ice-500);
-  --color-accent-text: var(--gold-300);     /* eyebrow, palavra em destaque, link */
+  --color-accent-text: var(--gold-300);
 
-  --color-border: rgb(201 212 229 / 0.16);
-  --color-border-hover: rgb(201 212 229 / 0.36);
-  --color-border-strong: rgb(201 212 229 / 0.52);
-  --color-divider: rgb(201 212 229 / 0.1);
+  --color-border: rgb(196 211 255 / 0.2);
+  --color-border-hover: rgb(196 211 255 / 0.44);
+  --color-border-strong: rgb(196 211 255 / 0.6);
+  --color-divider: rgb(196 211 255 / 0.14);
 
-  --color-tint-hover-soft: rgb(201 212 229 / 0.05);
-  --color-tint-hover: rgb(201 212 229 / 0.08);
-  --color-tint-selected: rgb(201 212 229 / 0.12);
-  --color-tint-pressed: rgb(201 212 229 / 0.17);
+  --color-tint-hover-soft: rgb(196 211 255 / 0.07);
+  --color-tint-hover: rgb(196 211 255 / 0.1);
+  --color-tint-selected: rgb(196 211 255 / 0.16);
+  --color-tint-pressed: rgb(196 211 255 / 0.22);
 
   --color-primary: var(--gold-300);         /* a única ação primária */
   --color-primary-hover: var(--gold-200);
   --color-primary-pressed: var(--gold-400);
-  --color-on-primary: var(--navy-950);
+  --color-on-primary: var(--blue-950);
 
   --color-focus: var(--gold-200);
-  --color-overlay: rgb(3 6 12 / 0.72);
-  --color-halo: rgb(42 65 104 / 0.55);      /* brilho azul atrás do aparelho */
+  --color-overlay: rgb(3 6 24 / 0.72);
 
-  --color-success: var(--teal-400);
-  --color-success-bg: rgb(52 195 173 / 0.12);
-  --color-success-text: var(--teal-300);
+  --color-success: var(--mint-300);
+  --color-success-bg: rgb(100 239 208 / 0.14);
+  --color-success-text: var(--mint-300);
   --color-warn: var(--amber-400);
-  --color-warn-bg: rgb(245 185 74 / 0.12);
+  --color-warn-bg: rgb(245 185 74 / 0.14);
   --color-warn-text: var(--amber-300);
   --color-danger: var(--coral-400);
-  --color-danger-bg: rgb(255 143 125 / 0.12);
+  --color-danger-bg: rgb(255 143 125 / 0.14);
   --color-danger-text: var(--coral-300);
 
-  --shadow: 0 14px 34px -14px rgb(0 0 0 / 0.62);         /* peças flutuantes */
-  --shadow-strong: 0 36px 80px -28px rgb(0 0 0 / 0.78);  /* aparelho, diálogos */
+  --shadow: 0 14px 34px -14px rgb(3 6 24 / 0.6);         /* peças flutuantes */
+  --shadow-strong: 0 36px 80px -28px rgb(3 6 24 / 0.7);  /* aparelho, diálogos */
 
   /* ---------- 3. Tipografia ---------- */
-  --font-display: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
+  --font-display: "Gabarito Variable", "Gabarito", "Trebuchet MS", system-ui, sans-serif;
   --font-body: "Manrope Variable", "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --weight-regular: 400;
@@ -110,16 +129,16 @@
   --weight-bold: 700;
 
   /* nome por uso · tamanho / entrelinha / espaçamento */
-  --text-display: clamp(2.125rem, 1.35rem + 3.6vw, 4rem);
-  --leading-display: 1.06;
-  --tracking-display: -0.022em;
+  --text-display: clamp(2.5rem, 1.3rem + 5vw, 5.25rem);
+  --leading-display: 0.98;
+  --tracking-display: -0.03em;
 
-  --text-headline: clamp(1.75rem, 1.2rem + 2.4vw, 2.875rem);
-  --leading-headline: 1.1;
-  --tracking-headline: -0.018em;
+  --text-headline: clamp(2rem, 1.1rem + 3.8vw, 4rem);
+  --leading-headline: 1.02;
+  --tracking-headline: -0.025em;
 
-  --text-title-lg: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
-  --leading-title-lg: 1.2;
+  --text-title-lg: clamp(1.375rem, 1.15rem + 1vw, 1.875rem);
+  --leading-title-lg: 1.12;
 
   --text-title: 1.125rem;
   --leading-title: 1.35;
@@ -136,15 +155,11 @@
   --text-caption: 0.8125rem;
   --leading-caption: 1.4;
 
-  --text-eyebrow: 0.75rem;
-  --leading-eyebrow: 1.3;
-  --tracking-eyebrow: 0.14em;
-
   --text-micro: 0.6875rem;   /* 11px · só dentro das telas ilustrativas */
   --leading-micro: 1.35;
 
   --leading-tight: 1.2;      /* rótulos de botão e números grandes */
-  --weight-extrabold: 800;   /* só a palavra da marca */
+  --weight-extrabold: 800;   /* títulos e marca */
 
   --icon: 1.5rem;
   --icon-sm: 1.125rem;
@@ -177,13 +192,14 @@
   --radius-full: 999px;
 
   /* ---------- 6. Layout ---------- */
-  --width-content: 72rem;   /* coluna de conteúdo */
+  --width-content: 78rem;   /* coluna de conteúdo */
   --width-narrow: 52rem;    /* blocos centrados */
   --width-prose: 38rem;     /* texto corrido */
   --width-device: 19.5rem;  /* aparelho nas telas ilustrativas */
   --height-device: 40rem;   /* altura fixa da tela: nada pula entre telas */
-  --height-fragment: 15rem; /* recorte de tela dentro de cartão */
-  --header-h: 4rem;
+  --height-map: 330px;      /* mapa do dia: px porque acompanha o viewBox do desenho */
+  --width-map: 90rem;       /* largura mínima do mapa; no celular ele desliza */
+  --header-h: 4.25rem;
 
   --control-h: 3.25rem;     /* 52px · botão padrão */
   --control-h-sm: 2.75rem;  /* 44px · mínimo de toque */
@@ -195,53 +211,139 @@
   --dur-quick: 150ms;   /* hover entrando */
   --dur-fast: 250ms;    /* hover saindo, fechar */
   --dur-medium: 350ms;  /* abrir */
-  --dur-slow: 600ms;    /* revelar seção ao rolar */
+  --dur-slow: 700ms;    /* mapa do dia, leque de telas, juntar aplicativos */
+  --dur-draw: 1800ms;   /* as linhas do mapa se desenham: uma vez, ao abrir a página */
   --ease-out: cubic-bezier(0.22, 0.8, 0.26, 1);
+  --ease-in-out: cubic-bezier(0.5, 0.05, 0.25, 1);
 }
 
-/* ---------- Contexto "papel": momento de decisão (planos, perguntas) ---------- */
-[data-surface="paper"] {
-  --color-ground: var(--paper-100);
-  --color-surface: var(--paper-50);
-  --color-surface-raised: var(--paper-50);
-  --color-fill-1: var(--paper-200);
-  --color-fill-2: var(--paper-300);
+/* ---------- Contexto "azul": abertura, família e fechamento ---------- */
+[data-surface="blue"] {
+  --color-ground: var(--blue-600);
+  --color-surface: var(--blue-700);
+  --color-surface-raised: var(--blue-700);
+  --color-fill-1: var(--blue-700);
+  --color-fill-2: var(--blue-800);
 
-  --color-text: var(--navy-900);
+  --color-text: #ffffff;
+  --color-text-muted: var(--ice-200);
+  --color-text-placeholder: var(--ice-300);
+  --color-text-disabled: var(--ice-400);
+  --color-accent-text: var(--gold-300);
+
+  --color-border: rgb(255 255 255 / 0.28);
+  --color-border-hover: rgb(255 255 255 / 0.56);
+  --color-border-strong: rgb(255 255 255 / 0.8);
+  --color-divider: rgb(255 255 255 / 0.2);
+
+  --color-tint-hover-soft: rgb(255 255 255 / 0.1);
+  --color-tint-hover: rgb(255 255 255 / 0.14);
+  --color-tint-selected: rgb(255 255 255 / 0.2);
+  --color-tint-pressed: rgb(255 255 255 / 0.26);
+
+  --color-primary: var(--gold-300);
+  --color-primary-hover: var(--gold-200);
+  --color-primary-pressed: var(--gold-400);
+  --color-on-primary: var(--blue-950);
+  --color-focus: #ffffff;
+
+  --color-success: var(--mint-300);
+  --color-success-bg: rgb(100 239 208 / 0.16);
+  --color-success-text: var(--mint-200);
+  --color-warn: var(--amber-400);
+  --color-warn-bg: rgb(245 185 74 / 0.2);
+  --color-warn-text: var(--gold-200);
+  --color-danger: var(--coral-300);
+  --color-danger-bg: rgb(255 155 133 / 0.2);
+  --color-danger-text: var(--coral-300);
+
+  --shadow: 0 14px 34px -14px rgb(3 6 24 / 0.6);
+  --shadow-strong: 0 36px 80px -28px rgb(3 6 24 / 0.6);
+
+  background-color: var(--color-ground);
+  color: var(--color-text);
+}
+
+/* ---------- Contexto "menta": WhatsApp ---------- */
+[data-surface="mint"] {
+  --color-ground: var(--mint-300);
+  --color-surface: var(--mint-200);
+  --color-surface-raised: var(--mint-200);
+  --color-fill-1: var(--mint-200);
+  --color-fill-2: var(--mint-400);
+
+  --color-text: var(--blue-950);
+  --color-text-muted: #17345a;
+  --color-text-placeholder: #2b4a6e;
+  --color-text-disabled: #4a6d86;
+  --color-accent-text: var(--blue-950);
+
+  --color-border: rgb(6 13 46 / 0.24);
+  --color-border-hover: rgb(6 13 46 / 0.5);
+  --color-border-strong: rgb(6 13 46 / 0.76);
+  --color-divider: rgb(6 13 46 / 0.16);
+
+  --color-tint-hover-soft: rgb(6 13 46 / 0.05);
+  --color-tint-hover: rgb(6 13 46 / 0.08);
+  --color-tint-selected: rgb(6 13 46 / 0.12);
+  --color-tint-pressed: rgb(6 13 46 / 0.18);
+
+  --color-primary: var(--blue-950);
+  --color-primary-hover: var(--blue-850);
+  --color-primary-pressed: var(--blue-800);
+  --color-on-primary: #ffffff;
+  --color-focus: var(--blue-950);
+
+  --color-success: var(--blue-950);
+  --color-success-text: var(--blue-950);
+  --shadow-strong: 0 36px 70px -30px rgb(6 13 46 / 0.5);
+
+  background-color: var(--color-ground);
+  color: var(--color-text);
+}
+
+/* ---------- Contexto "gelo": leitura e decisão ---------- */
+[data-surface="light"] {
+  --color-ground: var(--ice-100);
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-fill-1: #ffffff;
+  --color-fill-2: var(--ice-200);
+
+  --color-text: var(--blue-950);
   --color-text-muted: var(--slate-600);
   --color-text-placeholder: var(--slate-400);
   --color-text-disabled: var(--slate-300);
-  --color-accent-text: var(--gold-700);
+  --color-accent-text: var(--blue-600);
 
-  --color-border: rgb(10 19 34 / 0.14);
-  --color-border-hover: rgb(10 19 34 / 0.36);
-  --color-border-strong: rgb(10 19 34 / 0.6);
-  --color-divider: rgb(10 19 34 / 0.09);
+  --color-border: rgb(6 13 46 / 0.16);
+  --color-border-hover: rgb(6 13 46 / 0.4);
+  --color-border-strong: rgb(6 13 46 / 0.62);
+  --color-divider: rgb(6 13 46 / 0.12);
 
-  --color-tint-hover-soft: rgb(10 19 34 / 0.04);
-  --color-tint-hover: rgb(10 19 34 / 0.06);
-  --color-tint-selected: rgb(10 19 34 / 0.09);
-  --color-tint-pressed: rgb(10 19 34 / 0.13);
+  --color-tint-hover-soft: rgb(26 63 224 / 0.06);
+  --color-tint-hover: rgb(26 63 224 / 0.09);
+  --color-tint-selected: rgb(26 63 224 / 0.13);
+  --color-tint-pressed: rgb(26 63 224 / 0.18);
 
-  --color-primary: var(--navy-900);
-  --color-primary-hover: var(--navy-700);
-  --color-primary-pressed: var(--navy-950);
-  --color-on-primary: var(--paper-50);
-
-  --color-focus: var(--navy-900);
+  --color-primary: var(--blue-600);
+  --color-primary-hover: var(--blue-700);
+  --color-primary-pressed: var(--blue-800);
+  --color-on-primary: #ffffff;
+  --color-focus: var(--blue-600);
 
   --color-success: var(--teal-600);
   --color-success-bg: rgb(12 133 118 / 0.1);
   --color-success-text: var(--teal-700);
   --color-warn: var(--amber-400);
-  --color-warn-bg: rgb(245 185 74 / 0.18);
+  --color-warn-bg: rgb(245 185 74 / 0.2);
   --color-warn-text: var(--amber-700);
   --color-danger: var(--coral-600);
   --color-danger-bg: rgb(194 69 47 / 0.1);
   --color-danger-text: var(--coral-700);
 
-  --shadow: 0 14px 34px -16px rgb(10 19 34 / 0.28);
-  --shadow-strong: 0 36px 80px -30px rgb(10 19 34 / 0.38);
+  --shadow: 0 14px 34px -16px rgb(6 13 46 / 0.3);
+  --shadow-strong: 0 36px 80px -30px rgb(6 13 46 / 0.42);
 
   background-color: var(--color-ground);
   color: var(--color-text);
@@ -249,26 +351,27 @@
 
 /* ---------- Contexto "app": a interface do produto dentro das telas ---------- */
 [data-surface="app"] {
-  --color-ground: #eef2f7;
+  --color-ground: #eef2fb;
   --color-surface: #ffffff;
   --color-surface-raised: #ffffff;
-  --color-fill-1: #f1f5f9;
-  --color-fill-2: #e3e9f1;
-  --color-inverse: var(--navy-800);        /* barra superior do app */
+  --color-fill-1: #f2f5fd;
+  --color-fill-2: #e1e8f7;
+  --color-inverse: var(--blue-900);        /* barra superior do app */
   --color-on-inverse: var(--ice-50);
 
-  --color-text: #12213a;
-  --color-text-muted: #5a6880;
+  --color-text: #0f1b45;
+  --color-text-muted: #56628a;
   --color-text-placeholder: var(--slate-400);
   --color-text-disabled: var(--slate-300);
   --color-accent-text: var(--teal-700);
 
-  --color-border: rgb(18 33 58 / 0.12);
-  --color-border-hover: rgb(18 33 58 / 0.3);
-  --color-border-strong: rgb(18 33 58 / 0.5);
-  --color-divider: rgb(18 33 58 / 0.08);
+  --color-border: rgb(15 27 69 / 0.12);
+  --color-border-hover: rgb(15 27 69 / 0.3);
+  --color-border-strong: rgb(15 27 69 / 0.5);
+  --color-divider: rgb(15 27 69 / 0.08);
 
   --color-tint-selected: rgb(12 133 118 / 0.1);
+  --color-tint-pressed: rgb(196 211 255 / 0.18);   /* áreas dentro dos cartões escuros do app */
 
   --color-primary: var(--teal-600);
   --color-primary-hover: var(--teal-700);

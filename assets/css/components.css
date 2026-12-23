@@ -3,9 +3,9 @@
    Peças reutilizáveis. Cada uma segue as regras de interação do guia
    (design-system/index.html › Regras de interação) e usa só tokens.
 
-   Índice: ícone · botão · link · chip · marca · cabeçalho · cabeça de seção
-           cartão · lista de checagem · lista numerada · prova · aviso
-           plano · pergunta · faixa · barra de ação · rodapé · aparelho
+   Índice: ícone · botão · link · segmentado · chave · pessoa · chip · marca · cabeçalho
+           cabeça de seção · lista de checagem · prova · aviso · plano · pergunta
+           barra de ação · rodapé · aparelho
    ========================================================================== */
 
 /* ---------- Ícone (um único conjunto: traço 1.75, cantos redondos) ---------- */
@@ -168,24 +168,20 @@
 .btn--text.is-pressed { color: var(--color-text); background-color: var(--color-tint-pressed); }
 .is-focus { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 
-/* ---------- Link com seta ---------- */
+/* ---------- Link (sempre sublinhado: parece link antes de passar o mouse) ---------- */
 .link {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
+  min-width: var(--control-h-sm);
   min-height: var(--control-h-sm);
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-bold);
   color: var(--color-accent-text);
   text-decoration-line: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.3em;
+  text-decoration-color: var(--color-border-hover);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
   border-radius: var(--radius-xs);
   transition: text-decoration-color var(--dur-fast) var(--ease-out);
-}
-
-.link .icon {
-  transition: transform var(--dur-fast) var(--ease-out);
 }
 
 .link:hover,
@@ -194,14 +190,153 @@
   transition-duration: var(--dur-quick);
 }
 
-.link:hover .icon,
-.link.is-hover .icon {
-  transform: translateX(var(--space-1));
+.link--muted {
+  color: var(--color-text-muted);
+}
+
+/* dentro de um parágrafo, o link acompanha a linha */
+p > .link {
+  display: inline;
+}
+
+/* ---------- Segmentado (escolher um entre poucos) ---------- */
+.seg {
+  display: inline-flex;
+  gap: var(--space-1);
+  max-width: 100%;
+  padding: var(--space-1);
+  border-radius: var(--radius-full);
+  background-color: var(--color-fill-2);
+}
+
+.seg__item {
+  min-height: var(--control-h-sm);
+  padding-inline: var(--space-5);
+  border: 0;
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  font-weight: var(--weight-bold);
+  font-size: var(--text-small);
+  line-height: var(--leading-tight);
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.seg__item:hover {
+  color: var(--color-text);
+}
+
+.seg__item[aria-selected="true"],
+.seg__item[aria-pressed="true"] {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* ---------- Chave (ligar e desligar) ---------- */
+.switch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  min-height: var(--control-h);
+  padding: var(--space-3) var(--space-5);
+  border: 0;
+  background-color: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.switch:hover {
+  background-color: var(--color-tint-hover-soft);
   transition-duration: var(--dur-quick);
 }
 
-.link--muted {
+.switch__label {
+  display: block;
+  font-weight: var(--weight-bold);
+}
+
+/* rótulo + valor; os dois valores ocupam o mesmo lugar e só o do estado atual aparece */
+.switch__text {
+  display: grid;
+}
+
+.switch__value {
+  grid-area: 2 / 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
   color: var(--color-text-muted);
+}
+
+.switch__value .icon {
+  width: var(--space-4);
+  height: var(--space-4);
+}
+
+.switch[aria-checked="true"] .switch__value--off,
+.switch[aria-checked="false"] .switch__value--on {
+  visibility: hidden;
+}
+
+.switch__track {
+  position: relative;
+  width: var(--space-12);
+  height: 1.75rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-text-placeholder);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.switch__track::after {
+  content: "";
+  position: absolute;
+  inset: var(--space-1) auto auto var(--space-1);
+  width: var(--space-5);
+  height: var(--space-5);
+  border-radius: var(--radius-full);
+  background-color: var(--color-on-primary);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.switch[aria-checked="true"] .switch__track {
+  background-color: var(--color-primary);
+}
+
+.switch[aria-checked="true"] .switch__track::after {
+  transform: translateX(var(--space-5));
+}
+
+/* ---------- Pessoa (a cor diz de quem é) ---------- */
+[data-person="ana"] { --person: var(--person-ana); }
+[data-person="julia"] { --person: var(--person-julia); }
+[data-person="carlos"] { --person: var(--person-carlos); }
+[data-person="pedro"] { --person: var(--person-pedro); }
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  flex: none;
+  border-radius: var(--radius-full);
+  background-color: var(--person);
+  color: var(--person-ink);
+  font-size: var(--text-micro);
+  line-height: 1;
+  font-weight: var(--weight-extrabold);
+}
+
+.avatars {
+  display: flex;
+}
+
+.avatars .avatar + .avatar {
+  margin-left: calc(-1 * var(--space-1));
 }
 
 /* ---------- Chip (só informa; não é clicável) ---------- */
@@ -243,16 +378,6 @@
   color: var(--color-danger-text);
 }
 
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.chips--center {
-  justify-content: center;
-}
-
 /* ---------- Marca ---------- */
 .brand {
   display: inline-flex;
@@ -269,19 +394,16 @@
   flex: none;
 }
 
-.brand__mark-ground { fill: var(--color-fill-1); stroke: var(--color-border-hover); }
-.brand__mark-link { fill: none; stroke: var(--color-accent-text); stroke-width: 2.25; stroke-linecap: round; }
-.brand__mark-link--soft { stroke: var(--color-text); }
+.brand__mark-ground { fill: var(--color-fill-2); }
+.brand__mark-link { fill: none; stroke: var(--color-brand-mint); stroke-width: 2.25; stroke-linecap: round; }
+.brand__mark-link--soft { stroke: var(--color-brand-gold); }
 
 .brand__name {
-  font-size: var(--text-title);
+  font-family: var(--font-display);
+  font-size: 1.375rem;
   line-height: var(--leading-tight);
   font-weight: var(--weight-extrabold);
   letter-spacing: var(--tracking-headline);
-}
-
-.brand__name span {
-  color: var(--color-accent-text);
 }
 
 /* ---------- Cabeçalho ---------- */
@@ -290,14 +412,11 @@
   top: 0;
   z-index: var(--z-header);
   border-bottom: 1px solid transparent;
-  transition:
-    background-color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out);
+  transition: border-color var(--dur-fast) var(--ease-out);
 }
 
-/* rolado: fundo sólido (sem desfoque, que pesa na rolagem do celular) */
+/* fundo sempre sólido (sem desfoque, que pesa na rolagem do celular); rolado, ganha a linha */
 .site-header.is-scrolled {
-  background-color: var(--color-ground);
   border-bottom-color: var(--color-divider);
 }
 
@@ -313,6 +432,13 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
+}
+
+/* no celular estreito, "Ver planos" já está na abertura e na barra de ação */
+@media (max-width: 29.99rem) {
+  .site-header__actions .btn--secondary {
+    display: none;
+  }
 }
 
 .site-nav {
@@ -369,32 +495,6 @@
   color: var(--color-text-muted);
 }
 
-/* ---------- Cartão (peça com borda, parada: não reage ao mouse) ---------- */
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-6);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-surface-raised);
-}
-
-.card__icon {
-  display: grid;
-  place-items: center;
-  width: var(--space-12);
-  height: var(--space-12);
-  margin-bottom: var(--space-2);
-  border-radius: var(--radius-md);
-  background-color: var(--color-tint-selected);
-  color: var(--color-accent-text);
-}
-
-.card p {
-  color: var(--color-text-muted);
-}
-
 /* ---------- Lista de checagem ---------- */
 .checklist {
   display: grid;
@@ -411,54 +511,6 @@
 .checklist .icon {
   margin-top: 0.1em;
   color: var(--color-success);
-}
-
-/* ---------- Lista numerada (as 15 IAs) ---------- */
-.numbered {
-  display: grid;
-  gap: 0 var(--space-8);
-  counter-reset: item;
-}
-
-@media (min-width: 40rem) {
-  .numbered {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 62rem) {
-  .numbered {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.numbered li {
-  display: grid;
-  grid-template-columns: var(--space-8) minmax(0, 1fr);
-  gap: var(--space-3);
-  padding-block: var(--space-5);
-  border-top: 1px solid var(--color-divider);
-  counter-increment: item;
-}
-
-.numbered li::before {
-  content: counter(item, decimal-leading-zero);
-  font-size: var(--text-small);
-  line-height: var(--leading-title);
-  font-weight: var(--weight-bold);
-  font-variant-numeric: tabular-nums;
-  color: var(--color-accent-text);
-}
-
-.numbered h3 {
-  font-size: var(--text-body);
-  line-height: var(--leading-title);
-}
-
-.numbered p {
-  font-size: var(--text-small);
-  line-height: var(--leading-small);
-  color: var(--color-text-muted);
 }
 
 /* ---------- Prova (linha de fatos que tiram o atrito) ---------- */
@@ -519,45 +571,39 @@
 .plan {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--space-6);
   padding: var(--space-8) var(--space-6);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   background-color: var(--color-surface);
+  color: var(--color-text);
 }
 
-/* destaque: borda forte, sempre presente — não muda o tamanho do cartão */
-.plan--featured {
-  border-color: var(--color-border-strong);
-  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+/* destaque: troca de superfície (data-surface="blue"), nunca de tamanho */
+.plan[data-surface] {
+  background-color: var(--color-ground);
 }
 
-.plan__head {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-3);
+@media (min-width: 80rem) {
+  .plan {
+    padding: var(--space-10) var(--space-8);
+  }
 }
 
 .plan__name {
   font-family: var(--font-display);
   font-size: var(--text-title-lg);
   line-height: var(--leading-title-lg);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-extrabold);
 }
 
 .plan__desc {
+  margin-top: var(--space-2);
   color: var(--color-text-muted);
 }
 
-/* lado a lado, descrição e condição reservam a mesma altura: preços e botões alinham entre os planos */
 @media (min-width: 62rem) {
   .plan__desc {
     min-height: calc(3 * var(--leading-body) * 1em);
-  }
-
-  .plan__terms {
-    min-height: calc(2 * var(--leading-small) * 1em);
   }
 }
 
@@ -566,56 +612,79 @@
   align-items: baseline;
   gap: var(--space-1);
   font-family: var(--font-display);
-  font-size: var(--text-headline);
-  line-height: var(--leading-tight);
-  font-weight: var(--weight-medium);
+  font-size: clamp(3rem, 2rem + 2.4vw, 4rem);
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+  font-weight: var(--weight-extrabold);
   font-variant-numeric: tabular-nums lining-nums;
   white-space: nowrap;
 }
 
+.plan__currency,
 .plan__period {
-  font-family: var(--font-body);
-  font-size: var(--text-body);
-  font-weight: var(--weight-semibold);
-  color: var(--color-text-muted);
+  font-size: var(--text-title-lg);
+  letter-spacing: 0;
 }
 
-.plan__terms {
+/* o que se paga e quando: duas paradas na mesma linha */
+.plan__when {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+  padding-left: var(--space-8);
   font-size: var(--text-small);
   line-height: var(--leading-small);
+}
+
+/* a linha vai do centro da primeira parada ao centro da segunda */
+.plan__when li:first-child::after {
+  content: "";
+  position: absolute;
+  top: 0.6875rem;
+  bottom: calc(-1 * var(--space-4) - 0.6875rem);
+  left: calc(-1 * var(--space-8) + 0.4375rem);
+  width: 4px;
+  background-color: var(--color-primary);
+}
+
+.plan__when li {
+  position: relative;
+}
+
+.plan__when li::before {
+  content: "";
+  position: absolute;
+  top: 0.125rem;
+  left: calc(-1 * var(--space-8));
+  z-index: 1;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 4px solid var(--color-primary);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+}
+
+.plan__when strong {
+  display: block;
+  font-size: var(--text-body);
+}
+
+.plan__when span {
   color: var(--color-text-muted);
 }
 
 .plan__features {
   flex: 1;
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--color-divider);
+  align-content: start;
 }
 
 /* ---------- Pergunta (elemento nativo <details>) ---------- */
 .faq {
-  display: grid;
-  gap: var(--space-3);
-  max-width: var(--width-narrow);
-  margin-inline: auto;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .faq__item {
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background-color: var(--color-surface);
-  transition: border-color var(--dur-fast) var(--ease-out);
-}
-
-.faq__item:hover,
-.faq__item.is-hover {
-  border-color: var(--color-border-hover);
-  transition-duration: var(--dur-quick);
-}
-
-.faq__item[open] {
-  border-color: var(--color-border-strong);
-  background-color: var(--color-tint-selected);
+  border-top: 1px solid var(--color-border);
 }
 
 .faq__question {
@@ -624,11 +693,21 @@
   align-items: center;
   gap: var(--space-4);
   min-height: var(--control-h);
-  padding: var(--space-4) var(--space-5);
-  border-radius: var(--radius-md);
+  padding-block: var(--space-5);
+  border-radius: var(--radius-xs);
+  font-family: var(--font-display);
+  font-size: var(--text-title-lg);
+  line-height: var(--leading-title-lg);
   font-weight: var(--weight-bold);
   cursor: pointer;
   list-style: none;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.faq__question:hover,
+.faq__item.is-hover .faq__question {
+  color: var(--color-accent-text);
+  transition-duration: var(--dur-quick);
 }
 
 .faq__question::-webkit-details-marker {
@@ -636,17 +715,16 @@
 }
 
 .faq__question .icon {
-  color: var(--color-text-muted);
   transition: transform var(--dur-fast) var(--ease-out);
 }
 
 .faq__item[open] .faq__question .icon {
-  transform: rotate(180deg);
+  transform: rotate(45deg);
   transition-duration: var(--dur-medium);
 }
 
 .faq__answer {
-  padding: 0 var(--space-5) var(--space-5);
+  padding-bottom: var(--space-6);
   max-width: var(--width-prose);
   color: var(--color-text-muted);
 }
@@ -659,38 +737,6 @@
   from {
     opacity: 0;
   }
-}
-
-/* ---------- Faixa (garantia, fechamento) ---------- */
-.band {
-  display: grid;
-  gap: var(--space-6);
-  align-items: center;
-  padding: var(--space-8) var(--space-6);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
-  background-color: var(--color-surface);
-}
-
-@media (min-width: 48rem) {
-  .band {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    padding: var(--space-10);
-  }
-}
-
-.band__icon {
-  display: grid;
-  place-items: center;
-  width: var(--space-16);
-  height: var(--space-16);
-  border-radius: var(--radius-full);
-  background-color: var(--color-tint-selected);
-  color: var(--color-accent-text);
-}
-
-.band p {
-  color: var(--color-text-muted);
 }
 
 /* ---------- Barra de ação (só celular; peça flutuante, por isso tem sombra) ---------- */
@@ -776,12 +822,12 @@
 
 /* ---------- Aparelho (moldura das telas ilustrativas) ---------- */
 .device {
+  position: relative;
   width: min(100%, var(--width-device));
   flex: none;
   padding: var(--space-2);
-  border: 1px solid var(--color-border-hover);
   border-radius: var(--radius-device);
-  background-color: var(--color-fill-1);
+  background-color: var(--device-frame, var(--color-ink));
   box-shadow: var(--shadow-strong);
 }
 
