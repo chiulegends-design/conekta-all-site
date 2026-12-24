@@ -3,18 +3,21 @@
   <head>
     <meta charset="utf-8" />
     <meta name="robots" content="noindex" />
-    <title>Imagem de prévia do link (1200×630) · Conekta_All</title>
+    <title>Capa do link do Conekta (1200 por 630)</title>
     <!--
-      Fonte da imagem assets/img/og-cover.png. Para gerar de novo, com o servidor local ligado:
-      chrome --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630
-             --screenshot=assets/img/og-cover.png http://localhost:4173/design-system/og-cover.html
-      Sem oferta com prazo nem preço: a imagem precisa valer o ano inteiro.
+      Fonte da imagem assets/img/og-cover.png, que aparece quando alguém compartilha o link.
+      Para gerar de novo, com o servidor local ligado (node scripts/serve.mjs):
+      chrome (com headless=new, hide-scrollbars, force-device-scale-factor=1 e window-size=1200,630)
+             screenshot=assets/img/og-cover.png http://localhost:4173/design-system/og-cover.html
+      Sem preço e sem prazo: a imagem precisa valer o ano inteiro.
+      Depois de gerar, suba o ?v= de og:image no index.html, senão as redes mostram a capa antiga.
     -->
     <link rel="stylesheet" href="../assets/css/tokens.css" />
     <link rel="stylesheet" href="../assets/css/base.css" />
     <link rel="stylesheet" href="../assets/css/components.css" />
     <style>
-      /* quadro fixo da imagem: 1200×630 é o tamanho pedido pelas redes, não um token do site */
+      /* quadro fixo: 1200 por 630 é o tamanho pedido pelas redes, não uma medida do site */
+      html,
       body {
         width: 1200px;
         height: 630px;
@@ -22,57 +25,46 @@
         overflow: hidden;
       }
 
-      .og {
+      .capa {
         position: relative;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        height: 100%;
-        padding: var(--space-16) var(--space-20);
-        background: radial-gradient(48rem 34rem at 88% 70%, var(--color-halo), transparent 70%);
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: var(--gradient-sky);
       }
 
-      .og h1 {
-        max-width: 56rem;
-        font-size: 5.25rem;
+      .capa__logo {
+        position: absolute;
+        top: 56px;
+        left: 64px;
+        width: 250px;
+        height: auto;
       }
 
-      .og .brand__mark {
-        width: var(--space-12);
-        height: var(--space-12);
+      .capa__titulo {
+        position: absolute;
+        bottom: 60px;
+        left: 64px;
+        width: 600px;
+        font-size: 82px;
+        line-height: 0.98;
       }
 
-      .og .brand__name {
-        font-size: var(--text-title-lg);
-      }
-
-      .og .chip {
-        padding: var(--space-2) var(--space-5);
-        font-size: var(--text-title-lg);
-        color: var(--color-text);
+      /* a cena da abertura, um pouco maior que o quadro para o celular ocupar a altura toda */
+      .capa__cena {
+        position: absolute;
+        top: -22px;
+        left: 560px;
+        width: 672px;
+        height: auto;
       }
     </style>
   </head>
   <body>
-    <div class="og">
-      <span class="brand">
-        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
-          <rect class="brand__mark-ground" x="0.5" y="0.5" width="31" height="31" rx="9" />
-          <circle class="brand__mark-link brand__mark-link--soft" cx="12.5" cy="16" r="5.5" />
-          <circle class="brand__mark-link" cx="19.5" cy="16" r="5.5" />
-        </svg>
-        <span class="brand__name">Conekta<span>_All</span></span>
-      </span>
-      <h1 class="text-display">
-        Sua vida e sua família em um só aplicativo. <span class="text-emphasis">Não em dez.</span>
-      </h1>
-      <ul class="chips">
-        <li class="chip">Agenda</li>
-        <li class="chip">Dinheiro</li>
-        <li class="chip">Saúde</li>
-        <li class="chip">Rotina</li>
-        <li class="chip">Família</li>
-      </ul>
+    <div class="capa" data-surface="sky">
+      <img class="capa__logo" src="../assets/img/marca/conekta.svg" width="655" height="98" alt="Conekta" />
+      <h1 class="text-display capa__titulo">Sua vida e sua família em um só aplicativo. Não em dez.</h1>
+      <img class="capa__cena" src="../assets/img/cena/abertura.webp" width="1600" height="1600" alt="" />
     </div>
   </body>
 </html>

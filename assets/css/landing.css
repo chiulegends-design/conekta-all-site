@@ -124,11 +124,11 @@
 
 /* ==========================================================================
    2. Da bagunça ao lugar certo
-   Base = tudo organizado (sem JS, com movimento reduzido).
+   Base = tudo organizado (sem JS, com movimento reduzido, com o celular deitado).
    .is-live = o palco preso à tela. A história, na ordem:
-     a bagunça gira em espiral · o aplicativo puxa tudo para dentro ·
-     uma onda de luz sai dele · doze cartões voltam para o lugar certo.
-   Só transform e opacity; quem dirige é a rolagem (ou o relógio, sem suporte).
+     a bagunça gira em espiral, o aplicativo puxa tudo para dentro,
+     uma onda de luz sai dele e doze cartões correm para o lugar certo.
+   Só transform e opacity; quem dirige é o relógio, e a rolagem dá a partida.
    ========================================================================== */
 .order {
   --gap: var(--space-4);
@@ -158,7 +158,8 @@
 .order__night,
 .order__day,
 .order__swirl,
-.order__splash {
+.order__splash,
+.order__mark {
   display: none;
 }
 
@@ -224,10 +225,6 @@
 .bit:nth-child(n + 5) { --row: 1; }
 .bit:nth-child(n + 9) { --row: 2; }
 
-.bit__turn {
-  height: 100%;
-}
-
 .bit__thing {
   display: none;
   max-width: none;
@@ -291,7 +288,8 @@
     --w: min(100vw, 26rem);
     --gap: var(--space-2);
     --phone-s: 0.8;
-    --cell-w: calc((var(--w) * 0.79 - 2 * var(--gap)) / 3);
+    --grid: calc(402px * var(--phone-s) - 13.6px); /* a grade acompanha a tela do aparelho, não a da pessoa */
+    --cell-w: calc((var(--grid) - 2 * var(--gap)) / 3);
     --cell-h: clamp(4.5rem, 12svh, 6.25rem);
     --head-h: clamp(9.5rem, 30svh, 15.5rem);
     --bar: 4rem;
@@ -299,13 +297,21 @@
 
   .order__field {
     width: var(--w);
-    padding: var(--bar) calc(var(--w) * 0.105) var(--space-6);
+    padding: var(--bar) calc((var(--w) - var(--grid)) / 2) var(--space-6);
   }
 
   .order__phone .ui-bar,
   .order__phone .ui-body,
   .order__phone .ui-tabs {
     visibility: hidden;
+  }
+
+  @media (max-width: 22.4rem) {
+    .order { --phone-s: 0.72; }
+  }
+
+  @media (min-width: 25.5rem) {
+    .order { --phone-s: 0.86; }
   }
 
   .order__wires {
@@ -347,76 +353,97 @@
   }
 }
 
-/* ---------- o efeito ---------- */
+/* ---------- o efeito ----------
+   A história corre pelo relógio, sempre lisa; a rolagem só dá a partida, apressa e faz voltar
+   (assets/js/main.js). Um passo por peça, todos com atraso próprio:
+     0,0 s  a pergunta sai, o aparelho sobe e os papéis recuam um pouco
+     0,3 s  o redemoinho puxa tudo para dentro da tela
+     2,0 s  o aparelho segura o ar, a tela acende e a onda de luz sai dele
+     2,1 s  os cartões correm pela linha, cada um até a sua fileira
+     2,6 s  a resposta aparece
+   Só transform e opacity. O caminho dos papéis é uma espiral logarítmica: quanto mais
+   perto do miolo, mais rápido o giro. */
 .order.is-live {
-  /* o miolo do aparelho, medido do centro do palco: para lá tudo vai e de lá tudo volta */
-  --hub: calc(var(--head-h) + min(100svh - var(--head-h), 902px * var(--phone-s)) / 2 - 50svh);
-  --light: calc(2 * hypot(50vw, 50svh + abs(var(--hub))));
-  height: 400vh;
-  background-color: var(--color-ink);
+  /* o miolo da tela do aparelho, medido do alto do palco: para lá tudo vai e de lá tudo sai */
+  --hub: calc(var(--head-h) + min(100svh - var(--head-h), 902px * var(--phone-s)) / 2);
   /* 1px do desenho feito em 1440 x 900 */
   --u: min(100vw / 1440, 100svh / 900);
+  --wave: 2300ms;
+  --glow: 40vmax;
+  height: calc(100lvh + 140svh);
   view-timeline: --order block;
 }
 
+/* até onde a pessoa já rolou: a partida e as duas arrancadas (assets/js/main.js) */
+.is-live .order__mark {
+  position: absolute;
+  top: calc(var(--at) * 1svh);
+  left: 0;
+  display: block;
+  width: 1px;
+  height: 1px;
+}
+
+/* o palco cobre a tela inteira mesmo com a barra do navegador recolhida (lvh);
+   o desenho usa a tela com a barra aberta (svh), então nada muda de lugar */
 .is-live .order__stage {
   position: sticky;
   top: 0;
   display: block;
-  height: 100svh;
+  height: 100lvh;
   padding: 0;
 }
 
-.is-live .order__night {
-  position: absolute;
-  inset: 0;
-  display: block;
-  background: var(--gradient-night);
-}
-
-.is-live .order__swirl {
-  --swirl: max(118vmin, 64rem);
-  position: absolute;
-  top: calc(50% + var(--hub) - var(--swirl) / 2);
-  left: calc(50% - var(--swirl) / 2);
-  display: block;
-  width: var(--swirl);
-  max-width: none;
-  height: var(--swirl);
-}
-
-/* a onda: um anel menta, uma faixa de céu e a luz branca que toma a tela */
+.is-live .order__night,
 .is-live .order__day {
   position: absolute;
   inset: 0;
   display: block;
 }
 
+.is-live .order__night {
+  background: var(--gradient-night);
+}
+
+/* a onda: um anel que abre caminho e a luz que toma a tela */
 .is-live .order__day::before,
 .is-live .order__day::after {
   content: "";
   position: absolute;
-  top: calc(50% + var(--hub) - var(--light) / 2);
-  left: calc(50% - var(--light) / 2);
-  width: var(--light);
-  height: var(--light);
+  top: calc(var(--hub) - var(--glow) / 2);
+  left: calc(50% - var(--glow) / 2);
+  width: var(--glow);
+  height: var(--glow);
   border-radius: 50%;
+  will-change: transform;
 }
 
 .is-live .order__day::before {
-  border: 2.4vmax solid var(--color-brand-mint);
-  background-color: var(--line-from);
+  background: radial-gradient(closest-side, transparent 74%, var(--line-from) 80%, var(--color-brand-mint) 90%, transparent 100%);
 }
 
 .is-live .order__day::after {
-  background-color: var(--color-ground);
+  background: radial-gradient(closest-side, var(--color-ground) 66%, var(--blue-100) 78%, rgb(95 178 255 / 0.5) 89%, transparent 100%);
+}
+
+.is-live .order__swirl {
+  --swirl: max(118vmin, 62rem);
+  position: absolute;
+  top: calc(var(--hub) - var(--swirl) / 2);
+  left: calc(50% - var(--swirl) / 2);
+  z-index: 2;
+  display: block;
+  width: var(--swirl);
+  max-width: none;
+  height: var(--swirl);
 }
 
 .is-live .order__head {
   position: absolute;
-  inset: 0;
-  z-index: 3;
+  inset: 0 0 auto;
+  z-index: 4;
   max-width: none;
+  height: 100svh;
   pointer-events: none;
 }
 
@@ -449,22 +476,58 @@
 
 .is-live .order__phone {
   top: var(--head-h);
-  transform-origin: 50% 30%;
+  z-index: 2;
+  transform-origin: 50% 40%;
 }
 
-/* a abertura do aplicativo: some quando tudo já entrou */
+/* a energia que se junta atrás do aparelho enquanto ele puxa tudo */
+.is-live .order__phone::before {
+  --halo: calc(var(--phone) * 2.4);
+  content: "";
+  position: absolute;
+  top: calc(var(--hub) - var(--head-h) - var(--halo) / 2);
+  left: calc(50% - var(--halo) / 2);
+  z-index: -1;
+  width: var(--halo);
+  height: var(--halo);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(31 224 171 / 0.75), rgb(95 178 255 / 0.4) 52%, transparent);
+}
+
+/* a abertura do aplicativo: a tela azul com o símbolo, que acende branca e revela o dia */
 .is-live .order__splash {
   position: absolute;
   inset: calc(14px * var(--phone-s));
   display: block;
+  overflow: clip;
   border-radius: calc(62px * var(--phone-s));
   background: var(--gradient-royal);
+}
+
+.is-live .order__splash::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-white);
+}
+
+/* a câmera continua no lugar durante a abertura e o clarão */
+.is-live .order__splash::before {
+  content: "";
+  position: absolute;
+  top: calc(12px * var(--phone-s));
+  left: calc(50% - 62px * var(--phone-s));
+  z-index: 1;
+  width: calc(124px * var(--phone-s));
+  height: calc(36px * var(--phone-s));
+  border-radius: calc(18px * var(--phone-s));
+  background-color: var(--device-island);
 }
 
 /* o símbolo fica no miolo, para onde tudo é puxado */
 .is-live .order__splash img {
   position: absolute;
-  top: calc(min(100svh - var(--head-h), 902px * var(--phone-s)) / 2 - 14px * var(--phone-s));
+  top: calc(var(--hub) - var(--head-h) - 14px * var(--phone-s));
   left: 24%;
   width: 52%;
   height: auto;
@@ -480,69 +543,68 @@
 .is-live .order__bits {
   position: absolute;
   inset: 0;
-  z-index: 2;
   display: block;
 }
 
-.is-live .bit {
-  /* o lugar certo, medido do centro do palco */
-  --cx: calc(var(--side) * (var(--phone) / 2 + var(--air) + var(--cell-w) / 2) + var(--outer) * (var(--cell-w) + var(--gap)));
-  --cy: calc(var(--head-h) + (var(--cell-h) + var(--gap)) * var(--row) + var(--cell-h) / 2 - 50svh);
-  /* onde a peça está solta, em volta do miolo: distância e ângulo */
+/* o papel, preso ao miolo pela distância dele até lá */
+.is-live .bit__thing {
   --dx: calc(var(--x) * 1vw);
-  --dy: calc(var(--y) * 1svh - var(--hub));
+  --dy: calc(var(--y) * 1svh + 50svh - var(--hub));
   --r: var(--dr);
   --w: var(--dw);
-  --far: hypot(var(--dx), var(--dy));
-  --at: atan2(var(--dy), var(--dx));
+  --tilt: 44deg;
   position: absolute;
-  top: calc(50% + var(--cy) - var(--cell-h) / 2);
-  left: calc(50% + var(--cx) - var(--cell-w) / 2);
-  width: var(--cell-w);
-  height: var(--cell-h);
-}
-
-.is-live .bit__turn {
-  position: relative;
-  transform: perspective(60rem) rotateZ(0deg) rotateY(180deg);
-  transform-style: preserve-3d;
-}
-
-.is-live .bit__thing,
-.is-live .bit__card {
-  backface-visibility: hidden;
-}
-
-.is-live .bit__thing {
-  position: absolute;
-  top: 50%;
+  top: var(--hub);
   left: 50%;
+  z-index: 3;
   display: block;
   width: calc(var(--w) * var(--u));
   height: auto;
-  transform: translate(-50%, -50%);
+  translate: -50% -50%;
 }
 
+.bit:nth-child(even) { --tilt: -36deg; }
+
+/* o cartão, já no lugar certo; sai de trás do aparelho e corre só na horizontal */
 .is-live .bit__card {
+  --cx: calc(var(--side) * (var(--phone) / 2 + var(--air) + var(--cell-w) / 2) + var(--outer) * (var(--cell-w) + var(--gap)));
+  --from-x: calc(var(--side) * (var(--phone) - var(--cell-w)) / 2 - var(--side) * 1rem - var(--cx));
+  --from-y: 0px;
+  --from-s: 0.9;
   position: absolute;
-  inset: 0;
-  transform: rotateY(180deg);
+  top: calc(var(--head-h) + (var(--cell-h) + var(--gap)) * var(--row));
+  left: calc(50% + var(--cx) - var(--cell-w) / 2);
+  z-index: 1;
+  width: var(--cell-w);
 }
 
 @media (max-width: 61.99rem) {
   .order.is-live {
     /* 1px do desenho feito em 390 x 664 */
     --u: min(100vw / 390, 100svh / 664);
-    height: 340svh;
+    height: calc(100lvh + 120svh);
   }
 
-  .is-live .bit {
-    --cx: calc(var(--col) * (var(--cell-w) + var(--gap)));
-    --cy: calc(var(--head-h) + var(--bar) + (var(--cell-h) + var(--gap)) * var(--row) + var(--cell-h) / 2 - 50svh);
+  .is-live .order__swirl {
+    --swirl: 190vw;
+  }
+
+  .is-live .bit__thing {
     --dx: calc(var(--mx) * 1vw);
-    --dy: calc(var(--my) * 1svh - var(--hub));
+    --dy: calc(var(--my) * 1svh + 50svh - var(--hub));
     --r: var(--mr);
     --w: var(--mw);
+  }
+
+  /* no celular os cartões são a tela de início do aparelho: abrem do miolo para fora */
+  .is-live .bit__card {
+    --cx: calc(var(--col) * (var(--cell-w) + var(--gap)));
+    --top: calc(var(--head-h) + var(--bar) + (var(--cell-h) + var(--gap)) * var(--row));
+    --from-x: calc(var(--cx) * -0.78);
+    --from-y: calc((var(--hub) - var(--top) - var(--cell-h) / 2) * 0.78);
+    --from-s: 0.22;
+    top: var(--top);
+    z-index: 3;
   }
 }
 
@@ -553,136 +615,178 @@
   }
 }
 
-/* solta > espiral até o miolo > de lá, em linha reta, até o lugar certo */
-@keyframes order-path {
-  from {
-    transform: translate(calc(-1 * var(--cx)), calc(var(--hub) - var(--cy))) rotate(var(--at)) translateX(var(--far)) rotate(calc(-1 * var(--at))) scale(1);
-    animation-timing-function: cubic-bezier(0.55, 0.05, 0.75, 0.6);
-  }
-  58% {
-    transform: translate(calc(-1 * var(--cx)), calc(var(--hub) - var(--cy))) rotate(calc(var(--at) + 230deg)) translateX(0px) rotate(calc(-1 * var(--at) - 230deg)) scale(0.04);
-    animation-timing-function: cubic-bezier(0.18, 0.9, 0.3, 1.14);
-  }
-  to {
-    transform: translate(0px, 0px) rotate(calc(var(--at) + 230deg)) translateX(0px) rotate(calc(-1 * var(--at) - 230deg)) scale(1);
+/* os papéis formam três braços e cada braço segue uma linha da espiral: --n é o lugar na fila */
+.bit { --n: 0; --lag: 0; }
+
+@media (min-width: 62rem) {
+  .bit:nth-child(1) { --n: 0.3; }
+  .bit:nth-child(8) { --n: 0.6; }
+  .bit:nth-child(11) { --n: 1; }
+  .bit:nth-child(5) { --n: 1.3; }
+  .bit:nth-child(4) { --n: 1.6; }
+  .bit:nth-child(7) { --n: 2; }
+  .bit:nth-child(6) { --n: 2.3; }
+  .bit:nth-child(3) { --n: 2.6; }
+  .bit:nth-child(12) { --n: 3; }
+  .bit:nth-child(10) { --n: 3.3; }
+  .bit:nth-child(2) { --n: 3.6; }
+}
+
+@media (max-width: 61.99rem) {
+  .bit:nth-child(1) { --n: 0.3; }
+  .bit:nth-child(12) { --n: 0.6; }
+  .bit:nth-child(6) { --n: 1; }
+  .bit:nth-child(4) { --n: 1.3; }
+  .bit:nth-child(3) { --n: 1.6; }
+  .bit:nth-child(7) { --n: 2; }
+  .bit:nth-child(5) { --n: 2.3; }
+  .bit:nth-child(10) { --n: 2.6; }
+  .bit:nth-child(8) { --n: 3; }
+  .bit:nth-child(11) { --n: 3.3; }
+  .bit:nth-child(2) { --n: 3.6; }
+}
+
+/* ordem de chegada: o cartão de fora sai antes, para nunca passar por cima do de dentro */
+@media (min-width: 62rem) {
+  .bit { --lag: calc(var(--row) * 1.4 + 1.2 - var(--outer) * var(--side) * 1.2); }
+}
+
+/* no celular é igual: as pontas abrem antes do miolo */
+@media (max-width: 61.99rem) {
+  .bit { --lag: calc(var(--late, 0) + 0.8 - 0.8 * var(--col) * var(--col)); }
+  .bit:nth-child(n + 4):nth-child(-n + 9) { --late: 1; }
+}
+
+.is-live .order__ask { animation: order-ask 260ms ease-in both paused; }
+.is-live .order__phone { animation: order-phone 2850ms linear 100ms both paused; }
+.is-live .order__phone::before { animation: order-halo 2400ms linear 100ms both paused; }
+.is-live .order__splash { animation: order-fade 320ms ease-out calc(var(--wave) + 170ms) both paused; }
+.is-live .order__splash::after { animation: order-flash 130ms ease-in calc(var(--wave) - 80ms) both paused; }
+.is-live .order__splash img { animation: order-charge var(--wave) linear both paused; }
+.is-live .order__swirl { animation: order-swirl calc(var(--wave) - 60ms) linear 60ms both paused; }
+.is-live .order__day::before { animation: order-ring 900ms cubic-bezier(0.25, 0.4, 0.3, 1) var(--wave) both paused; }
+.is-live .order__day::after { animation: order-light 860ms cubic-bezier(0.3, 0.15, 0.25, 1) calc(var(--wave) + 40ms) both paused; }
+.is-live .order__night { animation: order-fade 60ms linear calc(var(--wave) + 900ms) both paused; }
+.is-live .order__wires i { animation: order-wire 620ms var(--ease-out) calc(var(--wave) + 60ms + var(--row) * 60ms) both paused; }
+.is-live .bit__card { animation: order-arrive 760ms cubic-bezier(0.22, 1.18, 0.36, 1) calc(var(--wave) + 70ms + var(--lag) * 45ms) both paused; }
+.is-live .order__answer > * { animation: order-answer 560ms var(--ease-out) calc(var(--wave) + 520ms) both paused; }
+.is-live .order__answer > * + * { animation-delay: calc(var(--wave) + 640ms); }
+.is-live .bit__thing { animation: order-pull 1560ms linear calc(60ms + var(--n) * 150ms) both paused; }
+
+/* onde o navegador anima pela rolagem, os papéis chegam cada um numa velocidade */
+@supports (animation-timeline: view()) {
+  .is-live .bit__thing {
+    animation:
+      order-drift 1ms var(--ease-out) both,
+      order-pull 1560ms linear calc(60ms + var(--n) * 150ms) both paused;
+    animation-timeline: --order, auto;
+    animation-range: entry 0% entry 105%, normal;
   }
 }
 
-@keyframes order-turn {
-  from {
-    transform: perspective(60rem) rotateZ(var(--r)) rotateY(0deg);
-    animation-timing-function: ease-in;
-  }
-  57.9% {
-    transform: perspective(60rem) rotateZ(calc(var(--r) + 150deg)) rotateY(0deg);
-  }
-  58% {
-    transform: perspective(60rem) rotateZ(calc(var(--r) * -1)) rotateY(40deg);
-    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
-  }
-  88%,
-  to {
-    transform: perspective(60rem) rotateZ(0deg) rotateY(180deg);
-  }
+@keyframes order-drift {
+  from { translate: calc(-50% + var(--x) * 0.5vw) calc(-50% + var(--y) * 0.5svh + 26svh); }
+}
+
+/* recua, entra na espiral e some na tela */
+@keyframes order-pull {
+  0% { transform: rotate(0deg) translate(calc(var(--dx) * 1), calc(var(--dy) * 1)) rotate(0deg) perspective(50rem) rotateX(calc(var(--tilt) * 0)) rotateY(calc(var(--tilt) * 0)) rotateZ(calc(var(--r) + 0deg)) scale(1); }
+  10% { transform: rotate(-3deg) translate(calc(var(--dx) * 1.025), calc(var(--dy) * 1.025)) rotate(3deg) perspective(50rem) rotateX(calc(var(--tilt) * 0)) rotateY(calc(var(--tilt) * 0)) rotateZ(calc(var(--r) + -1.5deg)) scale(1.019); }
+  20% { transform: rotate(-6deg) translate(calc(var(--dx) * 1.05), calc(var(--dy) * 1.05)) rotate(6deg) perspective(50rem) rotateX(calc(var(--tilt) * 0)) rotateY(calc(var(--tilt) * 0)) rotateZ(calc(var(--r) + -3deg)) scale(1.03); }
+  33% { transform: rotate(-3.7deg) translate(calc(var(--dx) * 1.032), calc(var(--dy) * 1.032)) rotate(3.7deg) perspective(50rem) rotateX(calc(var(--tilt) * 0.51)) rotateY(calc(var(--tilt) * -0.77)) rotateZ(calc(var(--r) + -1.8deg)) scale(1.024); }
+  45% { transform: rotate(4.5deg) translate(calc(var(--dx) * 0.973), calc(var(--dy) * 0.973)) rotate(-4.5deg) perspective(50rem) rotateX(calc(var(--tilt) * 0.86)) rotateY(calc(var(--tilt) * -0.83)) rotateZ(calc(var(--r) + 2.2deg)) scale(0.98); }
+  55% { transform: rotate(17.3deg) translate(calc(var(--dx) * 0.887), calc(var(--dy) * 0.887)) rotate(-17.3deg) perspective(50rem) rotateX(calc(var(--tilt) * 0.99)) rotateY(calc(var(--tilt) * -0.34)) rotateZ(calc(var(--r) + 8.7deg)) scale(0.914); }
+  64% { transform: rotate(35.4deg) translate(calc(var(--dx) * 0.776), calc(var(--dy) * 0.776)) rotate(-35.4deg) perspective(50rem) rotateX(calc(var(--tilt) * 0.97)) rotateY(calc(var(--tilt) * 0.28)) rotateZ(calc(var(--r) + 17.7deg)) scale(0.828); }
+  72% { transform: rotate(59deg) translate(calc(var(--dx) * 0.652), calc(var(--dy) * 0.652)) rotate(-59deg) perspective(50rem) rotateX(calc(var(--tilt) * 0.84)) rotateY(calc(var(--tilt) * 0.73)) rotateZ(calc(var(--r) + 29.5deg)) scale(0.727); }
+  79% { transform: rotate(88.7deg) translate(calc(var(--dx) * 0.521), calc(var(--dy) * 0.521)) rotate(-88.7deg) perspective(50rem) rotateX(calc(var(--tilt) * 0.65)) rotateY(calc(var(--tilt) * 0.9)) rotateZ(calc(var(--r) + 44.3deg)) scale(0.618); }
+  85% { transform: rotate(125.1deg) translate(calc(var(--dx) * 0.392), calc(var(--dy) * 0.392)) rotate(-125.1deg) perspective(50rem) rotateX(calc(var(--tilt) * 0.45)) rotateY(calc(var(--tilt) * 0.83)) rotateZ(calc(var(--r) + 62.5deg)) scale(0.504); }
+  90% { transform: rotate(169.4deg) translate(calc(var(--dx) * 0.272), calc(var(--dy) * 0.272)) rotate(-169.4deg) perspective(50rem) rotateX(calc(var(--tilt) * 0.25)) rotateY(calc(var(--tilt) * 0.64)) rotateZ(calc(var(--r) + 84.7deg)) scale(0.392); }
+  94% { transform: rotate(222.6deg) translate(calc(var(--dx) * 0.169), calc(var(--dy) * 0.169)) rotate(-222.6deg) perspective(50rem) rotateX(calc(var(--tilt) * 0.09)) rotateY(calc(var(--tilt) * 0.41)) rotateZ(calc(var(--r) + 111.3deg)) scale(0.287); }
+  97% { opacity: 1; transform: rotate(285.2deg) translate(calc(var(--dx) * 0.087), calc(var(--dy) * 0.087)) rotate(-285.2deg) perspective(50rem) rotateX(calc(var(--tilt) * 0)) rotateY(calc(var(--tilt) * 0.21)) rotateZ(calc(var(--r) + 142.6deg)) scale(0.193); }
+  100% { opacity: 0; transform: rotate(404.3deg) translate(calc(var(--dx) * 0), calc(var(--dy) * 0)) rotate(-404.3deg) perspective(50rem) rotateX(calc(var(--tilt) * 0)) rotateY(calc(var(--tilt) * 0)) rotateZ(calc(var(--r) + 202.2deg)) scale(0.06); }
 }
 
 @keyframes order-swirl {
-  from { opacity: 0; transform: rotate(-40deg) scale(1.3); }
-  28% { opacity: 1; }
-  72% { opacity: 1; transform: rotate(210deg) scale(0.52); }
-  to { opacity: 0; transform: rotate(330deg) scale(0.06); }
+  0% { opacity: 0; transform: rotate(-20deg) scale(1.12); }
+  12% { opacity: 1; transform: rotate(-19.3deg) scale(1.113); }
+  30% { opacity: 1; transform: rotate(-13.8deg) scale(1.058); }
+  46% { opacity: 1; transform: rotate(-1.9deg) scale(0.946); }
+  60% { opacity: 1; transform: rotate(17deg) scale(0.791); }
+  72% { opacity: 1; transform: rotate(43.7deg) scale(0.611); }
+  82% { opacity: 1; transform: rotate(79.6deg) scale(0.424); }
+  90% { opacity: 1; transform: rotate(127.3deg) scale(0.25); }
+  96% { opacity: 0.8; transform: rotate(190.7deg) scale(0.105); }
+  100% { opacity: 0; transform: rotate(227.3deg) scale(0.05); }
 }
 
-/* chegando na tela, cada papel anda numa velocidade */
-@keyframes order-drift {
-  from { translate: calc(var(--x) * 0.5vw) calc(var(--y) * 0.5svh + 26svh); }
-}
-
-@keyframes order-ask { to { opacity: 0; transform: scale(0.8); } }
-@keyframes order-light { from { transform: scale(0); } }
-@keyframes order-answer { from { opacity: 0; transform: translateY(2.5rem); } }
-@keyframes order-splash { to { opacity: 0; } }
+@keyframes order-ask { to { opacity: 0; transform: translateY(-1rem) scale(0.94); } }
+@keyframes order-fade { to { opacity: 0; } }
+@keyframes order-flash { from { opacity: 0; } }
 @keyframes order-wire { from { transform: scaleX(0); } }
+@keyframes order-answer { from { opacity: 0; transform: translateY(1.75rem); } }
 
+/* sobe, segura o ar, solta */
 @keyframes order-phone {
-  from { transform: translateY(95svh) rotate(-9deg); animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
-  58% { transform: translateY(0) rotate(0deg) scale(1); animation-timing-function: ease-in-out; }
-  84% { transform: translateY(0) rotate(0deg) scale(1.07); animation-timing-function: ease-out; }
+  from { transform: translateY(105%) rotate(-8deg) scale(1); animation-timing-function: cubic-bezier(0.16, 0.9, 0.3, 1); }
+  34% { transform: translateY(0) rotate(0deg) scale(1); animation-timing-function: ease-in-out; }
+  62% { transform: translateY(0) rotate(0deg) scale(1); animation-timing-function: ease-in; }
+  74.5% { transform: translateY(0) rotate(0deg) scale(0.95); animation-timing-function: cubic-bezier(0.2, 0.8, 0.4, 1); }
+  84% { transform: translateY(0) rotate(0deg) scale(1.04); animation-timing-function: ease-in-out; }
   to { transform: translateY(0) rotate(0deg) scale(1); }
 }
 
-/* pelo relógio: navegador sem rolagem animada toca a história uma vez, quando o palco aparece */
-.is-live .bit { animation: order-path 3.4s linear calc(0.3s + var(--i) * 40ms) both; }
-.is-live .bit__turn { animation: order-turn 3.4s linear calc(0.3s + var(--i) * 40ms) both; }
-.is-live .order__swirl { animation: order-swirl 2.4s linear 0.2s both; }
-.is-live .order__ask { animation: order-ask 0.6s ease-in 0.3s both; }
-.is-live .order__phone { animation: order-phone 2.4s linear 0.2s both; }
-.is-live .order__splash { animation: order-splash 0.35s linear 2.3s both; }
-.is-live .order__day::before { animation: order-light 0.9s cubic-bezier(0.5, 0, 0.6, 1) 2.2s both; }
-.is-live .order__day::after { animation: order-light 0.9s cubic-bezier(0.6, 0, 0.6, 1) 2.35s both; }
-.is-live .order__answer { animation: order-answer 0.7s var(--ease-out) 3.2s both; }
-.is-live .order__wires i { animation: order-wire 0.6s var(--ease-out) 3.9s both; }
-
-.order.is-waiting * ,
-.order.is-waiting *::before,
-.order.is-waiting *::after { animation-play-state: paused !important; }
-
-/* com rolagem animada, a pessoa dirige: para, volta e avança no dedo */
-@supports (animation-timeline: view()) {
-  .is-live .bit,
-  .is-live .bit__turn,
-  .is-live .order__swirl,
-  .is-live .order__ask,
-  .is-live .order__phone,
-  .is-live .order__splash,
-  .is-live .order__day::before,
-  .is-live .order__day::after,
-  .is-live .order__answer,
-  .is-live .order__wires i {
-    animation-duration: 1ms;
-    animation-delay: 0s;
-    animation-timeline: --order;
-  }
-
-  .is-live .bit,
-  .is-live .bit__turn {
-    animation-range: contain calc(5% + var(--i) * 0.55%) contain calc(72% + var(--i) * 0.7%);
-  }
-
-  .is-live .bit__thing {
-    animation: order-drift 1ms var(--ease-out) both;
-    animation-timeline: --order;
-    animation-range: entry 0% entry 105%;
-  }
-
-  .is-live .order__ask { animation-range: contain 6% contain 20%; }
-  .is-live .order__swirl { animation-range: contain 9% contain 50%; }
-  .is-live .order__phone { animation-range: contain 8% contain 54%; }
-  .is-live .order__splash { animation-range: contain 47% contain 54%; }
-  .is-live .order__day::before { animation-range: contain 44% contain 60%; }
-  .is-live .order__day::after { animation-range: contain 47% contain 64%; }
-  .is-live .order__answer { animation-range: contain 58% contain 72%; }
-  .is-live .order__wires i { animation-range: contain 78% contain 89%; }
+@keyframes order-halo {
+  from, 28% { opacity: 0; transform: scale(0.5); }
+  88% { opacity: 0.9; transform: scale(1); }
+  91% { opacity: 1; transform: scale(1.08); }
+  to { opacity: 0; transform: scale(1.5); }
 }
 
-@supports not (animation-timeline: view()) {
-  .order.is-live { height: auto; }
-  .is-live .order__stage { position: relative; }
+/* cada papel que entra dá um empurrão no símbolo */
+@keyframes order-charge {
+  from, 62% { transform: scale(1); }
+  70% { transform: scale(1.12); }
+  75% { transform: scale(1.06); }
+  83% { transform: scale(1.22); }
+  88% { transform: scale(1.14); }
+  to { transform: scale(1.4); }
+}
+
+@keyframes order-ring {
+  from { opacity: 1; transform: scale(0); }
+  45% { opacity: 1; }
+  to { opacity: 0; transform: scale(6.6); }
+}
+
+@keyframes order-light {
+  from { transform: scale(0); }
+  to { transform: scale(6); }
+}
+
+@keyframes order-arrive {
+  from { opacity: 0; transform: translate(var(--from-x), var(--from-y)) scale(var(--from-s)); }
+  8% { opacity: 1; }
+  to { opacity: 1; transform: translate(0px, 0px) scale(1); }
 }
 
 /* ==========================================================================
    3. Por dentro: leque de telas
    ========================================================================== */
-@property --o {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
-}
-
 .inside {
+  --clock: running;
   display: grid;
   gap: var(--space-10);
   overflow-x: clip;
+}
+
+/* o relógio espera: leque fora da tela, dedo no leque, mouse nas abas ou no texto, teclado na seção */
+.inside.is-away { --clock: paused; }
+.inside:has(.fan:active) { --clock: paused; }
+.inside:has(:focus-visible:not(.turn)) { --clock: paused; }
+
+/* só com mouse: no toque, o hover fica preso no último lugar tocado */
+@media (hover: hover) {
+  .inside:has(.inside__tabs:hover, .inside__text:hover) { --clock: paused; }
 }
 
 .inside__copy {
@@ -706,6 +810,8 @@ html:not(.js) .inside__tabs {
 }
 
 .inside__tab {
+  position: relative;
+  isolation: isolate;
   flex: none;
   min-height: var(--control-h-sm);
   padding: var(--space-1) var(--space-4);
@@ -719,6 +825,7 @@ html:not(.js) .inside__tabs {
   text-align: left;
   color: var(--color-text-muted);
   cursor: pointer;
+  overflow: hidden;
 }
 
 .inside__tab:hover,
@@ -729,6 +836,59 @@ html:not(.js) .inside__tabs {
 .inside__tab[aria-selected="true"] {
   background-color: var(--color-text);
   color: var(--color-ground);
+}
+
+/* girando sozinho, a aba escolhida é o relógio: enche em --dur-turn e, cheia, passa a vez */
+.is-turning .inside__tab[aria-selected="true"] {
+  background-color: var(--color-text-muted);
+}
+
+.is-turning .inside__tab[aria-selected="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--color-text);
+  transform-origin: 0 50%;
+  animation: turn var(--dur-turn) linear both var(--clock);
+}
+
+@keyframes turn {
+  from { transform: scaleX(0); }
+}
+
+.inside__foot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-h-sm);
+}
+
+/* "Pausar" e "Girar" moram no mesmo lugar: trocar o rótulo não empurra nada */
+.turn {
+  display: inline-grid;
+  flex: none;
+  margin-left: calc(-1 * var(--space-4));
+}
+
+.turn[hidden] {
+  display: none;
+}
+
+.turn > span {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.turn__stop,
+.is-turning .turn__go {
+  visibility: hidden;
+}
+
+.is-turning .turn__stop {
+  visibility: visible;
 }
 
 .inside__text {
@@ -756,11 +916,27 @@ html:not(.js) .inside__tabs {
 }
 
 .js .fan {
+  --near: 56%;  /* onde param os vizinhos */
+  --far: 92%;   /* onde param os de fora */
   position: relative;
   display: grid;
   justify-items: center;
   overflow: visible;
   touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Aqui ficam as poses de repouso. O caminho entre elas é calculado em assets/js/main.js,
+   que usa estas mesmas medidas: quem mudar um lugar muda o outro. */
+.js .fan .device {
+  --veil: 0.62;
+  grid-area: 1 / 1;
+  z-index: 0;
+  transform: translateX(var(--far)) scale(0.66);
+  opacity: 0;
+  visibility: hidden;
+  cursor: pointer;
 }
 
 /* véu: escurece quem está atrás sem deixar um aparelho aparecer através do outro */
@@ -770,64 +946,71 @@ html:not(.js) .inside__tabs {
   inset: 0;
   border-radius: calc(76px * var(--s));
   background-color: var(--color-ground);
-  opacity: 0.62;
-  transition: opacity var(--dur-slow) var(--ease-out);
+  opacity: var(--veil);
 }
 
-.js .fan .device[data-offset="1"]::after,
-.js .fan .device[data-offset="-1"]::after {
-  opacity: 0.34;
+.js .fan .device[data-offset="0"],
+.js .fan .device[data-offset="1"],
+.js .fan .device[data-offset="-1"],
+.js .fan .device[data-offset="2"],
+.js .fan .device[data-offset="-2"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+.js .fan .device[data-offset="0"] {
+  --veil: 0;
+  z-index: 4;
+  transform: none;
+  cursor: grab;
 }
 
 .js .fan .device[data-offset="0"]::after {
-  opacity: 0;
   pointer-events: none;
 }
 
-.js .fan .device {
-  grid-area: 1 / 1;
-  cursor: pointer;
-  transform: translateX(calc(var(--o) * 62%)) scale(0.6);
-  opacity: 0;
-  visibility: hidden;
-  z-index: 0;
-  transition:
-    transform var(--dur-slow) var(--ease-out),
-    opacity var(--dur-slow) var(--ease-out),
-    visibility 0s linear var(--dur-slow);
-}
-
-.js .fan .device[data-offset="2"],
-.js .fan .device[data-offset="-2"],
-.js .fan .device[data-offset="1"],
-.js .fan .device[data-offset="-1"],
-.js .fan .device[data-offset="0"] {
-  visibility: visible;
-  transition:
-    transform var(--dur-slow) var(--ease-out),
-    opacity var(--dur-slow) var(--ease-out),
-    visibility 0s;
-}
-
-.js .fan .device[data-offset="2"],
-.js .fan .device[data-offset="-2"] {
-  transform: translateX(calc(var(--o) * 46%)) rotate(calc(var(--o) * 5deg)) scale(0.76);
-  opacity: 1;
-  z-index: 1;
-}
-
-.js .fan .device[data-offset="1"],
-.js .fan .device[data-offset="-1"] {
-  transform: translateX(calc(var(--o) * 56%)) rotate(calc(var(--o) * 5deg)) scale(0.88);
-  opacity: 1;
-  z-index: 2;
-}
-
-.js .fan .device[data-offset="0"] {
-  transform: none;
-  opacity: 1;
+.js .fan .device[data-offset="1"] {
+  --veil: 0.34;
   z-index: 3;
-  cursor: default;
+  transform: translateX(var(--near)) rotate(5deg) scale(0.88);
+}
+
+.js .fan .device[data-offset="-1"] {
+  --veil: 0.34;
+  z-index: 3;
+  transform: translateX(calc(-1 * var(--near))) rotate(-5deg) scale(0.88);
+}
+
+.js .fan .device[data-offset="2"] {
+  z-index: 2;
+  transform: translateX(var(--far)) rotate(10deg) scale(0.76);
+}
+
+.js .fan .device[data-offset="-2"] {
+  z-index: 2;
+  transform: translateX(calc(-1 * var(--far))) rotate(-10deg) scale(0.76);
+}
+
+.js .fan:active .device[data-offset="0"] {
+  cursor: grabbing;
+}
+
+/* com a seção na tela, cada aparelho já fica pronto na placa de vídeo: o giro começa sem engasgo */
+.js .inside:not(.is-away) .fan .device {
+  will-change: transform;
+}
+
+/* o texto antigo sai antes de o novo entrar: nunca há duas frases uma sobre a outra */
+.js .inside .swap > * {
+  transition:
+    opacity var(--dur-quick) var(--ease-out),
+    visibility 0s linear var(--dur-quick);
+}
+
+.js .inside .swap > .is-active {
+  transition:
+    opacity var(--dur-medium) var(--ease-out) var(--dur-fast),
+    visibility 0s linear var(--dur-fast);
 }
 
 @media (min-width: 62rem) {
@@ -839,17 +1022,15 @@ html:not(.js) .inside__tabs {
 
   /* o leque fica à direita e abre conforme sobra largura: nunca passa por cima do texto */
   .fan {
-    --far: clamp(6.625rem, 6.625rem + (100vw - 64rem) * 0.09, 9rem);
     padding-left: 7.5rem;
+  }
+
+  .js .fan {
+    --far: clamp(13.25rem, 13.25rem + (100vw - 64rem) * 0.18, 18rem);
   }
 
   .fan .device {
     --s: 0.8;
-  }
-
-  .js .fan .device[data-offset="2"],
-  .js .fan .device[data-offset="-2"] {
-    transform: translateX(calc(var(--o) * var(--far))) rotate(calc(var(--o) * 5deg)) scale(0.76);
   }
 
   .inside__tabs {
@@ -882,11 +1063,20 @@ html:not(.js) .inside__tabs {
 }
 
 .talk__panel {
+  --clock: running;
   display: grid;
   gap: var(--space-8);
   padding: var(--space-10) var(--space-5) 0;
   border-radius: var(--radius-2xl);
   background: var(--gradient-royal);
+}
+
+/* o relógio espera: seção fora da tela, teclado nela ou mouse lendo uma conversa */
+.talk__panel.is-away { --clock: paused; }
+.talk__panel:has(:focus-visible:not(.turn)) { --clock: paused; }
+
+@media (hover: hover) {
+  .talk__panel:has(.talk__pick:hover, .talk__stage:hover) { --clock: paused; }
 }
 
 .talk__copy {
@@ -908,6 +1098,9 @@ html:not(.js) .talk__pick {
 }
 
 .pick {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
   grid-template-columns: 3.5rem minmax(0, 1fr);
   align-items: center;
@@ -915,7 +1108,7 @@ html:not(.js) .talk__pick {
   padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
   border: 0;
   border-radius: var(--radius-lg);
-  background-color: transparent;
+  background-color: var(--color-tint-hover-soft);
   color: var(--color-text);
   text-align: left;
   cursor: pointer;
@@ -924,13 +1117,32 @@ html:not(.js) .talk__pick {
 
 .pick:hover,
 .pick.is-hover {
-  background-color: var(--color-tint-hover-soft);
+  background-color: var(--color-fill-2);
   transition-duration: var(--dur-quick);
 }
 
 .pick[aria-selected="true"] {
   background-color: var(--color-surface-raised);
   color: var(--color-ink);
+}
+
+/* passando sozinho, a opção escolhida enche a linha de conexão em --dur-turn e passa a vez */
+.is-turning .pick[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--gradient-line);
+  transform-origin: 0 50%;
+  animation: turn var(--dur-turn) linear both var(--clock);
+}
+
+.talk__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  min-height: var(--control-h-sm);
 }
 
 .pick img {
@@ -1078,9 +1290,17 @@ html:not(.js) .talk__pick {
   }
 
   .talk__copy > .link,
-  .talk__copy > .caption {
+  .talk__copy > .talk__foot {
     order: 2;
     justify-self: center;
+  }
+
+  .talk__foot {
+    justify-content: center;
+  }
+
+  .talk__foot .turn {
+    margin-left: 0;
   }
 
   .pick {
@@ -1335,10 +1555,18 @@ html:not(.js) .talk__pick {
   background-color: var(--color-white);
 }
 
-.tag--rice { --tx: 12; --ty: 22; }
-.tag--beans { --tx: 52; --ty: 14; }
-.tag--chicken { --tx: 44; --ty: 48; }
-.tag--salad { --tx: 8; --ty: 60; }
+.tag--rice { --tx: 8; --ty: 18; }
+.tag--beans { --tx: 53; --ty: 10; }
+.tag--chicken { --tx: 42; --ty: 44; }
+.tag--salad { --tx: 6; --ty: 64; }
+
+@media (max-width: 47.99rem) {
+  .tag {
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-caption);
+  }
+}
 
 .plate__phone {
   display: grid;
@@ -1348,6 +1576,13 @@ html:not(.js) .talk__pick {
 
 .plate__phone .device {
   --s: 0.76;
+}
+
+/* nos celulares mais estreitos o aparelho encolhe para caber inteiro */
+@media (max-width: 22.4rem) {
+  .plate__phone .device {
+    --s: 0.64;
+  }
 }
 
 /* celular: um cartão por assunto, passa no dedo (rolagem nativa).
@@ -1444,10 +1679,10 @@ html:not(.js) .talk__pick {
     --s: 0.82;
   }
 
-  .tag--rice { --tx: 14; --ty: 26; }
-  .tag--beans { --tx: 40; --ty: 20; }
-  .tag--chicken { --tx: 33; --ty: 50; }
-  .tag--salad { --tx: 12; --ty: 58; }
+  .tag--rice { --tx: 21; --ty: 25; }
+  .tag--beans { --tx: 41; --ty: 23; }
+  .tag--chicken { --tx: 39; --ty: 56; }
+  .tag--salad { --tx: 19; --ty: 57; }
 }
 
 @media (min-width: 48rem) {

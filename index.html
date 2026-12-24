@@ -8,6 +8,10 @@
     <!-- PRÉVIA: remova a linha abaixo quando a página for para o domínio final (ver README.md) -->
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#d6e6ff" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Conekta" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
@@ -21,7 +25,9 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
 
+    <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="assets/img/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/pwa/apple-touch-icon.png" />
     <link rel="preload" href="assets/fonts/gabarito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
 
@@ -42,6 +48,8 @@
       <defs>
         <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></symbol>
         <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="3" d="M8.5 7v10M15.5 7v10" /></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8.5 6.6v10.8L17.4 12z" /></symbol>
         <!-- a linha de conexão do logo, do ciano ao menta -->
         <linearGradient id="fio" gradientUnits="objectBoundingBox"><stop stop-color="#5fb2ff" /><stop offset="1" stop-color="#1fe0ab" /></linearGradient>
       </defs>
@@ -211,76 +219,52 @@
             <img class="order__swirl" src="assets/img/cena/espiral.svg" width="1000" height="1000" alt="" loading="lazy" decoding="async" />
             <ul class="order__bits" aria-label="O que cabe no Conekta">
               <li class="bit" style="--i: 0; --x: -37; --y: -29; --dr: -13deg; --dw: 331; --mx: -32; --my: -36; --mr: -12deg; --mw: 149">
-                <div class="bit__turn">
-                  <img class="bit__thing" src="assets/img/vida/bilhete.webp" srcset="assets/img/vida/bilhete-celular.webp 382w, assets/img/vida/bilhete.webp 637w" sizes="(max-width: 61.99rem) 38vw, 23vw" width="318" height="318" alt="" loading="lazy" decoding="async" />
-                  <div class="bit__card"><img src="assets/img/3d/agenda.webp" width="56" height="56" alt="" loading="lazy" decoding="async" /><p><b>Agenda</b><span>Dentista da Júlia, quinta às 14:00</span></p></div>
-                </div>
+                <img class="bit__thing" src="assets/img/vida/bilhete.webp" srcset="assets/img/vida/bilhete-celular.webp 382w, assets/img/vida/bilhete.webp 637w" sizes="(max-width: 61.99rem) 38vw, 23vw" width="318" height="318" alt="" loading="lazy" decoding="async" />
+                <div class="bit__card"><img src="assets/img/3d/agenda.webp" width="56" height="56" alt="" loading="lazy" decoding="async" /><p><b>Agenda</b><span>Dentista da Júlia, quinta às 14:00</span></p></div>
               </li>
               <li class="bit" style="--i: 1; --x: -14; --y: -37; --dr: 6deg; --dw: 431; --mx: 4; --my: -43; --mr: 6deg; --mw: 195">
-                <div class="bit__turn">
-                  <img class="bit__thing" src="assets/img/vida/boleto.webp" srcset="assets/img/vida/boleto-celular.webp 507w, assets/img/vida/boleto.webp 846w" sizes="(max-width: 61.99rem) 50vw, 30vw" width="423" height="237" alt="" loading="lazy" decoding="async" />
-                  <div class="bit__card"><img src="assets/img/3d/dinheiro.webp" width="56" height="56" alt="" loading="lazy" decoding="async" /><p><b>Contas</b><span>Condomínio vence em 05/11</span></p></div>
-                </div>
+                <img class="bit__thing" src="assets/img/vida/boleto.webp" srcset="assets/img/vida/boleto-celular.webp 507w, assets/img/vida/boleto.webp 846w" sizes="(max-width: 61.99rem) 50vw, 30vw" width="423" height="237" alt="" loading="lazy" decoding="async" />
+                <div class="bit__card"><img src="assets/img/3d/dinheiro.webp" width="56" height="56" alt="" loading="lazy" decoding="async" /><p><b>Contas</b><span>Condomínio vence em 05/11</span></p></div>
               </li>
               <li class="bit" style="--i: 2; --x: 15; --y: -34; --dr: -7deg; --dw: 301; --mx: 36; --my: -35; --mr: 11deg; --mw: 139">
-                <div class="bit__turn">
-                  <img class="bit__thing" src="assets/img/vida/polaroide.webp" srcset="assets/img/vida/polaroide-celular.webp 368w, assets/img/vida/polaroide.webp 614w" sizes="(max-width: 61.99rem) 36vw, 21vw" width="307" height="353" alt="" loading="lazy" decoding="async" />
-                  <div class="bit__card"><img src="assets/img/3d/refeicoes.webp" width="56" height="56" alt="" loading="lazy" decoding="async" /><p><b>Refeições</b><span>Janta com 680 kcal</span></p></div>
-                </div>
+                <img class="bit__thing" src="assets/img/vida/polaroide.webp" srcset="assets/img/vida/polaroide-celular.webp 368w, assets/img/vida/polaroide.webp 614w" sizes="(max-width: 61.99rem) 36vw, 21vw" width="307" height="353" alt="" loading="lazy" decoding="async" />
+                <div class="bit__card"><img src="assets/img/3d/refeicoes.webp" width="56" height="56" alt="" loading="lazy" decoding="async" /><p><b>Refeições</b><span>Janta com 570 kcal</span></p></div>
               </li>
               <li class="bit" style="--i: 3; --x: 40; --y: -26; --dr: 12deg; --dw: 307; --mx: -42; --my: -21; --mr: 9deg; --mw: 117">
-                <div class="bit__turn">
-                  <img class="bit__thing" src="assets/img/vida/ficha.webp" srcset="assets/img/vida/ficha-celular.webp 368w, assets/img/vida/ficha.webp 614w" sizes="(max-width: 61.99rem) 30vw, 21vw" width="307" height="376" alt="" loading="lazy" decoding="async" />
-                  <div class="bit__card"><img src="assets/img/3d/treinos.webp" width="56" height="56" alt="" loading="lazy" decoding="async" /><p><b>Treinos</b><span>Treino B, 7 exercícios</span></p></div>
-                </div>
+                <img class="bit__thing" src="assets/img/vida/ficha.webp" srcset="assets/img/vida/ficha-celular.webp 368w, assets/img/vida/ficha.webp 614w" sizes="(max-width: 61.99rem) 30vw, 21vw" width="307" height="376" alt="" loading="lazy" decoding="async" />
+                <div class="bit__card"><img src="assets/img/3d/treinos.webp" width="56" height="56" alt="" loading="lazy" decoding="async" /><p><b>Treinos</b><span>Treino B, 7 exercícios</span></p></div>
               </li>
               <li class="bit" style="--i: 4; --x: -44; --y: 4; --dr: 9deg; --dw: 295; --mx: -37; --my: 27; --mr: -8deg; --mw: 126">
-                <div class="bit__turn">
-                  <img class="bit__thing" src="assets/img/vida/lista.webp" srcset="assets/img/vida/lista-celular.webp 354w, assets/img/vida/lista.webp 590w" sizes="(max-width: 61.99rem) 32vw, 21vw" width="295" height="388" alt="" loading="lazy" decoding="async" />
-                  <div class="bit__card"><img src="assets/img/3d/listas.webp" width="56" height="56" alt="" loading="lazy" decoding="async" /><p><b>Listas</b><span>Mercado da semana, 3 de 7</span></p></div>
-                </div>
+                <img class="bit__thing" src="assets/img/vida/lista.webp" srcset="assets/img/vida/lista-celular.webp 354w, assets/img/vida/lista.webp 590w" sizes="(max-width: 61.99rem) 32vw, 21vw" width="295" height="388" alt="" loading="lazy" decoding="async" />
+                <div class="bit__card"><img src="assets/img/3d/listas.webp" width="56" height="56" alt="" loading="lazy" decoding="async" /><p><b>Listas</b><span>Mercado da semana, 3 de 7</span></p></div>
               </li>
               <li class="bit" style="--i: 5; --x: -26; --y: 30; --dr: -9deg; --dw: 404; --mx: -3; --my: 22; --mr: 6deg; --mw: 178">
-                <div class="bit__turn">
-                  <img class="bit__thing" src="assets/img/vida/carteirinha.webp" srcset="assets/img/vida/carteirinha-celular.webp 466w, assets/img/vida/carteirinha.webp 776w" sizes="(max-width: 61.99rem) 46vw, 28vw" width="388" height="260" alt="" loading="lazy" decoding="async" />
-                  <div class="bit__card"><img src="assets/img/3d/documentos.webp" width="56" height="56" alt="" loading="lazy" decoding="async" /><p><b>Documentos</b><span>Carteirinha do plano</span></p></div>
-                </div>
+                <img class="bit__thing" src="assets/img/vida/carteirinha.webp" srcset="assets/img/vida/carteirinha-celular.webp 466w, assets/img/vida/carteirinha.webp 776w" sizes="(max-width: 61.99rem) 46vw, 28vw" width="388" height="260" alt="" loading="lazy" decoding="async" />
+                <div class="bit__card"><img src="assets/img/3d/documentos.webp" width="56" height="56" alt="" loading="lazy" decoding="async" /><p><b>Documentos</b><span>Carteirinha do plano</span></p></div>
               </li>
               <li class="bit" style="--i: 6; --x: 24; --y: 32; --dr: 8deg; --dw: 460; --mx: 20; --my: 43; --mr: 8deg; --mw: 199">
-                <div class="bit__turn">
-                  <img class="bit__thing" src="assets/img/vida/passagem.webp" srcset="assets/img/vida/passagem-celular.webp 521w, assets/img/vida/passagem.webp 869w" sizes="(max-width: 61.99rem) 51vw, 32vw" width="434" height="226" alt="" loading="lazy" decoding="async" />
-                  <div class="bit__card"><img src="assets/img/3d/milhas.webp" width="56" height="56" alt="" loading="lazy" decoding="async" /><p><b>Milhas</b><span>12.480 pontos até 30/11</span></p></div>
-                </div>
+                <img class="bit__thing" src="assets/img/vida/passagem.webp" srcset="assets/img/vida/passagem-celular.webp 521w, assets/img/vida/passagem.webp 869w" sizes="(max-width: 61.99rem) 51vw, 32vw" width="434" height="226" alt="" loading="lazy" decoding="async" />
+                <div class="bit__card"><img src="assets/img/3d/milhas.webp" width="56" height="56" alt="" loading="lazy" decoding="async" /><p><b>Milhas</b><span>12.480 pontos até 30/11</span></p></div>
               </li>
               <li class="bit" style="--i: 7; --x: 44; --y: 8; --dr: -10deg; --dw: 295; --mx: 38; --my: 27; --mr: 11deg; --mw: 128">
-                <div class="bit__turn">
-                  <img class="bit__thing" src="assets/img/vida/pagina.webp" srcset="assets/img/vida/pagina-celular.webp 368w, assets/img/vida/pagina.webp 614w" sizes="(max-width: 61.99rem) 33vw, 20vw" width="307" height="376" alt="" loading="lazy" decoding="async" />
-                  <div class="bit__card"><img src="assets/img/3d/biblia.webp" width="56" height="56" alt="" loading="lazy" decoding="async" /><p><b>Bíblia</b><span>Salmos 37</span></p></div>
-                </div>
+                <img class="bit__thing" src="assets/img/vida/pagina.webp" srcset="assets/img/vida/pagina-celular.webp 368w, assets/img/vida/pagina.webp 614w" sizes="(max-width: 61.99rem) 33vw, 20vw" width="307" height="376" alt="" loading="lazy" decoding="async" />
+                <div class="bit__card"><img src="assets/img/3d/biblia.webp" width="56" height="56" alt="" loading="lazy" decoding="async" /><p><b>Bíblia</b><span>Salmos 37</span></p></div>
               </li>
               <li class="bit" style="--i: 8; --x: -9; --y: 41; --dr: 5deg; --dw: 408; --mx: -9; --my: 35; --mr: -5deg; --mw: 183">
-                <div class="bit__turn">
-                  <img class="bit__thing" src="assets/img/vida/alarme.webp" srcset="assets/img/vida/alarme-celular.webp 480w, assets/img/vida/alarme.webp 799w" sizes="(max-width: 61.99rem) 47vw, 28vw" width="400" height="177" alt="" loading="lazy" decoding="async" />
-                  <div class="bit__card"><img src="assets/img/3d/habitos.webp" width="56" height="56" alt="" loading="lazy" decoding="async" /><p><b>Hábitos</b><span>3 de 10 feitos hoje</span></p></div>
-                </div>
+                <img class="bit__thing" src="assets/img/vida/alarme.webp" srcset="assets/img/vida/alarme-celular.webp 480w, assets/img/vida/alarme.webp 799w" sizes="(max-width: 61.99rem) 47vw, 28vw" width="400" height="177" alt="" loading="lazy" decoding="async" />
+                <div class="bit__card"><img src="assets/img/3d/habitos.webp" width="56" height="56" alt="" loading="lazy" decoding="async" /><p><b>Hábitos</b><span>3 de 10 feitos hoje</span></p></div>
               </li>
               <li class="bit" style="--i: 9; --x: -42; --y: 42; --dr: -7deg; --dw: 384; --mx: 7; --my: -24; --mr: -5deg; --mw: 183">
-                <div class="bit__turn">
-                  <img class="bit__thing" src="assets/img/vida/alerta.webp" srcset="assets/img/vida/alerta-celular.webp 480w, assets/img/vida/alerta.webp 799w" sizes="(max-width: 61.99rem) 47vw, 27vw" width="400" height="177" alt="" loading="lazy" decoding="async" />
-                  <div class="bit__card"><img src="assets/img/3d/clima.webp" width="56" height="56" alt="" loading="lazy" decoding="async" /><p><b>Clima</b><span>27° e nublado</span></p></div>
-                </div>
+                <img class="bit__thing" src="assets/img/vida/alerta.webp" srcset="assets/img/vida/alerta-celular.webp 480w, assets/img/vida/alerta.webp 799w" sizes="(max-width: 61.99rem) 47vw, 27vw" width="400" height="177" alt="" loading="lazy" decoding="async" />
+                <div class="bit__card"><img src="assets/img/3d/clima.webp" width="56" height="56" alt="" loading="lazy" decoding="async" /><p><b>Clima</b><span>27° e nublado</span></p></div>
               </li>
               <li class="bit" style="--i: 10; --x: 7; --y: 44; --dr: -11deg; --dw: 288; --mx: -33; --my: 46; --mr: 12deg; --mw: 123">
-                <div class="bit__turn">
-                  <img class="bit__thing" src="assets/img/vida/exame.webp" srcset="assets/img/vida/exame-celular.webp 368w, assets/img/vida/exame.webp 614w" sizes="(max-width: 61.99rem) 31vw, 20vw" width="307" height="376" alt="" loading="lazy" decoding="async" />
-                  <div class="bit__card"><img src="assets/img/3d/exames.webp" width="56" height="56" alt="" loading="lazy" decoding="async" /><p><b>Exames</b><span>Resultado de outubro</span></p></div>
-                </div>
+                <img class="bit__thing" src="assets/img/vida/exame.webp" srcset="assets/img/vida/exame-celular.webp 368w, assets/img/vida/exame.webp 614w" sizes="(max-width: 61.99rem) 31vw, 20vw" width="307" height="376" alt="" loading="lazy" decoding="async" />
+                <div class="bit__card"><img src="assets/img/3d/exames.webp" width="56" height="56" alt="" loading="lazy" decoding="async" /><p><b>Exames</b><span>Resultado de outubro</span></p></div>
               </li>
               <li class="bit" style="--i: 11; --x: 43; --y: 42; --dr: 10deg; --dw: 323; --mx: 41; --my: -18; --mr: -9deg; --mw: 127">
-                <div class="bit__turn">
-                  <img class="bit__thing" src="assets/img/vida/telefones.webp" srcset="assets/img/vida/telefones-celular.webp 396w, assets/img/vida/telefones.webp 660w" sizes="(max-width: 61.99rem) 32vw, 22vw" width="330" height="272" alt="" loading="lazy" decoding="async" />
-                  <div class="bit__card"><img src="assets/img/3d/sos.webp" width="56" height="56" alt="" loading="lazy" decoding="async" /><p><b>SOS</b><span>Contatos de emergência</span></p></div>
-                </div>
+                <img class="bit__thing" src="assets/img/vida/telefones.webp" srcset="assets/img/vida/telefones-celular.webp 396w, assets/img/vida/telefones.webp 660w" sizes="(max-width: 61.99rem) 32vw, 22vw" width="330" height="272" alt="" loading="lazy" decoding="async" />
+                <div class="bit__card"><img src="assets/img/3d/sos.webp" width="56" height="56" alt="" loading="lazy" decoding="async" /><p><b>SOS</b><span>Contatos de emergência</span></p></div>
               </li>
             </ul>
           </div>
@@ -344,7 +328,13 @@
                 <a class="link" href="https://conekta-all.lovable.app/manual?produto=all&tela=sos-ativo" data-app-link>Ver SOS no Manual</a>
               </div>
             </div>
-            <p class="caption">Telas ilustrativas, com dados fictícios.</p>
+            <div class="inside__foot">
+              <button class="btn btn--text btn--sm turn" type="button" data-turn hidden>
+                <span class="turn__stop"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pause" /></svg>Pausar<span class="visually-hidden"> a troca de telas</span></span>
+                <span class="turn__go"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-play" /></svg>Girar<span class="visually-hidden"> as telas</span></span>
+              </button>
+              <p class="caption">Telas ilustrativas, com dados fictícios.</p>
+            </div>
           </div>
           <div class="fan" data-fan>
             <div class="device" role="img" aria-label="Tela Resumo: a natação da Júlia às 10:30, o saldo, os hábitos e a rotina da manhã.">
@@ -419,18 +409,18 @@
                     <div class="ui-card">
                       <div class="ui-day-ring">
                         <div class="ui-ring">
-                          <svg viewBox="0 0 138 138" stroke-width="15"><circle cx="69" cy="69" r="59" /><circle cx="69" cy="69" r="59" stroke-dasharray="210 370.700" /></svg>
-                          <div><b class="ui-num">1.020</b><span class="ui-cap">de 1.800 kcal</span></div>
+                          <svg viewBox="0 0 138 138" stroke-width="15"><circle cx="69" cy="69" r="59" /><circle cx="69" cy="69" r="59" stroke-dasharray="187.4 370.700" /></svg>
+                          <div><b class="ui-num">910</b><span class="ui-cap">de 1.800 kcal</span></div>
                         </div>
                         <div class="ui-num">
-                          <div class="ui-macro"><span class="ui-between">Proteína<small>81 de 110 g</small></span><span class="ui-meter" style="--v: 74%"><i></i></span></div>
-                          <div class="ui-macro"><span class="ui-between">Carboidrato<small>129 de 190 g</small></span><span class="ui-meter" style="--v: 68%; --c: var(--mint-500)"><i></i></span></div>
-                          <div class="ui-macro"><span class="ui-between">Gordura<small>19 de 60 g</small></span><span class="ui-meter" style="--v: 32%; --c: var(--amber-400)"><i></i></span></div>
+                          <div class="ui-macro"><span class="ui-between">Proteína<small>75 de 110 g</small></span><span class="ui-meter" style="--v: 68%"><i></i></span></div>
+                          <div class="ui-macro"><span class="ui-between">Carboidrato<small>114 de 190 g</small></span><span class="ui-meter" style="--v: 60%; --c: var(--mint-500)"><i></i></span></div>
+                          <div class="ui-macro"><span class="ui-between">Gordura<small>17 de 60 g</small></span><span class="ui-meter" style="--v: 28%; --c: var(--amber-400)"><i></i></span></div>
                         </div>
                       </div>
                     </div>
                     <div class="ui-card">
-                      <div class="ui-row" style="grid-template-columns: auto minmax(0, 1fr) auto"><img src="assets/img/prato-mini.webp" alt="" width="46" height="46" style="border-radius: 14px" /><div><b>Almoço</b><small>Arroz, feijão, frango e salada</small></div><b class="ui-num" style="font-size: 15px">680 kcal</b></div>
+                      <div class="ui-row" style="grid-template-columns: auto minmax(0, 1fr) auto"><img src="assets/img/prato-mini.webp" alt="" width="46" height="46" style="border-radius: 14px" /><div><b>Almoço</b><small>Arroz, feijão, frango e salada</small></div><b class="ui-num" style="font-size: 15px">570 kcal</b></div>
                       <div class="ui-row"><span class="ui-ic"><img src="assets/img/3d/refeicoes.webp" alt="" width="38" height="38" /></span><div><b>Lanche da tarde</b><small class="ui-num">16:00</small></div><span class="ui-btn ui-btn--soft" style="height: 36px; padding-inline: 14px; font-size: 14px">Registrar</span></div>
                     </div>
                     <div class="ui-card ui-water">
@@ -752,7 +742,13 @@
                 <button class="pick" type="button" role="tab" id="envio-4" aria-controls="conversa-4" aria-selected="false"><img src="assets/img/3d/boletos.webp" width="56" height="56" alt="" loading="lazy" decoding="async" /><span><b>Um PDF da fatura</b><small>vira conta com vencimento</small></span></button>
               </div>
               <a class="link" href="https://conekta-all.lovable.app/manual?produto=all&tela=sos-casa" data-app-link>Conhecer os assistentes no Manual</a>
-              <p class="caption">Conversas ilustrativas, com dados fictícios.</p>
+              <div class="talk__foot">
+                <button class="btn btn--text btn--sm turn" type="button" data-turn hidden>
+                  <span class="turn__stop"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pause" /></svg>Pausar<span class="visually-hidden"> a troca de conversas</span></span>
+                  <span class="turn__go"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-play" /></svg>Girar<span class="visually-hidden"> as conversas</span></span>
+                </button>
+                <p class="caption">Conversas ilustrativas, com dados fictícios.</p>
+              </div>
             </div>
             <div class="swap talk__stage">
               <div class="talk__scene is-active" role="tabpanel" id="conversa-1" aria-labelledby="envio-1">
@@ -789,7 +785,7 @@
                 <div class="record" data-surface="app"><p class="record__when">Depois do seu OK</p><img src="assets/img/3d/agenda.webp" width="132" height="132" alt="" loading="lazy" decoding="async" class="record__icon" /><p class="record__where">Agenda</p><p class="record__main">Dentista da Júlia</p><p class="record__sub">Quinta, 5 de novembro, 14:00</p><p class="record__foot"><span class="avatars"><span class="avatar" data-person="julia">J</span><span class="avatar" data-person="ana">A</span></span>Lembrete 1 hora antes</p></div>
               </div>
               <div class="talk__scene" role="tabpanel" id="conversa-2" aria-labelledby="envio-2">
-                <div class="device" role="img" aria-label="Conversa: a foto da janta volta com a estimativa de 680 quilocalorias, e a pessoa confirma.">
+                <div class="device" role="img" aria-label="Conversa: a foto da janta volta com a estimativa de 570 quilocalorias, e a pessoa confirma.">
                   <div class="device__body"><div class="device__screen" data-surface="app" aria-hidden="true">
                     <!-- tela:conversa-foto -->
                     <div class="ui ui--chat">
@@ -800,7 +796,7 @@
                         <div class="ui-msg ui-msg--me ui-msg--photo"><img src="assets/img/prato-conversa.webp" alt="" width="250" height="210" /><p>Janta<span class="ui-msg__time">19:41</span></p></div>
                         <div class="ui-msg ui-reply">
                           <div class="ui-reply__head"><span class="ui-ic"><img src="assets/img/3d/refeicoes.webp" alt="" width="38" height="38" /></span><div><b>Janta de hoje</b><span class="ui-cap">Estimativa, confira os alimentos</span></div></div>
-                          <p class="ui-reply__big">680 kcal</p>
+                          <p class="ui-reply__big">570 kcal</p>
                           <div class="ui-reply__list">
                             <div><span>Arroz e feijão</span><span>330 g</span></div>
                             <div><span>Frango grelhado</span><span>140 g</span></div>
@@ -817,7 +813,7 @@
                   </div></div>
                 </div>
                 <svg class="talk__line" viewBox="0 0 260 300" fill="none" aria-hidden="true"><path d="M0 214C52 214 74 176 84 128C96 70 140 34 186 52C232 70 236 128 206 176C194 196 186 224 186 262" stroke="url(#fio)" /></svg>
-                <div class="record" data-surface="app"><p class="record__when">Depois do seu OK</p><img src="assets/img/3d/saude.webp" width="132" height="132" alt="" loading="lazy" decoding="async" class="record__icon" /><p class="record__where">Dieta de hoje</p><p class="record__main">1.700 kcal</p><p class="record__sub">de 1.800 no dia</p><p class="record__meter"><i style="--v: 0.944"></i></p><p class="record__foot">Janta entrou com 680 kcal</p></div>
+                <div class="record" data-surface="app"><p class="record__when">Depois do seu OK</p><img src="assets/img/3d/saude.webp" width="132" height="132" alt="" loading="lazy" decoding="async" class="record__icon" /><p class="record__where">Dieta de hoje</p><p class="record__main">1.480 kcal</p><p class="record__sub">de 1.800 no dia</p><p class="record__meter"><i style="--v: 0.822"></i></p><p class="record__foot">Janta entrou com 570 kcal</p></div>
               </div>
               <div class="talk__scene" role="tabpanel" id="conversa-3" aria-labelledby="envio-3">
                 <div class="device" role="img" aria-label="Conversa: a foto da nota volta com o gasto de R$ 286,40 em Alimentação, e a pessoa confirma.">
@@ -914,7 +910,7 @@
               </ul>
             </div>
             <div class="plate__phone">
-              <div class="device" role="img" aria-label="Tela Refeição: o prato soma 680 quilocalorias, com cada alimento e porção para conferir.">
+              <div class="device" role="img" aria-label="Tela Refeição: o prato soma 570 quilocalorias, com cada alimento e porção para conferir.">
                 <div class="device__body"><div class="device__screen" data-surface="app" aria-hidden="true">
                   <!-- tela:refeicao -->
                   <div class="ui" style="color: #fff">
@@ -922,17 +918,17 @@
                     <div class="ui-status"><span>12:52</span><svg><use href="#a-status" /></svg></div>
                     <div class="ui-bar"><span class="ui-round" style="background-color: rgb(255 255 255 / 0.94); color: var(--color-text)"><svg class="i"><use href="#a-esq" /></svg></span><span class="ui-strong">Almoço de hoje</span><span class="ui-round" style="background-color: rgb(255 255 255 / 0.94); color: var(--color-text)"><svg class="i"><use href="#a-camera" /></svg></span></div>
                     <div class="ui-sheet" style="color: var(--color-text)">
-                      <div class="ui-between"><div class="ui-kcal ui-num"><b>680</b><span>kcal</span></div><span class="ui-chip ui-chip--amber">Estimativa, confira</span></div>
+                      <div class="ui-between"><div class="ui-kcal ui-num"><b>570</b><span>kcal</span></div><span class="ui-chip ui-chip--amber">Estimativa, confira</span></div>
                       <div class="ui-macros ui-num">
-                        <div style="--bg: var(--app-blue-soft)"><b>63 g</b><small>Proteína</small></div>
-                        <div style="--bg: var(--app-mint-soft)"><b>87 g</b><small>Carboidrato</small></div>
-                        <div style="--bg: var(--app-amber-soft)"><b>8 g</b><small>Gordura</small></div>
+                        <div style="--bg: var(--app-blue-soft)"><b>57 g</b><small>Proteína</small></div>
+                        <div style="--bg: var(--app-mint-soft)"><b>72 g</b><small>Carboidrato</small></div>
+                        <div style="--bg: var(--app-amber-soft)"><b>6 g</b><small>Gordura</small></div>
                       </div>
                       <div class="ui-num" style="margin-top: 8px">
                         <div class="ui-food"><i>1</i><div><b>Arroz branco</b></div><em>160 g <small class="ui-cap">205 kcal</small></em></div>
-                        <div class="ui-food"><i>2</i><div><b>Feijão preto</b></div><em>170 g <small class="ui-cap">220 kcal</small></em></div>
-                        <div class="ui-food"><i>3</i><div><b>Frango grelhado</b></div><em>140 g <small class="ui-cap">240 kcal</small></em></div>
-                        <div class="ui-food"><i>4</i><div><b>Alface e tomate</b></div><em>60 g <small class="ui-cap">15 kcal</small></em></div>
+                        <div class="ui-food"><i>2</i><div><b>Feijão preto</b></div><em>170 g <small class="ui-cap">131 kcal</small></em></div>
+                        <div class="ui-food"><i>3</i><div><b>Frango grelhado</b></div><em>140 g <small class="ui-cap">224 kcal</small></em></div>
+                        <div class="ui-food"><i>4</i><div><b>Alface e tomate</b></div><em>60 g <small class="ui-cap">10 kcal</small></em></div>
                       </div>
                       <span class="ui-btn ui-btn--xl" style="width: 100%; margin-top: 12px">Adicionar à dieta</span>
                     </div>

@@ -1,0 +1,47 @@
+{
+  "id": "./",
+  "name": "Conekta",
+  "short_name": "Conekta",
+  "description": "Agenda, dinheiro, saúde, rotina e família em um aplicativo, não em dez.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#d6e6ff",
+  "categories": ["lifestyle", "productivity", "finance", "health"],
+  "icons": [
+    {
+      "src": "assets/img/pwa/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/pwa/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/pwa/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Ver planos e preços",
+      "short_name": "Planos",
+      "url": "./#planos"
+    },
+    {
+      "name": "Por dentro do aplicativo",
+      "short_name": "Por dentro",
+      "url": "./#por-dentro"
+    }
+  ]
+}

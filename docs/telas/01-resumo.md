@@ -1,55 +1,66 @@
 # Tela 01 · Resumo
 
-> Aparelho · primeira dobra da página · código em `index.html` (`TELA: Resumo`)
+- **Fonte HTML:** [`design-system/telas/resumo.html`](../../design-system/telas/resumo.html)
+- **Onde aparece:** `#menos-aplicativos` (aparelho central) e `#por-dentro` (aba 1)
+- **Rota sugerida (Expo Router / PWA):** `/(tabs)/index`
+- **Planos:** Essential, Premium e Família
 
-## Trabalho
-Provar em um olhar a promessa do título: o dia inteiro em um só lugar. É a primeira imagem que a pessoa vê depois do título.
+## Objetivo da tela
+Entregar o dia inteiro em um só olhar assim que a pessoa abre o aplicativo: clima atual, próximo compromisso, saldo financeiro, progresso de hábitos, rotina da manhã e versículo do dia.
 
-## Estrutura
+## Estrutura visual
 
+```text
+┌────────────────────────────────────┐
+│ 9:41                     sinal/bat │  .ui-status
+│ [A] Minha Vida ▾              [🔔] │  .ui-bar (.ui-space + .ui-round--dot)
+├────────────────────────────────────┤
+│ Bom dia, Ana            ☁ 27°      │  .ui-hello + .ui-weather
+│ Sábado, 31 de outubro     Nublado  │
+│                                    │
+│ ┌────────────────────────────────┐ │
+│ │ A seguir, em 49 min       📅   │ │  .ui-next (destaque royal)
+│ │ Natação da Júlia               │ │
+│ │ 10:30                [J][C][A] │ │
+│ └────────────────────────────────┘ │
+│ ┌──────────────┐ ┌───────────────┐ │  .ui-two
+│ │ 💳 Saldo     │ │ ✓ Hábitos  ◯ │ │  .ui-card.ui-mini (anel 30%)
+│ │ R$ 19.340,32 │ │ 3 de 10 feitos│ │
+│ └──────────────┘ └───────────────┘ │
+│ ┌────────────────────────────────┐ │
+│ │ Rotina da manhã       Ver tudo │ │  .ui-card
+│ │ [✓] Oração e Bíblia      06:30 │ │  .ui-row (.ui-check.is-on)
+│ │ [✓] Caminhada de 30 min  07:00 │ │
+│ │ [ ] Beber água           10:00 │ │
+│ └────────────────────────────────┘ │
+│ ┌────────────────────────────────┐ │
+│ │ 📖 “Deleita-te também…”        │ │  .ui-card.ui-verse
+│ │    Salmos 37:4                 │ │
+│ └────────────────────────────────┘ │
+├────────────────────────────────────┤
+│ [Resumo*] Agenda Rotina (+) ...    │  _abas.html (ativa: resumo)
+└────────────────────────────────────┘
 ```
-┌──────────────────────────────┐
-│ Resumo                    🔔 │  .app-bar
-│ Minha Vida                   │
-├──────────────────────────────┤
-│ SÁBADO, 31 DE OUTUBRO        │  .app-label
-│ Boa tarde, Ana               │  .app-h1
-│ ┌──────────────────────────┐ │
-│ │ “Deleita-te também…”     │ │  .app-card › .app-quote (serifada, itálico)
-│ │ Salmos 37:4 · Abrir a…   │ │  .app-meta + .app-strong
-│ └──────────────────────────┘ │
-│ ┌──────────────────────────┐ │
-│ │ ☁  27° · Nublado         │ │  .app-card.app-row
-│ │    Máx. 27° · mín. 17°…  │ │
-│ └──────────────────────────┘ │
-│ ROTINA DE HOJE               │  .app-label
-│ [✓] Oração e leitura…  06:30 │  .app-row--compact, feito
-│ [✓] Caminhada de 30…   07:00 │  feito
-│ [ ] Consulta com a ca… 08:30 │  a fazer, nome comprido cortado
-│ [ ] Buscar a Júlia…    17:30 │  a fazer
-├──────────────────────────────┤
-│ Resumo* Agenda (+) Dinh. Saú.│  .app-tabbar, Resumo selecionado
-└──────────────────────────────┘
-```
 
-## Dados de exemplo
-| Campo | Valor |
+## Dados de exemplo (família fictícia)
+| Bloco | Dados exibidos |
 |---|---|
-| Data e saudação | Sábado, 31 de outubro · Boa tarde, Ana |
-| Versículo | Salmos 37:4 (Almeida Revista e Corrigida, domínio público) |
-| Clima | 27° · Nublado · máx. 27° · mín. 17° · chuva de 1,9 mm |
-| Rotina | 2 feitas, 2 a fazer; horários 06:30, 07:00, 08:30, 17:30 |
+| Espaço e saudação | `Minha Vida` · `Bom dia, Ana` · `Sábado, 31 de outubro` |
+| Clima rápido | `27°` · `Nublado` (`assets/img/3d/clima-nuvem.webp`) |
+| Próximo compromisso | `A seguir, em 49 min` · `Natação da Júlia` · `10:30` · avatares `J`, `C`, `A` |
+| Resumo financeiro | `Saldo atual`: `R$ 19.340,32` (mesmo valor de `dinheiro.html`) |
+| Hábitos | `3 de 10 feitos` · anel SVG `stroke-dasharray="33.9 113.1"` (30%) |
+| Rotina da manhã | Oração e leitura da Bíblia (`Salmos 37`, `06:30`, feito); Caminhada de 30 minutos (`3,2 km`, `07:00`, feito); Beber água (`1,0 de 2,5 litros`, `10:00`, pendente) |
+| Versículo | Salmos 37:4 (domínio público) |
 
-## Estados cobertos
-- Item de rotina **feito** (caixa preenchida, texto riscado e apagado) e **a fazer**.
-- **Texto muito longo:** “Consulta com a cardiologista Dra. Maria Fernanda de Albuquerque” corta em 1 linha.
-- **Segunda pessoa:** “Buscar a Júlia na natação”.
+## Estados e interações no app real
+- **Padrão:** carrega dados do dia com atualização silenciosa em segundo plano (pull-to-refresh).
+- **Vazio (primeiro dia):** substitui `.ui-next` por atalho discreto para adicionar o primeiro compromisso; mostra orientação para duas anotações iniciais (consulta + conta).
+- **Sem compromissos hoje:** mostra "Nenhum compromisso para hoje" com o próximo evento da semana.
+- **Carregando / Offline:** exibe último estado salvo localmente (AsyncStorage/SQLite no Expo; Cache/IndexedDB no PWA) com selo discreto de sincronização pendente.
+- **Toques principais:** seletor `Minha Vida` troca espaço (pessoal/casa/família); cartão do clima abre `/clima`; `.ui-next` abre `/(tabs)/agenda`; saldo abre `/(tabs)/dinheiro` (com opção de ocultar valor); marcação de rotina alterna `is-on` na hora com feedback háptico.
 
-## Regras de UI/UX
-- Ordem fixa: saudação → fé → clima → rotina. É a ordem que a página descreve em texto.
-- No máximo **4 linhas de rotina**: a quinta estoura a altura fixa da tela.
-- Horário sempre na ponta direita, em algarismos tabulares, para alinhar entre linhas.
-- A citação é a única serifada dentro do app; não usar em mais nada.
-
-## Texto alternativo
-“Tela Resumo do aplicativo: saudação, versículo do dia, clima e a rotina de hoje com itens para marcar.”
+## Implementação em Expo Go e PWA
+- **Componentes:** `ScrollView` + `RefreshControl`, `LinearGradient` (`expo-linear-gradient`) no cartão `.ui-next`, `react-native-svg` no anel de hábitos.
+- **Atalho central `+`:** abre bottom sheet de captura rápida (compromisso, gasto, tarefa, foto de refeição ou nota).
+- **Acessibilidade (`aria-label` na página):** `"Tela Resumo: a natação da Júlia às 10:30, o saldo, os hábitos e a rotina da manhã."`

@@ -51,5 +51,5 @@ As telas são ilustrativas e contam o dia de uma família fictícia. Os números
 - Ana (quem usa), Carlos (marido), Júlia (filha), Pedro (filho), Lúcia (mãe).
 - Sábado, 31/10: natação da Júlia às 10:30, 27° e nublado, 3 de 10 hábitos.
 - Outubro: recebeu R$ 11.000,00, gastou R$ 3.410,00, saldo do mês de R$ 7.590,00.
-- Janta: 680 kcal = arroz 160 g (205) + feijão 170 g (220) + frango grelhado 140 g (240) + alface e tomate 60 g (15).
+- Janta / Almoço (referência Tabela TACO): 570 kcal = arroz 160 g (205) + feijão preto com caldo 170 g (131) + frango grelhado 140 g (224) + alface e tomate 60 g (10); macros: 57 g proteína, 72 g carboidrato, 6 g gordura.
 - Mercado: 12 itens, R$ 286,40. Fatura do cartão final 4821: R$ 1.284,90, vence em 05/11.

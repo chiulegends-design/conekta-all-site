@@ -207,8 +207,11 @@
   --dur-quick: 150ms;   /* hover entrando */
   --dur-fast: 250ms;    /* hover saindo, fechar */
   --dur-medium: 350ms;  /* abrir */
-  --dur-slow: 700ms;    /* leque de telas */
+  --dur-slow: 700ms;    /* leque de telas, quando a pessoa escolhe */
+  --dur-wheel: 900ms;   /* leque de telas, quando gira sozinho */
+  --dur-turn: 5000ms;   /* quanto cada tela fica na frente antes de girar */
   --ease-out: cubic-bezier(0.22, 0.8, 0.26, 1);
+  --ease-wheel: cubic-bezier(0.6, 0, 0.18, 1);
 
   /* ---------- 8. Aparelho ---------- */
   --device-metal: linear-gradient(120deg, #0b1228, #04070f 60%);

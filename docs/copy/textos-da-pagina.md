@@ -48,7 +48,7 @@ Etapa 3 do funil: o problema vira solução. No código: `#menos-aplicativos`.
 - **3.3 Apoio:** Você organiza o dia sem trocar de tela e, se quiser, compartilha com filhos, cônjuge e quem mais for importante.
 - **3.4 Item:** Agenda: Dentista da Júlia, quinta às 14:00
 - **3.5 Item:** Contas: Condomínio vence em 05/11
-- **3.6 Item:** Refeições: Janta com 680 kcal
+- **3.6 Item:** Refeições: Janta com 570 kcal
 - **3.7 Item:** Treinos: Treino B, 7 exercícios
 - **3.8 Item:** Listas: Mercado da semana, 3 de 7
 - **3.9 Item:** Documentos: Carteirinha do plano
@@ -100,18 +100,19 @@ Etapa 4 do funil: ver para crer. No código: `#por-dentro`.
 - **4.31 Nome da tela:** SOS
 - **4.32 Texto:** Seus contatos importantes à mão quando você precisar.
 - **4.33 Link:** Ver SOS no Manual (leva a aplicativo/manual?produto=all&tela=sos-ativo)
-- **4.34 Legenda:** Telas ilustrativas, com dados fictícios.
+- **4.34 Botão:** Pausar a troca de telas Girar as telas
+- **4.35 Legenda:** Telas ilustrativas, com dados fictícios.
 
 Descrições lidas em voz alta por leitores de tela:
 
-- **4.35 Imagem:** Tela Resumo: a natação da Júlia às 10:30, o saldo, os hábitos e a rotina da manhã.
-- **4.36 Imagem:** Tela Saúde: calorias, nutrientes, água, sono e exames do dia.
-- **4.37 Imagem:** Tela Agenda: o sábado da família, cada compromisso com a cor da pessoa.
-- **4.38 Imagem:** Tela Meu Dinheiro: saldo, gráfico do mês e gastos por categoria.
-- **4.39 Imagem:** Tela Clima: a temperatura de agora e a previsão dos próximos dias.
-- **4.40 Imagem:** Tela Treino: exercício em andamento, séries, cargas e descanso.
-- **4.41 Imagem:** Tela Casa: a lista do mercado e o que há na despensa.
-- **4.42 Imagem:** Tela SOS: contatos de confiança e números de emergência.
+- **4.36 Imagem:** Tela Resumo: a natação da Júlia às 10:30, o saldo, os hábitos e a rotina da manhã.
+- **4.37 Imagem:** Tela Saúde: calorias, nutrientes, água, sono e exames do dia.
+- **4.38 Imagem:** Tela Agenda: o sábado da família, cada compromisso com a cor da pessoa.
+- **4.39 Imagem:** Tela Meu Dinheiro: saldo, gráfico do mês e gastos por categoria.
+- **4.40 Imagem:** Tela Clima: a temperatura de agora e a previsão dos próximos dias.
+- **4.41 Imagem:** Tela Treino: exercício em andamento, séries, cargas e descanso.
+- **4.42 Imagem:** Tela Casa: a lista do mercado e o que há na despensa.
+- **4.43 Imagem:** Tela SOS: contatos de confiança e números de emergência.
 
 ## 5. WhatsApp
 
@@ -124,34 +125,35 @@ Etapa 4 do funil: ver para crer. No código: `#whatsapp`.
 - **5.5 Opção:** Uma nota da compra: vira gasto na categoria certa
 - **5.6 Opção:** Um PDF da fatura: vira conta com vencimento
 - **5.7 Link:** Conhecer os assistentes no Manual (leva a aplicativo/manual?produto=all&tela=sos-casa)
-- **5.8 Legenda:** Conversas ilustrativas, com dados fictícios.
-- **5.9 Registro:** Depois do seu OK
-- **5.10 Registro:** Agenda
-- **5.11 Registro:** Dentista da Júlia
-- **5.12 Registro:** Quinta, 5 de novembro, 14:00
-- **5.13 Registro:** Lembrete 1 hora antes
-- **5.14 Registro:** Depois do seu OK
-- **5.15 Registro:** Dieta de hoje
-- **5.16 Registro:** 1.700 kcal
-- **5.17 Registro:** de 1.800 no dia
-- **5.18 Registro:** Janta entrou com 680 kcal
-- **5.19 Registro:** Depois do seu OK
-- **5.20 Registro:** Alimentação em outubro
-- **5.21 Registro:** R$ 772,20
-- **5.22 Registro:** 23% dos gastos do mês
-- **5.23 Registro:** Supermercado entrou com R$ 286,40
-- **5.24 Registro:** Depois do seu OK
-- **5.25 Registro:** Contas a pagar
-- **5.26 Registro:** R$ 1.284,90
-- **5.27 Registro:** Cartão final 4821
-- **5.28 Registro:** Vence em 05/11, lembrete 2 dias antes
+- **5.8 Botão:** Pausar a troca de conversas Girar as conversas
+- **5.9 Legenda:** Conversas ilustrativas, com dados fictícios.
+- **5.10 Registro:** Depois do seu OK
+- **5.11 Registro:** Agenda
+- **5.12 Registro:** Dentista da Júlia
+- **5.13 Registro:** Quinta, 5 de novembro, 14:00
+- **5.14 Registro:** Lembrete 1 hora antes
+- **5.15 Registro:** Depois do seu OK
+- **5.16 Registro:** Dieta de hoje
+- **5.17 Registro:** 1.480 kcal
+- **5.18 Registro:** de 1.800 no dia
+- **5.19 Registro:** Janta entrou com 570 kcal
+- **5.20 Registro:** Depois do seu OK
+- **5.21 Registro:** Alimentação em outubro
+- **5.22 Registro:** R$ 772,20
+- **5.23 Registro:** 23% dos gastos do mês
+- **5.24 Registro:** Supermercado entrou com R$ 286,40
+- **5.25 Registro:** Depois do seu OK
+- **5.26 Registro:** Contas a pagar
+- **5.27 Registro:** R$ 1.284,90
+- **5.28 Registro:** Cartão final 4821
+- **5.29 Registro:** Vence em 05/11, lembrete 2 dias antes
 
 Descrições lidas em voz alta por leitores de tela:
 
-- **5.29 Imagem:** Conversa: um áudio de sete segundos vira o compromisso Dentista da Júlia, quinta às 14:00, e a pessoa confirma.
-- **5.30 Imagem:** Conversa: a foto da janta volta com a estimativa de 680 quilocalorias, e a pessoa confirma.
-- **5.31 Imagem:** Conversa: a foto da nota volta com o gasto de R$ 286,40 em Alimentação, e a pessoa confirma.
-- **5.32 Imagem:** Conversa: o PDF da fatura volta com o valor de R$ 1.284,90 e o vencimento em 05/11, e a pessoa confirma.
+- **5.30 Imagem:** Conversa: um áudio de sete segundos vira o compromisso Dentista da Júlia, quinta às 14:00, e a pessoa confirma.
+- **5.31 Imagem:** Conversa: a foto da janta volta com a estimativa de 570 quilocalorias, e a pessoa confirma.
+- **5.32 Imagem:** Conversa: a foto da nota volta com o gasto de R$ 286,40 em Alimentação, e a pessoa confirma.
+- **5.33 Imagem:** Conversa: o PDF da fatura volta com o valor de R$ 1.284,90 e o vencimento em 05/11, e a pessoa confirma.
 
 ## 6. As 15 IAs
 
@@ -189,7 +191,7 @@ Etapa 4 do funil: ver para crer. No código: `#ias`.
 Descrições lidas em voz alta por leitores de tela:
 
 - **6.29 Imagem:** Prato com arroz, feijão, frango grelhado, alface e tomate, com cada alimento identificado.
-- **6.30 Imagem:** Tela Refeição: o prato soma 680 quilocalorias, com cada alimento e porção para conferir.
+- **6.30 Imagem:** Tela Refeição: o prato soma 570 quilocalorias, com cada alimento e porção para conferir.
 
 ## 7. Família
 

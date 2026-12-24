@@ -1,12 +1,13 @@
-# Conekta_All · página de apresentação
+# Conekta · página de apresentação, design system e PWA
 
-Reconstrução da página `conekta-all.lovable.app/conheca` como site estático, com design system próprio, copy reescrito e as telas do aplicativo recriadas em HTML/CSS.
+Reconstrução da página `conekta-all.lovable.app/conheca` como site estático e **PWA instalável** (`manifest.webmanifest` + `sw.js`), com marca oficial **Conekta**, design system documentado, funil de copy em 9 etapas, pacote para Figma, 13 telas internas em HTML/CSS e guia para levar o app ao **Expo Go**.
 
-- **Site:** `index.html`
+- **Site (PWA):** `index.html`
 - **Guia do design system:** `design-system/index.html`
-- **Sem build, sem dependências:** HTML, CSS e ~3 KB de JavaScript. Cerca de 200 KB na primeira visita, zero requisição a terceiros.
+- **Pacote para o Figma:** `design-system/figma/`
+- **Sem build, sem dependências:** HTML, CSS, JavaScript puro e zero requisição a terceiros.
 
-> Esta é uma **prévia**. A página leva `noindex` e todos os botões de cadastro, Manual, Termos e Privacidade apontam para o aplicativo no endereço atual.
+> Esta é uma **prévia** no ramo `redesenho`. A página leva `noindex` e todos os botões de cadastro, Manual, Termos e Privacidade apontam para o aplicativo em `conekta-all.lovable.app`.
 
 ## Ver localmente
 
@@ -14,53 +15,56 @@ Reconstrução da página `conekta-all.lovable.app/conheca` como site estático,
 node scripts/serve.mjs
 ```
 
-Abra `http://localhost:4173`. O guia fica em `http://localhost:4173/design-system/`.
+- Página principal (PWA): `http://localhost:4173`
+- Guia de design: `http://localhost:4173/design-system/`
+- Capa do link (OG 1200 × 630): `http://localhost:4173/design-system/og-cover.html`
 
-Também funciona abrindo o `index.html` direto no navegador.
+### Scripts de manutenção
+
+```bash
+node scripts/telas.mjs   # atualiza as 13 telas em index.html e design-system/index.html
+node scripts/textos.mjs  # regera docs/copy/textos-da-pagina.md com todos os textos numerados
+```
 
 ## Documentação
 
 | Arquivo | Para quê |
 |---|---|
-| [`DESIGN.md`](DESIGN.md) | Brief de design, lista de estados, decisões e perguntas em aberto |
-| [`docs/HANDOFF-IA.md`](docs/HANDOFF-IA.md) | Instruções para outra IA desenhar ou construir telas seguindo o sistema |
-| [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md) | Estrutura, camadas de CSS, regras e orçamento de desempenho |
-| [`docs/COPY.md`](docs/COPY.md) | Como escrever e a lista de fatos do produto |
-| [`docs/telas/`](docs/telas/README.md) | Modelos das 9 telas do aplicativo |
+| [`DESIGN.md`](DESIGN.md) | Brief de design, superfícies, estados, registro de decisões e perguntas em aberto |
+| [`docs/HANDOFF-IA.md`](docs/HANDOFF-IA.md) | Regras inegociáveis de UI/UX, receitas e checklist antes de entregar |
+| [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md) | Estrutura de pastas, camadas de CSS, PWA (manifesto + Service Worker) e desempenho |
+| [`docs/copy/README.md`](docs/copy/README.md) | Mapa do funil em 9 etapas, textos numerados e [`fatos.md`](docs/copy/fatos.md) |
+| [`docs/telas/README.md`](docs/telas/README.md) | Especificação das **13 telas internas** do aplicativo |
+| [`docs/EXPO-GO.md`](docs/EXPO-GO.md) | Passo a passo para transformar as telas em app **Expo Go (iOS/Android) + PWA** |
+| [`design-system/figma/README.md`](design-system/figma/README.md) | Como importar tokens (`tokens.json`), SVGs, ícones 3D e quadros no Figma |
 | [`AGENTS.md`](AGENTS.md) | Ponto de entrada para agentes de IA |
 
-## Trocar de servidor
+## Trocar de servidor (com PWA)
 
-O site é uma pasta de arquivos. Não há comando de build; a pasta de publicação é a raiz do repositório.
+O site é uma pasta estática sem etapa de build. Para o PWA funcionar em produção, publique em qualquer hospedagem com **HTTPS**:
 
 | Hospedagem | Como |
 |---|---|
 | GitHub Pages | Settings › Pages › Deploy from a branch › `main` / `(root)` |
-| Netlify, Vercel, Cloudflare Pages | Importar o repositório; build command vazio; output directory `.` |
-| Hospedagem comum (cPanel, Hostinger) | Enviar todos os arquivos para `public_html` |
+| Cloudflare Pages, Netlify, Vercel | Importar o repositório; build command vazio; output directory `.` |
+| Hospedagem comum (cPanel, Hostinger) | Enviar todos os arquivos para `public_html` com SSL/HTTPS ativo |
 
-Os caminhos são relativos, então funciona em subpasta e em domínio próprio sem alterar nada.
+Os caminhos são relativos (`./`, `assets/...`), então o site e o Service Worker funcionam tanto em subpasta quanto em domínio próprio.
 
 ## Ao ir para o domínio final
 
 1. **Liberar para o Google:** apague a linha `<meta name="robots" content="noindex" />` do `index.html`.
-2. **Prévia do link:** troque `og:image` para a URL completa, por exemplo `https://seudominio.com.br/assets/img/og-cover.png?v=1`, e acrescente `<meta property="og:url" content="https://seudominio.com.br/" />`.
-3. **Endereço do aplicativo:** se o aplicativo mudar de endereço, localize e substitua `https://conekta-all.lovable.app` no `index.html` (24 ocorrências).
-4. **Logo oficial:** substitua o SVG da classe `brand__mark` (cabeçalho e rodapé do `index.html`) e o `assets/img/favicon.svg`.
-5. **Capturas reais (opcional):** troque o conteúdo de um `.device` por `<img class="device__screen">` (instruções em `docs/telas/README.md`).
-
-## Ao mudar CSS ou JavaScript
-
-Suba o número em `?v=1` nas linhas correspondentes do `index.html`, para o navegador buscar a versão nova.
+2. **Prévia do link:** troque `og:url` e `og:image` no `index.html` para a URL completa do domínio final e suba o `?v=` sempre que atualizar `assets/img/og-cover.png`.
+3. **Endereço do aplicativo:** se o aplicativo mudar de endereço, substitua `https://conekta-all.lovable.app` no `index.html`.
+4. **Cache e Service Worker:** ao alterar CSS, JS ou imagens, suba o `?v=` no `index.html` e a constante `CACHE` em `sw.js`.
 
 ## O que a página não faz
 
-- Não coleta dados e não tem formulário.
-- Não carrega pixel nem script de rastreamento. O `main.js` só repassa os parâmetros `utm_*` da visita aos links que levam ao aplicativo.
-- Não cobra: a compra acontece no aplicativo.
+- Não coleta dados pessoais e não tem formulário.
+- Não carrega pixel nem script de rastreamento. O `main.js` só repassa `utm_*` da visita aos links `data-app-link`.
+- Não cobra: o cadastro e o pagamento acontecem no aplicativo.
 
 ## Créditos
 
-- Marca, produto, preços e textos legais: Conekta_All.
-- Fontes: [Fraunces](https://github.com/undercasetype/Fraunces) e [Manrope](https://github.com/sharanda/manrope), licença SIL Open Font License 1.1 (arquivos em `assets/fonts/`).
-- Processo de design: skills `craft` (diego3g/craft).
+- Marca, produto, preços e textos legais: Conekta.
+- Fontes: **Gabarito** e **Manrope** (licença SIL Open Font License 1.1, arquivos locais em `assets/fonts/`).
