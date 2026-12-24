@@ -8,8 +8,8 @@ Os textos de dentro das telas do aplicativo ficam em [`docs/telas/`](../telas/RE
 
 ## 0. Prévia do link (WhatsApp, Instagram, Google)
 
-- **0.1 Título:** Conekta: sua vida e sua família em um só aplicativo (51 caracteres)
-- **0.2 Descrição:** Agenda, dinheiro, saúde, rotina e família em um aplicativo, não em dez. A partir de R$ 97 em pagamento único, com 7 dias para pedir reembolso. (142 caracteres)
+- **0.1 Título:** Conekta: consulta, boleto e família em um só aplicativo (55 caracteres)
+- **0.2 Descrição:** O dentista, o boleto, a lista do mercado e a agenda da família no mesmo lugar. A partir de R$ 97 uma vez, com 7 dias para pedir reembolso. (138 caracteres)
 
 ## 1. Cabeçalho
 
@@ -27,8 +27,8 @@ Fica em todas as telas.
 
 Etapa 2 do funil: a pessoa se reconhece. No código: `#topo`.
 
-- **2.1 Título principal:** Sua vida e sua família em um só aplicativo. Não em dez.
-- **2.2 Apoio:** Agenda, contas, saúde, rotina e casa organizadas no Conekta. Compartilhe com cônjuge e filhos só o que você escolher.
+- **2.1 Título principal:** Consulta, boleto e família em um só aplicativo. Não em dez.
+- **2.2 Apoio:** Você abre o Conekta e vê a natação das 10:30, o boleto do dia 5 e a lista do mercado. A família vê só o que você escolher.
 - **2.3 Botão:** Ver planos e preços (leva a #planos)
 - **2.4 Link:** Explorar as telas no Manual (leva a aplicativo/manual?produto=all)
 - **2.5 Item:** A partir de R$ 97 em pagamento único
@@ -43,9 +43,9 @@ Descrições lidas em voz alta por leitores de tela:
 
 Etapa 3 do funil: o problema vira solução. No código: `#menos-aplicativos`.
 
-- **3.1 Título:** Pare de pagar várias assinaturas para organizar uma vida só.
-- **3.2 Título:** O Conekta faz o trabalho de mais de dez aplicativos.
-- **3.3 Apoio:** Você organiza o dia sem trocar de tela e, se quiser, compartilha com filhos, cônjuge e quem mais for importante.
+- **3.1 Título:** A lista no papel, a consulta no grupo, o boleto no e-mail.
+- **3.2 Título:** Doze coisas do seu dia. Um aplicativo só.
+- **3.3 Apoio:** O Conekta faz o trabalho de mais de dez aplicativos, sem trocar de tela. Se quiser, você divide com filhos e cônjuge só o que escolher.
 - **3.4 Item:** Agenda: Dentista da Júlia, quinta às 14:00
 - **3.5 Item:** Contas: Condomínio vence em 05/11
 - **3.6 Item:** Refeições: Janta com 570 kcal
@@ -67,7 +67,7 @@ Descrições lidas em voz alta por leitores de tela:
 
 Etapa 4 do funil: ver para crer. No código: `#por-dentro`.
 
-- **4.1 Título:** Veja o que importa hoje.
+- **4.1 Título:** Abra uma tela e saiba como está o dia.
 - **4.2 Aba:** Resumo
 - **4.3 Aba:** Saúde e Radar
 - **4.4 Aba:** Agenda
@@ -77,28 +77,28 @@ Etapa 4 do funil: ver para crer. No código: `#por-dentro`.
 - **4.8 Aba:** Casa
 - **4.9 Aba:** SOS
 - **4.10 Nome da tela:** Resumo
-- **4.11 Texto:** O dia inteiro em um olhar: versículo do dia com acesso à Bíblia, previsão do tempo, compromissos e hábitos para marcar.
+- **4.11 Texto:** O dia inteiro antes do primeiro café: versículo do dia com acesso à Bíblia, previsão do tempo, próximo compromisso e hábitos para marcar.
 - **4.12 Link:** Ver Resumo no Manual (leva a aplicativo/manual?produto=all&tela=resumo)
 - **4.13 Nome da tela:** Saúde e Radar
-- **4.14 Texto:** Refeições, treinos, diário e relatório de saúde. No Premium, o Radar reúne e-mails, boletos e oportunidades de milhas para você conferir.
+- **4.14 Texto:** Refeições, treinos, diário, sono e relatório de saúde no mesmo lugar. No Premium, o Radar reúne e-mails, boletos e oportunidades de milhas para você conferir.
 - **4.15 Link:** Ver Saúde e Radar no Manual (leva a aplicativo/manual?produto=all&tela=resumo-2)
 - **4.16 Nome da tela:** Agenda
-- **4.17 Texto:** Organize compromissos, integre com o Google Agenda e veja a agenda de quem está conectado a você, quando a pessoa autorizar.
+- **4.17 Texto:** Chega de “você leva ou eu levo?”. Junte seus compromissos, o Google Agenda e a agenda de quem autorizar, cada pessoa com a própria cor.
 - **4.18 Link:** Ver Agenda no Manual (leva a aplicativo/manual?produto=all&tela=agenda-dia)
 - **4.19 Nome da tela:** Meu Dinheiro
 - **4.20 Texto:** Contas, cartões, gastos, receitas e metas. Veja o que entrou, o que saiu e o que vem pela frente, sem perder o histórico.
 - **4.21 Link:** Ver Meu Dinheiro no Manual (leva a aplicativo/manual?produto=all&tela=dinheiro)
 - **4.22 Nome da tela:** Clima
-- **4.23 Texto:** A previsão combina ECMWF, ICON e GFS, três dos principais sistemas do mundo, com a localização do seu bairro.
+- **4.23 Texto:** Previsão para o seu bairro combinando ECMWF, ICON e GFS, três dos principais modelos meteorológicos do mundo, com atualização periódica.
 - **4.24 Link:** Ver Clima no Manual (leva a aplicativo/manual?produto=all&tela=clima)
 - **4.25 Nome da tela:** Treino
-- **4.26 Texto:** Séries, cargas e descanso na mesma tela. Dieta, sono e cuidados ficam ao lado.
+- **4.26 Texto:** Séries, cargas e descanso na mesma tela, vendo o peso do treino anterior. Dieta, sono e exames ficam ao lado.
 - **4.27 Link:** Ver Treino no Manual (leva a aplicativo/manual?produto=all&tela=saude-exercicios)
 - **4.28 Nome da tela:** Casa
-- **4.29 Texto:** Listas, despensa e apoio aos cuidados do lar, da mancha no sofá ao que cozinhar com o que tem.
+- **4.29 Texto:** A lista do mercado atualizada por quem mora com você, a despensa em dia e apoio para os cuidados do lar.
 - **4.30 Link:** Ver Casa no Manual (leva a aplicativo/manual?produto=all&tela=sos-casa)
 - **4.31 Nome da tela:** SOS
-- **4.32 Texto:** Seus contatos importantes à mão quando você precisar.
+- **4.32 Texto:** Os telefones de emergência e os contatos de quem você confia à mão na hora do aperto.
 - **4.33 Link:** Ver SOS no Manual (leva a aplicativo/manual?produto=all&tela=sos-ativo)
 - **4.34 Botão:** Pausar a troca de telas Girar as telas
 - **4.35 Legenda:** Telas ilustrativas, com dados fictícios.
@@ -118,8 +118,8 @@ Descrições lidas em voz alta por leitores de tela:
 
 Etapa 4 do funil: ver para crer. No código: `#whatsapp`.
 
-- **5.1 Título:** Fale no WhatsApp. Confira e confirme.
-- **5.2 Apoio:** No Premium, texto, áudio, foto e PDF viram registros do seu dia. Nada é guardado antes de você confirmar.
+- **5.1 Título:** Mande um áudio. Ele volta como compromisso.
+- **5.2 Apoio:** No Premium, você manda “dentista da Júlia, quinta às duas”, a foto do prato, a nota do mercado ou o PDF da fatura no WhatsApp. Tudo volta escrito para você conferir, e nada é guardado antes do seu OK.
 - **5.3 Opção:** Um áudio: vira compromisso na agenda
 - **5.4 Opção:** Uma foto do prato: vira refeição na dieta
 - **5.5 Opção:** Uma nota da compra: vira gasto na categoria certa
@@ -159,8 +159,8 @@ Descrições lidas em voz alta por leitores de tela:
 
 Etapa 4 do funil: ver para crer. No código: `#ias`.
 
-- **6.1 Título:** Quinze IAs. Cada uma com um trabalho.
-- **6.2 Apoio:** Você envia, confere o que voltou e confirma o que fica guardado.
+- **6.1 Título:** Uma lê o boleto, outra olha o prato. São quinze IAs.
+- **6.2 Apoio:** As IAs do dia a dia vêm no Premium e no Família. Você envia, confere o que voltou e confirma antes de guardar.
 - **6.3 Item:** Arroz: 160 g
 - **6.4 Item:** Feijão: 170 g
 - **6.5 Item:** Frango grelhado: 140 g
@@ -197,8 +197,8 @@ Descrições lidas em voz alta por leitores de tela:
 
 Etapa 5 do funil: a dúvida de privacidade. No código: `#familia`.
 
-- **7.1 Título:** Você decide quem vê o quê.
-- **7.2 Apoio:** Tudo começa privado. Este seria o painel da Ana: ligue e desligue para escolher o que cada pessoa da família vê.
+- **7.1 Título:** Dividir a agenda não é abrir a vida inteira.
+- **7.2 Apoio:** Tudo começa privado. Toque nas chaves do painel da Ana: o Carlos vê a agenda e a casa, mas a saúde e os documentos ficam só com você.
 - **7.3 Legenda:** Simulação com dados fictícios. No aplicativo, vale o que cada conexão permite.
 - **7.4 Item:** Carlos, marido
 - **7.5 Item:** Júlia, filha
@@ -213,10 +213,10 @@ Etapa 5 do funil: a dúvida de privacidade. No código: `#familia`.
 
 Etapa 6 do funil: a oferta. No código: `#planos`.
 
-- **8.1 Título:** Comece por você. Ou conecte a família.
-- **8.2 Apoio:** Nos três planos, você começa com R$ 97, no Pix ou no cartão. O que muda é o que vem depois.
+- **8.1 Título:** R$ 97 hoje, nos três. O que muda é o mês que vem.
+- **8.2 Apoio:** Pague no Pix ou no cartão. Sem mensalidade no Essential, ou com as IAs e o WhatsApp no Premium e no Família.
 - **8.3 Subtítulo:** Conekta Essential
-- **8.4 Para quem:** Para organizar a sua vida com autonomia, pagando uma única vez.
+- **8.4 Para quem:** Para organizar agenda, contas, saúde e casa pagando uma única vez, sem mensalidade.
 - **8.5 Preço:** R$ 97 uma vez
 - **8.6 Item:** Hoje: R$ 97. Pagamento único, vitalício
 - **8.7 Item:** Depois: nada. Sem mensalidade
@@ -226,7 +226,7 @@ Etapa 6 do funil: a oferta. No código: `#planos`.
 - **8.11 Item:** Funções manuais, sem IA
 - **8.12 Botão:** Quero o Essential (leva a aplicativo/?cadastro=1&produto=all&plano=essential)
 - **8.13 Subtítulo:** Conekta Premium
-- **8.14 Para quem:** Tudo do Essential, com IAs especializadas e WhatsApp Assessor.
+- **8.14 Para quem:** Tudo do Essential, com menos digitação: mande áudio, foto ou PDF, confira e confirme.
 - **8.15 Preço:** R$ 19,90/mês
 - **8.16 Item:** Hoje: R$ 97 de adesão. 30 primeiros dias inclusos
 - **8.17 Item:** Depois: R$ 19,90/mês. A partir do fim dos 30 dias
@@ -236,7 +236,7 @@ Etapa 6 do funil: a oferta. No código: `#planos`.
 - **8.21 Item:** Radar, leituras e assistentes
 - **8.22 Botão:** Quero o Premium (leva a aplicativo/?cadastro=1&produto=all&plano=premium)
 - **8.23 Subtítulo:** Conekta Família
-- **8.24 Para quem:** O Premium para até 5 pessoas, cada uma com a própria conta e privacidade.
+- **8.24 Para quem:** O Premium para até 5 pessoas, cada uma com a própria conta e vendo só o que autorizar.
 - **8.25 Preço:** R$ 49,90/mês
 - **8.26 Item:** Hoje: R$ 97 de adesão. 30 primeiros dias inclusos
 - **8.27 Item:** Depois: R$ 49,90/mês. A partir do fim dos 30 dias
@@ -256,31 +256,35 @@ Etapa 6 do funil: a oferta. No código: `#planos`.
 
 Etapa 7 do funil: as últimas objeções. No código: `#perguntas`.
 
-- **9.1 Título:** Tire as dúvidas antes de escolher.
+- **9.1 Título:** Faltou uma resposta antes de escolher?
 - **9.2 Subtítulo:** Plano e uso
-- **9.3 Pergunta:** Preciso pagar mensalidade?
-- **9.4 Texto:** No Essential, não: você paga R$ 97 uma única vez e usa as funções manuais. Premium (R$ 19,90/mês) e Família (R$ 49,90/mês) têm mensalidade e R$ 97 de adesão, com os 30 primeiros dias inclusos.
-- **9.5 Pergunta:** E se eu não gostar?
-- **9.6 Texto:** Você tem 7 dias para pedir o reembolso, conforme os Termos de Uso.
-- **9.7 Pergunta:** A IA decide alguma coisa por mim?
-- **9.8 Texto:** Não. Você confere a resposta e confirma o que quer guardar. A IA pode cometer erros e não substitui profissionais de saúde. Os recursos de IA dependem do plano.
-- **9.9 Subtítulo:** Privacidade
-- **9.10 Pergunta:** Minha família vê tudo o que eu registro?
-- **9.11 Texto:** Não. Os registros são privados por padrão, e o acesso é controlado por conta e por permissão. Familiares e profissionais veem somente as áreas que você autoriza. No plano Família, cada pessoa tem a própria conta.
-- **9.12 Pergunta:** Preciso informar a minha senha do Google?
-- **9.13 Texto:** Não. Gmail e Agenda são autorizados na tela do próprio Google, sem informar a senha ao Conekta. Você pode desconectar no aplicativo ou revogar a permissão na sua Conta Google.
-- **9.14 Pergunta:** Meus documentos ficam protegidos?
-- **9.15 Texto:** Os documentos da Carteira têm acesso privado. Você pode ativar um PIN de quatro dígitos e, nos aparelhos compatíveis, a biometria. A proteção é opcional e não compartilha os seus arquivos.
-- **9.16 Texto:** Nenhum sistema é totalmente imune a incidentes. Proteção de acesso não é o mesmo que criptografia de ponta a ponta.
-- **9.17 Pergunta:** Como os meus dados são usados?
-- **9.18 Texto:** Serviços de hospedagem, pagamentos e IA processam os dados necessários às funções que você usa. Análises por IA podem enviar conteúdo ao fornecedor de IA. A Política de Privacidade explica esse uso e como pedir acesso, correção ou exclusão.
+- **9.3 Pergunta:** O que eu pago hoje e o que pago depois?
+- **9.4 Texto:** Hoje, R$ 97 em qualquer um dos três planos. No Essential, acaba aí. No Premium e no Família, esse valor é a adesão e já inclui os 30 primeiros dias. Depois vem a mensalidade: R$ 19,90 no Premium ou R$ 49,90 no Família.
+- **9.5 Pergunta:** Qual é a diferença entre o Essential e o Premium?
+- **9.6 Texto:** No Essential, é você quem digita e organiza: as funções são manuais, sem IA. O Premium tem tudo do Essential e acrescenta as IAs do dia a dia, o WhatsApp com áudio, foto e PDF e o Radar.
+- **9.7 Pergunta:** E se eu pagar e não usar?
+- **9.8 Texto:** Você tem 7 dias para pedir o reembolso, conforme os Termos de Uso.
+- **9.9 Pergunta:** E se a IA entender errado o meu áudio?
+- **9.10 Texto:** Pode acontecer. Por isso a resposta sempre volta escrita para você conferir, e nada é guardado antes do seu OK. A IA pode cometer erros, não substitui profissionais de saúde e os recursos dependem do plano.
+- **9.11 Pergunta:** Vou ter que largar o Google Agenda?
+- **9.12 Texto:** Não. A agenda do Conekta se integra ao Google Agenda. Você autoriza na tela do próprio Google, sem informar a senha ao Conekta, e pode desconectar no aplicativo.
+- **9.13 Subtítulo:** Privacidade
+- **9.14 Pergunta:** Quem mora comigo vai ver quanto eu gasto?
+- **9.15 Texto:** Só se você autorizar. Os registros são privados por padrão, e o acesso é controlado por conta e por permissão. Familiares e profissionais veem somente as áreas que você liberar. No plano Família, cada pessoa tem a própria conta.
+- **9.16 Pergunta:** Preciso informar a minha senha do Google?
+- **9.17 Texto:** Não. Gmail e Agenda são autorizados na tela do próprio Google, sem informar a senha ao Conekta. Você pode desconectar no aplicativo ou revogar a permissão na sua Conta Google.
+- **9.18 Pergunta:** Meus documentos ficam protegidos?
+- **9.19 Texto:** Os documentos da Carteira têm acesso privado. Você pode ativar um PIN de quatro dígitos e, nos aparelhos compatíveis, a biometria. A proteção é opcional e não compartilha os seus arquivos.
+- **9.20 Texto:** Nenhum sistema é totalmente imune a incidentes. Proteção de acesso não é o mesmo que criptografia de ponta a ponta.
+- **9.21 Pergunta:** Como os meus dados são usados?
+- **9.22 Texto:** Serviços de hospedagem, pagamentos e IA processam os dados necessários às funções que você usa. Análises por IA podem enviar conteúdo ao fornecedor de IA. A Política de Privacidade explica esse uso e como pedir acesso, correção ou exclusão.
 
 ## 10. Fechamento
 
 Etapa 8 do funil: a decisão. No código: `#comecar`.
 
-- **10.1 Título:** Organize a sua vida. Conecte quem é importante.
-- **10.2 Apoio:** Comece pelo plano que cabe no seu momento.
+- **10.1 Título:** A próxima consulta e a próxima conta já podem ficar no lugar certo.
+- **10.2 Apoio:** Escolha o plano. Se não servir para a sua rotina, peça reembolso em até 7 dias.
 - **10.3 Botão:** Escolher meu plano (leva a #planos)
 - **10.4 Item:** A partir de R$ 97
 - **10.5 Item:** Pix ou cartão
@@ -301,5 +305,5 @@ Fica no fim da página.
 
 Só no celular, entre a abertura e os planos.
 
-- **12.1 Texto:** A partir de R$ 97. Pagamento único ou com IA
+- **12.1 Texto:** R$ 97 hoje, nos três. Com ou sem mensalidade
 - **12.2 Botão:** Ver planos (leva a #planos)

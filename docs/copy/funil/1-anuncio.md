@@ -28,8 +28,8 @@ Fazer a pessoa se ver em uma cena do próprio dia e tocar no anúncio já sabend
 
 O projeto não tem nenhum anúncio registrado. O que já existe é a prévia do link, que aparece quando alguém manda o endereço em uma conversa:
 
-- 0.1, título: “Conekta: sua vida e sua família em um só aplicativo” (51 de 60 caracteres).
-- 0.2, descrição: “Agenda, dinheiro, saúde, rotina e família em um aplicativo, não em dez. A partir de R$ 97 em pagamento único, com 7 dias para pedir reembolso.” (142 de 145 caracteres).
+- 0.1, título: “Conekta: consulta, boleto e família em um só aplicativo” (55 de 60 caracteres).
+- 0.2, descrição: “O dentista, o boleto, a lista do mercado e a agenda da família no mesmo lugar. A partir de R$ 97 uma vez, com 7 dias para pedir reembolso.” (138 de 145 caracteres).
 - Capa de 1200 por 630, feita a partir de `design-system/og-cover.html`, com o mesmo título da abertura (2.1).
 
 ## Por que está assim
@@ -84,7 +84,7 @@ Reels de 18 segundos, 46 palavras faladas:
 | 11 a 16 s | O cartão do Essential, igual ao da página: “Hoje: R$ 97” e “Depois: nada”. Embaixo, em letra menor: “Funções manuais, sem IA”. | R$ 97 uma vez. Depois, nada. | No Essential, você paga noventa e sete reais uma vez. Depois, nada. |
 | 16 a 18 s | O logo do Conekta sobre o azul da página. | Ver planos e preços | Toque para ver os planos. |
 
-A página confirma: a visita chega no topo, com “em um só aplicativo. Não em dez.” (2.1) e “A partir de R$ 97 em pagamento único” (2.5). Na rolagem seguinte, o título repete o anúncio: “Pare de pagar várias assinaturas para organizar uma vida só.” (3.1).
+A página confirma: a visita chega no topo, com “em um só aplicativo. Não em dez.” (2.1) e “A partir de R$ 97 em pagamento único” (2.5). Na rolagem seguinte, o apoio confirma que o Conekta faz o trabalho de mais de dez aplicativos (3.3).
 
 Não mostre: ícone ou nome de aplicativo de outra empresa, nem conta de quanto a pessoa deixaria de gastar.
 
@@ -154,7 +154,7 @@ Reels de 18 segundos, 43 palavras faladas:
 | 11 a 16 s | O painel de compartilhar: a chave da Agenda liga para o Carlos, e a da Saúde continua desligada. | Você escolhe o que mostra | Tudo começa privado, e cada um escolhe o que mostra. |
 | 16 a 18 s | O logo do Conekta sobre o azul da página. | Ver planos e preços | Veja os planos. |
 
-A página confirma: a visita chega no topo, com “Sua vida e sua família” (2.1) e o celular aberto na natação da Júlia às 10:30 (2.8). A tela Agenda está na seção `por-dentro` (4.17), e o painel de compartilhar está em “Você decide quem vê o quê.” (7.1).
+A página confirma: a visita chega no topo, com “Consulta, boleto e família” (2.1) e o celular aberto na natação da Júlia às 10:30 (2.8). A tela Agenda está na seção `por-dentro` (4.17), e o painel de compartilhar está em “Dividir a agenda não é abrir a vida inteira.” (7.1).
 
 Não mostre: o rosto da criança. A mochila conta a história.
 
@@ -188,7 +188,7 @@ Reels de 18 segundos, 41 palavras faladas:
 | 11 a 16 s | Três cortes curtos: a foto do prato vira refeição, a nota do mercado vira gasto, o PDF da fatura vira conta com vencimento. | Foto, nota e PDF também | A foto do prato, a nota do mercado e o PDF da fatura também. |
 | 16 a 18 s | O logo do Conekta sobre o azul da página. | Ver planos e preços | Veja os planos. |
 
-A página confirma: a visita chega direto na seção `whatsapp`. O título é o mesmo do anúncio (5.1), o apoio repete que é do Premium (5.2), e o primeiro exemplo aberto é o do áudio (5.3).
+A página confirma: a visita chega direto na seção `whatsapp`. O título mostra o áudio virando compromisso (5.1), o apoio repete “dentista da Júlia, quinta às duas” e avisa que é do Premium (5.2), e o primeiro exemplo aberto é o do áudio (5.3).
 
 Não mostre: o símbolo, o verde nem a janela de conversa do WhatsApp. Escreva o nome por extenso e use o cartão de resposta do Conekta.
 

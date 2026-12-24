@@ -18,17 +18,17 @@ Levar a pessoa até a escolha do plano sem criar uma dúvida nova.
 
 | Dor real | Promessa e como | Prova ou atrito removido |
 |---|---|---|
-| “Gostei, mas depois eu vejo.” | O título lembra o motivo da visita em duas frases: organizar a vida e conectar quem importa (10.1). | Preço, forma de pagamento e prazo do reembolso voltam em uma linha só (10.4 a 10.6). |
+| “Gostei, mas depois eu vejo.” | O título traz um próximo passo pequeno e imediato: a próxima consulta e a próxima conta já no lugar certo (10.1). | Preço, forma de pagamento e prazo do reembolso voltam em uma linha só (10.4 a 10.6). |
 | “Li tudo e me perdi. Onde eu toco?” | Um botão só: `Escolher meu plano` (10.3). | Ele leva de volta aos três planos. Ainda dá para comparar antes de pagar. |
-| “Estou no meio da página e quero ver o preço.” | A barra do celular chega aos planos em um toque (12.2). | O preço de entrada já está escrito nela (12.1). |
+| “Estou no meio da página e quero ver o preço.” | A barra do celular chega aos planos em um toque (12.2). | O preço de entrada e a opção de mensalidade já estão escritos nela (12.1). |
 
 ## No ar hoje
 
-- 10.1, título: “Organize a sua vida. Conecte quem é importante.” São 8 palavras.
-- 10.2, apoio: “Comece pelo plano que cabe no seu momento.”
+- 10.1, título: “A próxima consulta e a próxima conta já podem ficar no lugar certo.” São 13 palavras.
+- 10.2, apoio: “Escolha o plano. Se não servir para a sua rotina, peça reembolso em até 7 dias.”
 - 10.3, botão: `Escolher meu plano`. Leva aos planos.
 - 10.4 a 10.6, provas: “A partir de R$ 97”, “Pix ou cartão” e “7 dias para pedir reembolso”.
-- 12.1, barra: “A partir de R$ 97” e, embaixo, “Pagamento único ou com IA”.
+- 12.1, barra: “R$ 97 hoje, nos três.” e, embaixo, “Com ou sem mensalidade”.
 - 12.2, botão da barra: `Ver planos`.
 
 A barra só existe no celular. Ela some na abertura, nos planos, nas perguntas e no fechamento, onde já há um botão por perto, e também durante a cena dos objetos na etapa 3.

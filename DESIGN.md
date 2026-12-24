@@ -69,6 +69,7 @@ Adultos que cuidam da própria rotina e da rotina da família (casa, contas, fil
 - 2026-12-23 — Criados pacote do Figma (`design-system/figma/`), documentação das 13 telas internas (`docs/telas/`) e guia prático de implementação em Expo Go + PWA (`docs/EXPO-GO.md`).
 
 - 2026-12-23 — Cálculo calórico do prato ilustrativo atualizado para a Tabela TACO/UNICAMP com feijão preto cozido com caldo: `570 kcal` (`205 + 131 + 224 + 10`) e macros `57 g P · 72 g C · 6 g G` (`570 kcal` exatos), sincronizado em `refeicao.html`, `saude.html` (`910 kcal`), `conversa-foto.html` (`1.480 kcal`), `index.html` e `docs/copy/fatos.md`.
+- 2026-12-23 — Copy completa da página (`index.html`), prévia de link (`og-cover.html` / `og-cover.png`), PWA (`manifest.webmanifest`, `sw.js` `conekta-v4`) e funil (`docs/copy/`) promovida às variações mais concretas da doutrina `conekta-copywriting` (dor visível na abertura, cena real no WhatsApp/IAs/Família, oferta orientada a “Hoje vs. mês que vem” e 9 objeções com resposta na primeira frase).
 
 ## Open questions
 - **Perguntas de produto pendentes para `docs/copy/fatos.md`:** regra de cancelamento da mensalidade, cobrança recorrente no Pix, migração Essential → Premium, necessidade de plano para quem recebe compartilhamento, e lembretes de vencimento/compromisso.

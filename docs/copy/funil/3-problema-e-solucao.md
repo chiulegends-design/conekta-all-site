@@ -24,9 +24,9 @@ Fazer a pessoa reconhecer os próprios bilhetes na tela e ver cada um entrar no 
 
 ## No ar hoje
 
-- 3.1, o problema: “Pare de pagar várias assinaturas para organizar uma vida só.”
-- 3.2, a solução: “O Conekta faz o trabalho de mais de dez aplicativos.”
-- 3.3, o apoio: “Você organiza o dia sem trocar de tela e, se quiser, compartilha com filhos, cônjuge e quem mais for importante.”
+- 3.1, o problema: “A lista no papel, a consulta no grupo, o boleto no e-mail.”
+- 3.2, a solução: “Doze coisas do seu dia. Um aplicativo só.”
+- 3.3, o apoio: “O Conekta faz o trabalho de mais de dez aplicativos, sem trocar de tela. Se quiser, você divide com filhos e cônjuge só o que escolher.”
 
 A cena começa escura, com doze objetos espalhados em volta do celular. Conforme a pessoa rola, cada objeto entra no aparelho e vira uma linha. O problema sai, a solução entra no lugar.
 
@@ -49,8 +49,8 @@ O texto dos objetos é imagem e fica em `assets/img/vida`. Mudou um item da dire
 
 ## Por que está assim
 
-1. O problema vem antes do produto. A pessoa olha o bilhete amarelo e pensa no que está na geladeira dela. Só depois disso o nome Conekta faz sentido.
-2. O título fala de assinatura, e a cena fala de papel. São as duas bagunças que a pessoa tem: a que ela paga e a que ela procura.
+1. O problema vem antes do produto. A pessoa olha o bilhete amarelo e lê sobre a lista no papel, a consulta no grupo e o boleto no e-mail. Só depois disso o nome Conekta faz sentido.
+2. O título nomeia os lugares onde tudo se perde (papel, grupo, e-mail), repetindo em palavras a cena que acontece ao redor do celular, e o apoio crava o trabalho de mais de dez aplicativos.
 3. Os doze itens são a prova do “mais de dez”. Um número sem lista seria só mais uma promessa.
 
 ## Variações para testar

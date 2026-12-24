@@ -1,6 +1,6 @@
 # Etapa 5: confiança
 
-Onde aparece: seção `familia` (textos 7.1 a 7.11) e o grupo de privacidade da seção `perguntas` (9.9 a 9.18).
+Onde aparece: seção `familia` (textos 7.1 a 7.11) e o grupo de privacidade da seção `perguntas` (9.13 a 9.22).
 
 A página não tem uma seção só de privacidade. O medo é respondido em dois lugares: primeiro no painel, com o dedo, e depois nas perguntas, com as palavras.
 
@@ -20,17 +20,17 @@ Mostrar que nada é dividido sem a pessoa querer, e dizer com franqueza até ond
 
 | Dor real | Promessa e como | Prova ou atrito removido |
 |---|---|---|
-| “Vão ver quanto eu gastei.” | Você decide quem vê o quê (7.1). Tudo começa privado (7.2). | O painel da Ana liga e desliga na hora, por pessoa e por área (7.4 a 7.11). |
-| “Vou ter que dar a senha do meu Gmail.” | Não. A autorização é feita na tela do próprio Google (9.13). | Dá para desconectar no aplicativo ou revogar na Conta Google. |
-| “E se alguém pegar o meu celular?” | Os documentos da Carteira têm acesso privado, com PIN de quatro dígitos e biometria opcionais (9.15). | O limite vem junto: nenhum sistema é totalmente imune a incidentes (9.16). |
-| “O que vocês fazem com o que eu guardo?” | Hospedagem, pagamentos e IA processam os dados necessários (9.18). | A resposta admite que a análise por IA pode enviar conteúdo ao fornecedor de IA, e aponta a Política de Privacidade. |
+| “Vão ver quanto eu gastei.” | Dividir a agenda não é abrir a vida inteira (7.1). Tudo começa privado (7.2). | O painel da Ana liga e desliga na hora, por pessoa e por área (7.4 a 7.11). |
+| “Vou ter que dar a senha do meu Gmail.” | Não. A autorização é feita na tela do próprio Google (9.17). | Dá para desconectar no aplicativo ou revogar na Conta Google. |
+| “E se alguém pegar o meu celular?” | Os documentos da Carteira têm acesso privado, com PIN de quatro dígitos e biometria opcionais (9.19). | O limite vem junto: nenhum sistema é totalmente imune a incidentes (9.20). |
+| “O que vocês fazem com o que eu guardo?” | Hospedagem, pagamentos e IA processam os dados necessários (9.22). | A resposta admite que a análise por IA pode enviar conteúdo ao fornecedor de IA, e aponta a Política de Privacidade. |
 
 ## No ar hoje
 
-- 7.1, título: “Você decide quem vê o quê.” São 6 palavras.
-- 7.2, apoio: “Tudo começa privado. Este seria o painel da Ana: ligue e desligue para escolher o que cada pessoa da família vê.”
+- 7.1, título: “Dividir a agenda não é abrir a vida inteira.” São 9 palavras.
+- 7.2, apoio: “Tudo começa privado. Toque nas chaves do painel da Ana: o Carlos vê a agenda e a casa, mas a saúde e os documentos ficam só com você.”
 - 7.3, legenda: “Simulação com dados fictícios. No aplicativo, vale o que cada conexão permite.”
-- 9.10 a 9.18: as quatro perguntas de privacidade, com o limite escrito em 9.16.
+- 9.14 a 9.22: as quatro perguntas de privacidade, abrindo com “Quem mora comigo vai ver quanto eu gasto?” (9.14) e trazendo o limite escrito em 9.20.
 
 O painel abre com a escolha da Ana já feita:
 
@@ -65,8 +65,8 @@ Limite do título: 14 palavras.
 | Exemplo ruim | Por que não |
 |---|---|
 | “100% seguro.” | Ninguém pode prometer isso. Diga o que a pessoa controla. |
-| “Seus dados blindados com criptografia de ponta a ponta.” | É falso. A página diz o contrário em 9.16. |
-| “Nunca compartilhamos os seus dados.” | É falso. Hospedagem, pagamentos e IA processam o que a função precisa (9.18). |
+| “Seus dados blindados com criptografia de ponta a ponta.” | É falso. A página diz o contrário em 9.20. |
+| “Nunca compartilhamos os seus dados.” | É falso. Hospedagem, pagamentos e IA processam o que a função precisa (9.22). |
 | “Saiba tudo o que o seu marido faz.” | Vende vigilância. No Conekta, a outra pessoa também escolhe o que mostrar. |
 | “Acompanhe os seus filhos em tempo real.” | Não está em [fatos.md](../fatos.md) e transforma cuidado em rastreamento. |
 | “Levamos a sua privacidade muito a sério.” | Todo mundo escreve essa frase, e ela não prova nada. |

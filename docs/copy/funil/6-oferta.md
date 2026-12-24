@@ -24,14 +24,14 @@ Deixar a pessoa escolher em um minuto, sabendo o que paga hoje e o que paga depo
 
 ## No ar hoje
 
-- 8.1, título: “Comece por você. Ou conecte a família.” São 7 palavras.
-- 8.2, apoio: “Nos três planos, você começa com R$ 97, no Pix ou no cartão. O que muda é o que vem depois.”
+- 8.1, título: “R$ 97 hoje, nos três. O que muda é o mês que vem.” São 13 palavras.
+- 8.2, apoio: “Pague no Pix ou no cartão. Sem mensalidade no Essential, ou com as IAs e o WhatsApp no Premium e no Família.”
 
 | Plano | Para quem | Hoje | Depois | Botão |
 |---|---|---|---|---|
-| Conekta Essential | Quem quer organizar a vida com autonomia, pagando uma única vez (8.4) | R$ 97, pagamento único, vitalício (8.6) | Nada (8.7) | `Quero o Essential` (8.12) |
-| Conekta Premium | Quem quer também as IAs e o WhatsApp (8.14) | R$ 97 de adesão, com os 30 primeiros dias inclusos (8.16) | R$ 19,90 por mês (8.17) | `Quero o Premium` (8.22) |
-| Conekta Família | Até 5 pessoas com Premium, cada uma com a própria conta (8.24) | R$ 97 de adesão, com os 30 primeiros dias inclusos (8.26) | R$ 49,90 por mês (8.27) | `Quero o Família` (8.32) |
+| Conekta Essential | Para organizar agenda, contas, saúde e casa pagando uma única vez, sem mensalidade (8.4) | R$ 97, pagamento único, vitalício (8.6) | Nada (8.7) | `Quero o Essential` (8.12) |
+| Conekta Premium | Tudo do Essential, com menos digitação: mande áudio, foto ou PDF, confira e confirme (8.14) | R$ 97 de adesão, com os 30 primeiros dias inclusos (8.16) | R$ 19,90 por mês (8.17) | `Quero o Premium` (8.22) |
+| Conekta Família | O Premium para até 5 pessoas, cada uma com a própria conta e vendo só o que autorizar (8.24) | R$ 97 de adesão, com os 30 primeiros dias inclusos (8.26) | R$ 49,90 por mês (8.27) | `Quero o Família` (8.32) |
 
 - 8.34 e 8.35, reembolso: “7 dias para testar na sua rotina.” e “Se não fizer sentido para você, peça o reembolso em até 7 dias, conforme os Termos de Uso.”
 - 8.36 a 8.38, links discretos: Família Plus, Conekta PRO e ecossistema, para quem não cabe em nenhum dos três cartões.

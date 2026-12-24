@@ -18,14 +18,14 @@ Confirmar a promessa do anúncio e mostrar o preço antes que a pessoa precise p
 
 | Dor real | Promessa e como | Prova ou atrito removido |
 |---|---|---|
-| “Mais um aplicativo para eu largar em uma semana.” | Um no lugar de dez. Agenda, contas, saúde, rotina e casa ficam juntas (2.1 e 2.2). | O celular da abertura já mostra um sábado de família: natação da Júlia às 10:30 (2.8). |
+| “Mais um aplicativo para eu largar em uma semana.” | Um no lugar de dez. Consulta, boleto, lista do mercado e agenda da família ficam juntos (2.1 e 2.2). | O celular da abertura já mostra um sábado de família: natação da Júlia às 10:30 (2.8). |
 | “Vou ler tudo e só no fim descobrir o preço.” | O preço está na primeira tela: a partir de R$ 97 em pagamento único (2.5). | Pix ou cartão (2.6) e 7 dias para pedir reembolso (2.7). |
-| “Se eu colocar a família, todo mundo vai ver tudo.” | Você compartilha só o que escolher (2.2). | A [etapa 5](5-confianca.md) mostra o painel, chave por chave. |
+| “Se eu colocar a família, todo mundo vai ver tudo.” | A família vê só o que você escolher (2.2). | A [etapa 5](5-confianca.md) mostra o painel, chave por chave. |
 
 ## No ar hoje
 
-- 2.1, título: “Sua vida e sua família em um só aplicativo. Não em dez.” São 12 palavras.
-- 2.2, apoio: “Agenda, contas, saúde, rotina e casa organizadas no Conekta. Compartilhe com cônjuge e filhos só o que você escolher.”
+- 2.1, título: “Consulta, boleto e família em um só aplicativo. Não em dez.” São 11 palavras.
+- 2.2, apoio: “Você abre o Conekta e vê a natação das 10:30, o boleto do dia 5 e a lista do mercado. A família vê só o que você escolher.”
 - 2.3, botão: `Ver planos e preços`. Leva aos planos.
 - 2.4, link: `Explorar as telas no Manual`. Sai da página, por isso fica discreto.
 - 2.5 a 2.7, provas: “A partir de R$ 97 em pagamento único”, “Pix ou cartão” e “7 dias para pedir reembolso”.

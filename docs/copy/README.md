@@ -21,10 +21,10 @@ O arquivo [docs/COPY.md](../COPY.md) é a versão antiga deste guia. Onde os doi
 | Etapa | A pessoa pergunta | Dor | Promessa | Prova | Botão | Onde está |
 |---|---|---|---|---|---|---|
 | [1. Anúncio](funil/1-anuncio.md) | Mais um aplicativo? | Um para cada coisa | Um no lugar de mais de dez | R$ 97 em pagamento único | `Saiba mais`, da Meta | Feed, Reels e prévia do link |
-| [2. Abertura](funil/2-abertura.md) | É isso mesmo? Quanto custa? | Medo de promessa vazia | Vida e família em um só aplicativo | Preço, Pix ou cartão, 7 dias | `Ver planos e preços` (2.3) | `topo` |
+| [2. Abertura](funil/2-abertura.md) | É isso mesmo? Quanto custa? | Medo de promessa vazia | Consulta, boleto e família em um só aplicativo | Preço, Pix ou cartão, 7 dias | `Ver planos e preços` (2.3) | `topo` |
 | [3. Problema e solução](funil/3-problema-e-solucao.md) | Você conhece a minha bagunça? | Bilhete, boleto e grupo espalhados | Cada papel vira uma linha com data | Doze funções na tela | Nenhum durante a cena | `menos-aplicativos` |
 | [4. Ver para crer](funil/4-ver-para-crer.md) | Como é em um sábado corrido? | Foto bonita que não mostra o uso | Ver o dia, falar no WhatsApp, confirmar | Telas, conversas e o limite da IA | `Ver planos` (12.2 e 1.7) | `por-dentro`, `whatsapp` e `ias` |
-| [5. Confiança](funil/5-confianca.md) | Quem mais vai ver? | Medo de abrir a vida inteira | Você decide quem vê o quê | Painel que liga e desliga | `Ver planos` (12.2 e 1.7) | `familia` e perguntas 9.10 a 9.18 |
+| [5. Confiança](funil/5-confianca.md) | Quem mais vai ver? | Medo de abrir a vida inteira | Dividir a agenda não é abrir a vida inteira | Painel que liga e desliga | `Ver planos` (12.2 e 1.7) | `familia` e perguntas 9.14 a 9.22 |
 | [6. Oferta](funil/6-oferta.md) | Quanto sai hoje e no mês que vem? | Surpresa na cobrança | “Hoje” e “Depois” em cada cartão | 7 dias para pedir reembolso | `Quero o Essential`, `Quero o Premium`, `Quero o Família` | `planos` |
 | [7. Objeções](funil/7-objecoes.md) | Só falta saber uma coisa. | Dúvida pequena que trava a compra | A resposta na primeira frase | O limite dito junto | `Escolher meu plano` (10.3) | `perguntas` |
 | [8. Decisão](funil/8-decisao.md) | Qual dos três? | Medo de errar na escolha | Um botão só, que leva aos planos | Preço, Pix ou cartão, 7 dias | `Escolher meu plano` (10.3) e `Ver planos` (12.2) | `comecar` e barra do celular |
@@ -63,4 +63,4 @@ Vale para o título da abertura e da capa. No anúncio, avalie o primeiro parág
 4. Nenhuma palavra está vazia. Se servir para outro aplicativo, corte.
 5. Cabe na primeira tela: até 14 palavras, com o botão visível sem rolar em um celular de 360. No anúncio e na prévia do link, vale o limite de caracteres da [etapa 1](funil/1-anuncio.md).
 
-O título de hoje passa: “Sua vida e sua família em um só aplicativo. Não em dez.” Tem a dor (dez aplicativos), a pessoa (quem cuida de si e da família), a promessa (um só), nenhuma sobra e 12 palavras.
+O título de hoje passa: “Consulta, boleto e família em um só aplicativo. Não em dez.” Tem a dor (dez aplicativos), a pessoa (quem cuida de consulta, boleto e família), a promessa concreta (um só aplicativo), nenhuma sobra e 11 palavras.

@@ -26,20 +26,20 @@ Mostrar a tela, o exemplo e o limite, nesta ordem, até a pessoa conseguir se im
 
 Seção `por-dentro`:
 
-- 4.1, título: “Veja o que importa hoje.”
+- 4.1, título: “Abra uma tela e saiba como está o dia.”
 - 4.2 a 4.9, abas: Resumo, Saúde e Radar, Agenda, Meu Dinheiro, Clima, Treino, Casa e SOS.
-- Cada tela traz um nome, uma frase e um link para o Manual. A mais forte é a do dinheiro: “Veja o que entrou, o que saiu e o que vem pela frente, sem perder o histórico.” (4.20).
+- Cada tela traz um nome, uma cena concreta e um link para o Manual. Exemplos: Agenda (“Chega de ‘você leva ou eu levo?’. Junte seus compromissos, o Google Agenda e a agenda de quem autorizar, cada pessoa com a própria cor.”, 4.17) e Meu Dinheiro (“Veja o que entrou, o que saiu e o que vem pela frente, sem perder o histórico.”, 4.20).
 
 Seção `whatsapp`:
 
-- 5.1, título: “Fale no WhatsApp. Confira e confirme.”
-- 5.2, apoio: “No Premium, texto, áudio, foto e PDF viram registros do seu dia. Nada é guardado antes de você confirmar.”
+- 5.1, título: “Mande um áudio. Ele volta como compromisso.”
+- 5.2, apoio: “No Premium, você manda “dentista da Júlia, quinta às duas”, a foto do prato, a nota do mercado ou o PDF da fatura no WhatsApp. Tudo volta escrito para você conferir, e nada é guardado antes do seu OK.”
 - 5.3 a 5.6, exemplos: o áudio vira compromisso, a foto do prato vira refeição, a nota da compra vira gasto, o PDF da fatura vira conta com vencimento.
 
 Seção `ias`:
 
-- 6.1, título: “Quinze IAs. Cada uma com um trabalho.”
-- 6.2, apoio: “Você envia, confere o que voltou e confirma o que fica guardado.”
+- 6.1, título: “Uma lê o boleto, outra olha o prato. São quinze IAs.”
+- 6.2, apoio: “As IAs do dia a dia vêm no Premium e no Família. Você envia, confere o que voltou e confirma antes de guardar.”
 - 6.3 a 6.6, o prato: arroz, feijão, frango grelhado, alface e tomate, cada um com a porção.
 - 6.27, limite: os recursos de IA dependem do plano, as ferramentas profissionais fazem parte do PRO e a IA pode cometer erros.
 

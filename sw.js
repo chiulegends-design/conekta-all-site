@@ -1,5 +1,5 @@
 // Conekta · Service Worker (PWA offline-first leve, sem build e sem dependências)
-const CACHE = "conekta-v3";
+const CACHE = "conekta-v4";
 
 const SHELL = [
   "./",
